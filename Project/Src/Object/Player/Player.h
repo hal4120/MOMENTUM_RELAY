@@ -38,10 +38,6 @@ private:
 
 		Rolling,
 
-		MomentumInput,
-		MomentumQuick,
-		MomentumAim,
-		Momentum,
 
 		Max
 	};
@@ -66,8 +62,6 @@ private:
 
 		Rolling,
 
-		MomentumStealAim,
-
 		Swim,
 
 		Max
@@ -89,7 +83,6 @@ private:
 
 		2.5f,	// Rolling
 		
-		1.0f,	// MomentumStealAim
 
 		1.0f,	// Swim
 	};
@@ -110,7 +103,6 @@ private:
 		
 		false,	// Rolling
 
-		true,	// MomentumStealAim
 
 		true,	// Swim
 	};
@@ -134,7 +126,6 @@ private:
 
 		"Rolling",			// Rolling
 		
-		"MomentumStealAim",	// MomentumStealAim
 		
 		"Swim",				// Swim
 	};
@@ -157,6 +148,19 @@ private:
 	}
 
 	void SubUpdate(void)override;
+	void SubRelease(void)override;
+
+	void UpdateMomentumInput();
+	bool CanTargetMomentum(const ActorBase* actor) const;
+	ActorBase* FindQuickMomentumTarget() const;
+	void SetMomentumTarget(ActorBase* actor);
+	bool TransferMomentum(bool toSelf);
+	void StartMomentumAim();
+	void EndMomentumAim();
+
+	bool momentumPressPending = false;
+	bool momentumAiming = false;
+	unsigned long long momentumPressTime = 0;
 
 	void SubOnPushed(COLLIDER_TAG ownTag, const ColliderBase& other, const Vector3& pushVec)override;
 

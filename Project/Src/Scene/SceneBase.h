@@ -63,6 +63,8 @@ public:
 	// カメラを取得する。カメラを使用しない場合はnullptrを返す。
 	CameraBase* GetCamera(void)const { return camera; }
 
+	const std::vector<ActorBase*>& GetActors() const { return actors; }
+
 	// ポストエフェクトを追加
 	void AddPostEffect(PostEffectBase* postEffect);
 

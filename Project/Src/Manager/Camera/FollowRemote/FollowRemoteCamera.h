@@ -34,6 +34,9 @@ public:
 	}
 
 private:
+	friend class MomentumFocusCameraEvent;
+	void UpdateFollow(float timeScale);
+	bool UpdateControlAngle(Vector3& angle, float timeScale) const;
 
 	// í«è]ëŒè€
 	const Vector3* targetPos;

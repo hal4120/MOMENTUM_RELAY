@@ -3279,7 +3279,12 @@ bool CollisionManager::Raycast(const Vector3& origin, const Vector3& direction, 
             case COLLIDER_SHAPE::Mesh: {
                 auto* mesh = static_cast<MeshCollider*>(collider);
                 const Vector3 end = origin + dir * nearest;
-                for (unsigned int i = 0; i < mesh->GetTriangleNum(); ++i) {
+                const ColliderBase::AABB rayBounds(
+                    Vector3((std::min)(origin.x, end.x), (std::min)(origin.y, end.y), (std::min)(origin.z, end.z)),
+                    Vector3((std::max)(origin.x, end.x), (std::max)(origin.y, end.y), (std::max)(origin.z, end.z)));
+                if (!OverlapsAABB(rayBounds, mesh->GetAABB())) { break; }
+                mesh->QueryTriangles(rayBounds, meshQueryBufferA);
+                for (unsigned int i : meshQueryBufferA) {
                     Vector3 a, b, c, normal, point;
                     mesh->GetWorldTriangle(i, a, b, c, normal);
                     float rate = 0.0f;

@@ -10,6 +10,11 @@
 #include "../Common/Collider/CapsuleCollider.h"
 
 #include "../../Manager/Camera/CurrentCamera.h"
+#include "../../Manager/Camera/CameraEvent/MomentumFocusCameraEvent.h"
+#include "../../Manager/Collision/CollisionManager.h"
+#include "../../Manager/Input/InputManager.h"
+#include "../../Scene/Common/PostEffect/TimeFreezePostEffect/TimeFreezePostEffect.h"
+#include "../../Scene/Common/PostEffect/AimCrosshairPostEffect/AimCrosshairPostEffect.h"
 
 #include "../Common/PhysicsBody/PhysicsBody.h"
 
@@ -26,7 +31,6 @@
 #include "UI/MomentumIndicator.h"
 
 #include "Weapon/PlayerCollOperator.h"
-#include "Weapon/PlayerMomentumQuickStealFind.h"
 
 #include "State/PlayerIdleState.h"
 #include "State/PlayerMoveState.h"
@@ -34,10 +38,6 @@
 #include "State/PlayerAttackState.h"
 #include "State/PlayerRollingState.h"
 
-#include "State/PlayerMomentumInputState.h"
-#include "State/PlayerMomentumQuickState.h"
-#include "State/PlayerMomentumAimState.h"
-#include "State/PlayerMomentumState.h"
 
 bool Player::isFirstCameraEvent = true;
 
@@ -153,9 +153,6 @@ void Player::Load(void)
 		);
 	AddChildActor(kickDownAttackCollOperator);
 
-	PlayerMomentumQuickStealFind* momentumQuickStealFind = new PlayerMomentumQuickStealFind(trans);
-	AddChildActor(momentumQuickStealFind);
-
 	AddChildActor(new MomentumIndicator(stealVelocity));
 
 #pragma endregion
@@ -220,60 +217,6 @@ void Player::Load(void)
 		)
 	);
 
-	// ¨‚¢‘€ì‚Ì“ü—ÍŠÇ—ó‘Ô
-	AddState(
-		STATE::MomentumInput,
-		new PlayerMomentumInputState(
-			0.0f,
-			15.0f,
-			std::bind(&Player::IsSteal,this),
-			[&]() { ChangeState(STATE::MomentumQuick); },
-			[&]() { ChangeState(STATE::MomentumAim); }
-		)
-	);
-
-	// ¨‚¢‘€ì‚ÌŽ©“®‘I‘ð’†ó‘Ô
-	AddState(
-		STATE::MomentumQuick,
-		new PlayerMomentumQuickState(
-			5.0f,
-			std::bind(&Player::IsSteal, this),
-			this,
-			target,
-			*momentumQuickStealFind,
-			[&]() { ChangeState(STATE::Momentum); },
-			[&]() { ChangeState(STATE::Idle); }
-		)
-	);
-
-	// ¨‚¢‘€ì‚ÌƒGƒCƒ€‘I‘ð’†ó‘Ô
-	AddState(
-		STATE::MomentumAim,
-		new PlayerMomentumAimState(
-			300.0f,
-			0.01f,
-			1000.0f,
-			trans,
-			target,
-			[&]() { AnimePlay(ANIME_TYPE::MomentumStealAim, false); },
-			[&]() { ChangeState(STATE::Momentum); },
-			[&]() { ChangeState(STATE::Idle); }
-		)
-	);
-
-	// ¨‚¢‘€ìó‘Ô
-	AddState(
-		STATE::Momentum,
-		new PlayerMomentumState(
-			target,
-			stealVelocity,
-			stealSource,
-			[&]() { AnimePlay(ANIME_TYPE::Totta); },
-			[&]() { return GetAnimeRatio(); },
-			[&]() { ChangeState(STATE::Idle); }
-		)
-	);
-
 	// u‘Ò‹@ó‘Ôv->uˆÚ“®ó‘Ôv‚ÌŽ©“®‘JˆÚ“o˜^
 	RegisterStateTransition(STATE::Idle, STATE::Move);
 	// uˆÚ“®ó‘Ôv->u‘Ò‹@ó‘Ôv‚ÌŽ©“®‘JˆÚ“o˜^
@@ -296,12 +239,6 @@ void Player::Load(void)
 	// uƒWƒƒƒ“ƒvó‘Ôv->u‰ñ”ðó‘Ôv‚ÌŽ©“®‘JˆÚ“o˜^
 	RegisterStateTransition(STATE::Jump, STATE::Rolling);
 
-	// u‘Ò‹@ó‘Ôv->u¨‚¢‘€ì“ü—Íó‘Ôv‚ÌŽ©“®‘JˆÚ“o˜^
-	RegisterStateTransition(STATE::Idle, STATE::MomentumInput);
-	// uˆÚ“®ó‘Ôv->u¨‚¢‘€ì“ü—Íó‘Ôv‚ÌŽ©“®‘JˆÚ“o˜^
-	RegisterStateTransition(STATE::Move, STATE::MomentumInput);
-	// uƒWƒƒƒ“ƒvó‘Ôv->u¨‚¢‘€ì“ü—Íó‘Ôv‚ÌŽ©“®‘JˆÚ“o˜^
-	RegisterStateTransition(STATE::Jump, STATE::MomentumInput);
 
 #pragma endregion
 
@@ -335,5 +272,159 @@ void Player::SubUpdate(void)
 
 	if (isFirstCameraEvent) {
 		if (!CurrentCamera::Get().IsEvent()) { isFirstCameraEvent = false; }
+	}
+
+	if (!isFirstCameraEvent) { UpdateMomentumInput(); }
+}
+
+void Player::SubRelease(void)
+{
+	// SceneBase releases this scene's camera, effects and actors.
+	if (momentumAiming) { TimeScale::GetIns().ChangeDefaultTimeScale(); }
+}
+
+bool Player::CanTargetMomentum(const ActorBase* actor) const
+{
+	if (!actor || actor == this) { return false; }
+
+	const PhysicsBody* body = actor->GetPhysicsBody();
+	return body && (IsSteal() || (!body->IsFrozen() && body->GetVelocity() != 0.0f));
+}
+
+ActorBase* Player::FindQuickMomentumTarget() const
+{
+	const auto& camera = CurrentCamera::Get();
+	const Vector3 origin = camera.GetPos();
+	const Vector3 forward = camera.GetRotation().Rotate(Vector3::Zonly(1.0f));
+	const auto* scene = SceneManager::GetIns().GetScene();
+
+	constexpr float range = 1000.0f;
+	constexpr float centerConeCos = 0.94f;
+	float bestAlignment = centerConeCos;
+	ActorBase* best = nullptr;
+
+	for (ActorBase* actor : scene->GetActors()) {
+		if (!CanTargetMomentum(actor)) { continue; }
+
+		for (const ColliderBase* collider : actor->GetColliders()) {
+			if (!collider->GetJudgeFlg()) { continue; }
+
+			const Vector3 center = collider->GetPos();
+			if ((center - trans.pos).LengthSq() > range * range) { continue; }
+
+			const Vector3 offset = center - origin;
+			const float distance = offset.Length();
+			if (distance <= 0.0f) { continue; }
+
+			const Vector3 direction = offset / distance;
+			const float alignment = forward.Dot(direction);
+			if (alignment <= bestAlignment) { continue; }
+
+			const RaycastHit hit = scene->GetCollisionManager()->Raycast(origin, direction, distance);
+			if (hit.IsHit() && hit.collider->GetActor() == actor) {
+				best = actor;
+				bestAlignment = alignment;
+			}
+		}
+	}
+
+	return best;
+}
+
+void Player::SetMomentumTarget(ActorBase* actor)
+{
+	if (actor == target) { return; }
+	if (target) { target->OnUntargeted(); }
+	target = actor;
+	if (target) { target->OnTargeted(); }
+}
+
+bool Player::TransferMomentum(bool toSelf)
+{
+	if ((!toSelf || !IsSteal()) && !CanTargetMomentum(target)) { return false; }
+
+	if (!IsSteal()) {
+		stealVelocity = target->VelSteal();
+		stealSource = target;
+		if (!toSelf) { return true; }
+	}
+
+	ActorBase* recipient = toSelf ? this : target;
+	if (stealSource != recipient) { stealSource->VelGive(Vector3(0.0f)); }
+	recipient->VelGive(stealVelocity);
+	stealVelocity = Vector3(0.0f);
+	stealSource = nullptr;
+	return true;
+}
+
+void Player::StartMomentumAim()
+{
+	auto* camera = dynamic_cast<FollowRemoteCamera*>(&CurrentCamera::Get());
+	if (!camera || camera->IsEvent()) { return; }
+
+	camera->StartEvent(new MomentumFocusCameraEvent(*camera));
+	momentumAiming = true;
+	TimeScale::GetIns().ChangeTimeScale(0.01f);
+
+	auto* scene = SceneManager::GetIns().GetScene();
+	scene->AddPostEffect(new TimeFreezePostEffect());
+	scene->AddPostEffect(new CRTPostEffect(1.0f, 0.05f));
+	scene->AddPostEffect(new AimCrosshairPostEffect());
+}
+
+void Player::EndMomentumAim()
+{
+	if (!momentumAiming) { return; }
+	momentumAiming = false;
+	TimeScale::GetIns().ChangeDefaultTimeScale();
+
+	auto* scene = SceneManager::GetIns().GetScene();
+	scene->RemovePostEffect<AimCrosshairPostEffect>();
+	scene->RemovePostEffect<CRTPostEffect>();
+	scene->RemovePostEffect<TimeFreezePostEffect>();
+	CurrentCamera::Get().EndEvent();
+}
+
+void Player::UpdateMomentumInput()
+{
+	const auto interact = Input::GetIns().GetInfo(KEY_TYPE::PlayerMomentumSteal);
+	const auto use = Input::GetIns().GetInfo(KEY_TYPE::PlayerMomentumUse);
+	const auto now = GetTickCount64();
+
+	if (!momentumAiming) {
+		SetMomentumTarget(FindQuickMomentumTarget());
+	}
+	else {
+		const auto& camera = CurrentCamera::Get();
+		const auto* scene = SceneManager::GetIns().GetScene();
+		const RaycastHit hit = scene->GetCollisionManager()->Raycast(
+			camera.GetPos(), camera.GetRotation().Rotate(Vector3::Zonly(1.0f)), 1000.0f);
+		ActorBase* aimed = hit.IsHit() ? hit.collider->GetActor() : nullptr;
+
+		SetMomentumTarget(CanTargetMomentum(aimed) ? aimed : nullptr);
+	}
+
+	if (interact.down && !CurrentCamera::Get().IsEvent()) {
+		momentumPressPending = true;
+		momentumPressTime = now;
+	}
+
+	if (use.down && TransferMomentum(true)) {
+		momentumPressPending = false;
+		EndMomentumAim();
+		SetMomentumTarget(nullptr);
+		return;
+	}
+
+	if (!momentumPressPending) { return; }
+
+	if (interact.up) {
+		TransferMomentum(false);
+		momentumPressPending = false;
+		EndMomentumAim();
+		SetMomentumTarget(nullptr);
+	}
+	else if (interact.now && !momentumAiming && now - momentumPressTime >= 250) {
+		StartMomentumAim();
 	}
 }

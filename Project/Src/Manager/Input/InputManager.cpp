@@ -65,6 +65,8 @@ void InputManager::Init(void)
 
 	SET_MOUSE_BUTTON(KEY_TYPE::PlayerMomentumSteal, MOUSE_INPUT_LEFT);
 	SET_C_OTHERS(KEY_TYPE::PlayerMomentumSteal, CONTROLLER_OTHERS::RightTrigger);
+	SET_MOUSE_BUTTON(KEY_TYPE::PlayerMomentumUse, MOUSE_INPUT_RIGHT);
+	SET_C_OTHERS(KEY_TYPE::PlayerMomentumUse, CONTROLLER_OTHERS::LeftTrigger);
 
 #pragma endregion
 

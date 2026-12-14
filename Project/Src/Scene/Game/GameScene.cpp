@@ -79,7 +79,9 @@ void GameScene::SubPostLoad(void)
 
 #pragma region テストオブジェクト
 
-	for (const PendulumDefinition& definition : map->GetPendulums()) {
+	const Quaternion pendulumYaw = Quaternion::FromRotationY(DX_PI_F * 0.5f);
+	for (PendulumDefinition definition : map->GetPendulums()) {
+		definition.rotation = pendulumYaw * definition.rotation;
 		AddActor(new Pendulum(definition));
 	}
 
@@ -288,9 +290,6 @@ void GameScene::DrawMomentumGuide(void)
 	constexpr int BASE_X = 850;
 	constexpr int BASE_Y = 20;
 
-	constexpr int ITEM_HEIGHT = 32;
-	constexpr int GROUP_HEIGHT = 145;
-
 	const int font = Font::GetIns().GetFont(FontKinds::Default20);
 
 	const unsigned int white = GetColor(255, 255, 255);
@@ -312,65 +311,14 @@ void GameScene::DrawMomentumGuide(void)
 		return;
 	}
 
-	drawText(BASE_X, BASE_Y,
-		"キーボード「2」で能力説明を閉じる", yellow);
+	drawText(BASE_X, BASE_Y, "キー「2」で操作説明を閉じる", yellow);
 
-	// 操作キーの説明
-	drawText(
-		BASE_X,
-		BASE_Y + 40,
-		"キーボード　　：左クリック",
-		cyan
-	);
-	drawText(
-		BASE_X,
-		BASE_Y + 60,
-		"コントローラー：右トリガー",
-		cyan
-	);
+	drawText(BASE_X, BASE_Y + 40, "左クリック / RT", cyan);
+	drawText(BASE_X, BASE_Y + 72, "短押しで対象から奪う。保持中は対象に渡す", white);
+	drawText(BASE_X, BASE_Y + 104, "長押しでスロー照準。離すと実行", white);
 
-	// 各状態の説明を描画
-	auto drawGroup = [&](
-		int y,
-		const char* title,
-		const char* tapText,
-		const char* holdText1,
-		const char* holdText2
-		)
-		{
-			drawText(BASE_X, y, title, yellow);
-
-			drawText(BASE_X + 10, y + ITEM_HEIGHT,
-				"【単押し】", cyan);
-
-			drawText(BASE_X + 125, y + ITEM_HEIGHT,
-				tapText, white);
-
-			drawText(BASE_X + 10, y + ITEM_HEIGHT * 2,
-				"【長押し】", cyan);
-
-			drawText(BASE_X + 125, y + ITEM_HEIGHT * 2,
-				holdText1, white);
-
-			drawText(BASE_X + 125, y + ITEM_HEIGHT * 3,
-				holdText2, white);
-		};
-
-	// 勢いを保持していない場合
-	drawGroup(
-		BASE_Y + 120,
-		"■ 勢いを保持していない場合",
-		"最も近い対象から勢いを奪う",
-		"時間が遅くなり、視点で対象を選択",
-		"ボタンを離すと勢いを奪う"
-	);
-
-	// 勢いを保持している場合
-	drawGroup(
-		BASE_Y + 120 + GROUP_HEIGHT,
-		"■ 勢いを保持している場合",
-		"保持中の勢いを自分に付与",
-		"時間が遅くなり、視点で対象を選択",
-		"ボタンを離すと勢いを付与"
-	);
+	drawText(BASE_X, BASE_Y + 152, "右クリック / LT", cyan);
+	drawText(BASE_X, BASE_Y + 184, "押すと保持した勢いを自分に使う", white);
+	drawText(BASE_X, BASE_Y + 216, "未保持なら対象から奪ってそのまま使う", white);
+	drawText(BASE_X, BASE_Y + 248, "スロー照準中も使用可能", white);
 }

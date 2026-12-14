@@ -57,6 +57,7 @@ public:
 
 		// ¨‚¢‚ğ’D‚¤
 		PlayerMomentumSteal,
+		PlayerMomentumUse,
 
 		// ‰ñ”ğ
 		PlayerRolling,

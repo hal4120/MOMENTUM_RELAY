@@ -251,6 +251,7 @@
     <ClInclude Include="Src\Manager\Camera\CurrentCamera.h" />
     <ClInclude Include="Src\Manager\Camera\DisplayAuto\DisplayAutoCamera.h" />
     <ClInclude Include="Src\Manager\Camera\CameraEvent\CameraEventBase.h" />
+    <ClInclude Include="Src\Manager\Camera\CameraEvent\MomentumFocusCameraEvent.h" />
     <ClInclude Include="Src\Manager\Camera\FixedPoint\FixedPointCamera.h" />
     <ClInclude Include="Src\Manager\Camera\FollowAuto\FollowAutoCamera.h" />
     <ClInclude Include="Src\Manager\Camera\FollowRemote\FollowRemoteCamera.h" />

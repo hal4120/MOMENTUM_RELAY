@@ -41,27 +41,37 @@ FollowRemoteCamera::FollowRemoteCamera(
 
 void FollowRemoteCamera::NormalUpdate(void)
 {
+	UpdateFollow(GetTimeScale());
+}
+
+void FollowRemoteCamera::UpdateFollow(float timeScale)
+{
 	// 追従対象が設定されていなかったら処理をしない(安全)
 	if (targetPos == nullptr) { return; }
 
-	Vector3 rotInput = Vector3();
-	if (RotationInput(rotInput)) {
-
-		controlAngle += (rotInput * ROT_POWER) * GetTimeScale();
-
-		// 回転の数値制御
-		if (controlAngle.y <= Deg2Rad(0.0f)) { controlAngle.y += Deg2Rad(360.0f); }
-		if (controlAngle.y >= Deg2Rad(360.0f)) { controlAngle.y -= Deg2Rad(360.0f); }
-		if (controlAngle.x < Deg2Rad(-85.0f)) { controlAngle.x = Deg2Rad(-85.0f); }
-		if (controlAngle.x > Deg2Rad(85.0f)) { controlAngle.x = Deg2Rad(85.0f); }
-	}
+	UpdateControlAngle(controlAngle, timeScale);
 
 	// 現在の追従対象の座標と角度情報から自身(カメラ)の座標を算出する
-	SmoothCameraMove(pos, *targetPos + cameraOffset.TransMat(MatrixAllMultXY({ Vector3::XYonly(controlAngle.x,controlAngle.y) })));
-	SmoothCameraMove(lookAtPos, *targetPos + lookAtOffset.TransMat(MatrixAllMultXY({ Vector3::XYonly(controlAngle.x, controlAngle.y) })));
+	const MATRIX orbit = MatrixAllMultXY({ Vector3::XYonly(controlAngle.x, controlAngle.y) });
+	const float followRate = GetSmoothCameraMoveRate() * timeScale;
+	pos += (*targetPos + cameraOffset.TransMat(orbit) - pos) * followRate;
+	lookAtPos += (*targetPos + lookAtOffset.TransMat(orbit) - lookAtPos) * followRate;
 
 	// 角度
 	rotation = CalcCameraRotation(pos, lookAtPos);
+}
+
+bool FollowRemoteCamera::UpdateControlAngle(Vector3& angle, float timeScale) const
+{
+	Vector3 input;
+	if (!RotationInput(input)) { return false; }
+
+	angle += input * (ROT_POWER * timeScale);
+	if (angle.y <= 0.0f) { angle.y += DX_TWO_PI_F; }
+	if (angle.y >= DX_TWO_PI_F) { angle.y -= DX_TWO_PI_F; }
+	if (angle.x < Deg2Rad(-85.0f)) { angle.x = Deg2Rad(-85.0f); }
+	if (angle.x > Deg2Rad(85.0f)) { angle.x = Deg2Rad(85.0f); }
+	return true;
 }
 
 void FollowRemoteCamera::SubRelease(void)
