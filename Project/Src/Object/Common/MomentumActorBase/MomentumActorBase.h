@@ -8,6 +8,18 @@ class MomentumActorBase : public ActorBase
 public:
 	using ActorBase::ActorBase;
 
+	struct MomentumIndicatorPlacement
+	{
+		Vector3 position;
+		float sizeMultiplier;
+		float forwardOffset = 0.0f;
+	};
+
+	virtual MomentumIndicatorPlacement GetMomentumIndicatorPlacement() const
+	{
+		return { trans.pos, 1.0f };
+	}
+
 	// 現在の勢いを返し、奪取元の物理更新を停止する。
 	virtual Vector3 VelSteal(void);
 	// 勢いを受け取り、停止していた物理更新を再開する。

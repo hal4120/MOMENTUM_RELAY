@@ -9,6 +9,7 @@ public:
     explicit Pendulum(const PendulumDefinition& definition);
     void Load(void) override;
     void VelGive(const Vector3& velocity) override;
+    MomentumIndicatorPlacement GetMomentumIndicatorPlacement() const override;
 
 private:
     void SubUpdate(void) override;

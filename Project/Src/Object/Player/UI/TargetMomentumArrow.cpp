@@ -1,13 +1,23 @@
 ﻿#include "TargetMomentumArrow.h"
 
 #include <algorithm>
-#include "../../Common/Collider/ColliderBase.h"
 #include "../../Common/MomentumActorBase/MomentumActorBase.h"
 #include "../../Common/PhysicsBody/PhysicsBody.h"
 
 void TargetMomentumArrow::Load(void)
 {
     trans.LoadModel("MomentumIndicatorArrow/MomentumIndicatorArrow");
+}
+
+void TargetMomentumArrow::SubInit(void)
+{
+    arrowShader.Init(trans.model);
+    trans.animationOffset = Vector3::Xonly(-arrowShader.GetTailX());
+}
+
+void TargetMomentumArrow::SubRelease(void)
+{
+    arrowShader.Release();
 }
 
 void TargetMomentumArrow::Draw(void)
@@ -32,16 +42,10 @@ void TargetMomentumArrow::Draw(void)
         trans.rotation = Quaternion(axis.x, axis.y, axis.z, 1.0f + dot).Normalized();
     }
 
-    // コライダー上端を基準に置き、モデルの長さで現在の速さを示す。
-    trans.pos = target->GetTrans().pos;
-    for (const ColliderBase* collider : target->GetColliders()) {
-        if (collider->GetJudgeFlg()) {
-            trans.pos.y = (std::max)(trans.pos.y, collider->GetAABB().max.y);
-        }
-    }
-    trans.pos.y += 90.0f;
-    trans.scale = Vector3(std::clamp(speed / 22.0f, 0.45f, 1.5f), 0.7f, 0.7f);
+    const auto placement = target->GetMomentumIndicatorPlacement();
+    trans.pos = placement.position + direction * placement.forwardOffset;
+    trans.scale = Vector3(std::clamp(speed / 22.0f, 0.45f, 1.5f), 0.7f, 0.7f)
+        * placement.sizeMultiplier;
 
-    trans.Attach();
-    trans.Draw();
+    arrowShader.Draw(trans, speed);
 }

@@ -44,6 +44,11 @@ void MomentumIndicator::Load(void)
     arrowTrans.scale = Vector3(ARROW_SCALE);
 }
 
+void MomentumIndicator::SubInit(void)
+{
+    arrowShader.Init(arrowTrans.model);
+}
+
 void MomentumIndicator::Update(void)
 {
     if (stealVelocity.LengthSq() <= 0.000001f) { return; }
@@ -72,8 +77,7 @@ void MomentumIndicator::Draw(void)
     // Apply the independent UI camera; do not replace CurrentCamera's pointer.
     uiCamera.Apply();
     SetCameraNearFar(1.0f, 1000.0f);
-    arrowTrans.Attach();
-    arrowTrans.Draw();
+    arrowShader.Draw(arrowTrans, stealVelocity.Length());
 
     SetDrawScreen(previousScreen);
     CurrentCamera::Get().Apply();
@@ -85,6 +89,7 @@ void MomentumIndicator::Draw(void)
 
 void MomentumIndicator::Release(void)
 {
+    arrowShader.Release();
     arrowTrans.Release();
     if (frameHandle >= 0) { DeleteGraph(frameHandle); frameHandle = -1; }
     if (tempScreenHandle >= 0) { DeleteGraph(tempScreenHandle); tempScreenHandle = -1; }

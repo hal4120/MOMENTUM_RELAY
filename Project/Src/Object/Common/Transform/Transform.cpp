@@ -138,7 +138,7 @@ MATRIX Transform::GetWorldMatrix(void) const
 	// 描画座標
 	const Vector3 drawPos =
 		pos + Vector3(
-			VTransform(centerDiff.ToVECTOR(), rotationMat)
+			VTransform((centerDiff * scale).ToVECTOR(), rotationMat)
 		);
 
 	// スケール

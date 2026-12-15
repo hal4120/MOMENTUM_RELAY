@@ -1,0 +1,13 @@
+diff --git a/Assets/MapEditor/Editor/CityMapExporter.cs b/Assets/MapEditor/Editor/CityMapExporter.cs
+--- a/Assets/MapEditor/Editor/CityMapExporter.cs
++++ b/Assets/MapEditor/Editor/CityMapExporter.cs
+@@ -20,3 +20,3 @@
+     {
+-        public int version = 1;
++        public int version = 2;
+         public string scene;
+@@ -245,3 +245,3 @@
+                     scale = new[] { scale.x, scale.y, scale.z },
+-                    length = gimmick.length * scale.x, ballRadius = gimmick.ballRadius * scale.x,
++                    length = gimmick.length, ballRadius = gimmick.ballRadius,
+                     initialAngle = gimmick.initialAngle

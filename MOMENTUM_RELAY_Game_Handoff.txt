@@ -1,46 +1,56 @@
-﻿モメンタム・リレー 引き継ぎメモ｜ゲーム本体
+モメンタム・リレー｜プロジェクト引き継ぎ
+確認日 2026-12-15（自宅PC）
 
-■ プロジェクトと起動
-リポジトリ https://github.com/hal4120/MOMENTUM_RELAY.git
-元PCのフォルダ C:\Project\MOMENTUM_RELAY
-確認時のブランチ main、HEAD 0e590e2（操作変更）
-Windows、Visual Studio 2022、C++ デスクトップ開発、MSVC v143、DxLib。
-Project/Project.sln を開き、Release / x64 でビルドする。
-出力先 Project/x64/Release/Project.exe。直接起動する場合の作業ディレクトリは Project.sln がある Project フォルダ。Data をそこから相対参照する。
-DxLib は Project/Lib/DxLib を参照。HLSL はビルド時に Project/Data/Shader に .cso として出力する。
-タイトルから Space または Enter でゲーム開始。ゲーム内の「2」キーで勢い操作ガイド。
+■ 1. 企画と制作状況
+卒業制作の3Dアクション。街の機械や暮らしは電気の代わりに「勢い（運動エネルギー）」で動く。一般家庭も専用機械や容器で勢いを利用でき、配達屋は特殊な道具で動く物から勢いを奪い、運び、自分や別の物へ渡せる。振り子の速度を自分に移して飛び、移動や仕掛けに使うのが遊びの核。
+現在のプレイ範囲はタイトル → TutorialStage01 → ゴールでゲームクリア。開始時はカメラがゴールを見せる。ステージ外へ落ちると開始地点へ戻る。企画上は、操作を覚えるチュートリアルから街のクエストを経てボス戦へつなぐ短い体験版を想定している。
 
-■ 別PCへ移す前に
-元PCにはコミット済みの 0e590e2 より新しい作業が残っている。コミットしてリモートへ反映するか、現在の作業フォルダを引き継ぐ。Git で移す場合は追跡済みの変更・削除に加え、未追跡の下記ファイルも含める。
-・Project/Src/Object/Common/MomentumActorBase/ の .h と .cpp
-・Project/Src/Object/Player/UI/TargetMomentumArrow.h と .cpp
-Project/Data/Maps/TutorialStage01/ の変更も必要。移行後は git status と git log で確認する。
-この引き継ぎ文書を作成した時点では、コミット・プッシュ・別PCでの起動は実施していない。
+■ 2. リポジトリと別PCでの準備
+ゲーム本体
+  https://github.com/hal4120/MOMENTUM_RELAY.git
+  自宅 D:\Project\MOMENTUM_RELAY / main / 確認時 31c6aef（プレイヤーの操作仕様変更）
+マップ制作
+  https://github.com/hal4120/MomentumMapEditor.git
+  自宅 D:\Project\MomentumMapEditor / main / 確認時 db530db（チュートリアルマップを追加）
 
-■ ゲームの目的と操作
-「勢い」で機械が動く街を舞台に、配達屋が動く物から奪った勢いを自分や別の物に渡す3Dアクション。試作マップは TutorialStage01。
-左クリック／RTの短押しは、離した瞬間に簡易選択の対象から奪う。保持中は対象へ渡す。
-左クリック／RTの長押しは、0.25秒で集中モード。離した瞬間に照準先と奪取・付与する。
-右クリック／LTは、押した瞬間に自分へ付与。未保持なら、選択先から奪ってそのまま使う。集中中に成功すると集中が終わり、左クリック／RTを離しても追加発動しない。
-専用の発動アニメーション待ちはなく、勢いの方向は元のまま。自分への付与は速度2.5倍、他の物への付与は従来倍率。
+・両方を別のフォルダにクローンするか、既存の作業フォルダを開く。各フォルダで git status -sb と git log -1 --oneline を確認する。各PCのパスは任意。Codexで両方を扱う場合は、それぞれの実フォルダを指定する。
+・ゲームは Windows、Visual Studio 2022 の「C++ によるデスクトップ開発」、MSVC v143、Windows SDK 10.0 系、DxLib 3.24b。DxLib のヘッダーは追跡済みだが .lib は .gitignore の対象。クローン先の Project/Lib/DxLib に、動作していたPCの同フォルダからライブラリ一式を引き継ぐか、同版の Visual C++ 向け配布物から補う。
+・Project/Project.sln を開き、Release / x64 でビルド。HLSL（Shader Model 5.0）はビルド時に Project/Data/Shader に .cso として生成される。.cso は Git の対象外。直接起動する場合は Project を作業ディレクトリにして x64/Release/Project.exe を起動する。Data の参照は作業ディレクトリからの相対パス。
+・Unity Hub では MomentumMapEditor のルートを開く。ProjectSettings/ProjectVersion.txt が指定する Editor は Unity 6000.3.8f1。初回インポートと Packages の解決を待つ。Unity はステージ制作・出力に使う。ゲームの通常起動には出力済みの TutorialStage01 が同梱されている。
+・旧 City の Project/Data/Maps/City/Models は Git の対象外。旧 City を再利用する場合は素材を別途引き継ぐ。現行の GameScene は TutorialStage01 をロードする。
+・この確認時、ゲーム側に矢印 MV1 の差し替え、旧矢印テクスチャ4枚の削除、未追跡の MomentumIndicatorArrowModel/（.blend、.fbx、.mv1）がある。Gitだけで移行するなら、引き継ぐ矢印変更をまとめて含める。作業フォルダを移す場合は未追跡ファイルも含める。Unity 側の作業ツリーは確認時点でクリーン。
 
-■ 主なコード
-Project/Src/Scene/SceneManager.cpp と SceneBase.cpp
-  シーン遷移、フェード、ロード、描画。暗転後にロード画面を1フレーム表示してから Load を開始する。
-Project/Src/Scene/Game/GameScene.cpp
-  TutorialStage01 を読み込み、CityCollisionActor、振り子、プレイヤー、ゴールを生成する。
-Project/Src/Object/Player/Player.cpp
-  単押し・長押し、ターゲット選択、即時奪取・付与の入口。
-Project/Src/Object/Common/MomentumActorBase/
-  VelSteal、VelGive、OnTargeted、OnUntargeted を管理。Player が保持する選択先・奪取元は MomentumActorBase*。自分への還元は自身の PhysicsBody に直接渡す。
-Project/Src/Manager/Camera/FollowRemote/ と CameraEvent/MomentumFocusCameraEvent.h
-  通常時はステージにレイキャストし、壁の25ユニット手前へ寄せる。障害物が消えるとゆっくり元に戻る。集中時は開始位置を固定し、時間倍率に関係なく視点だけ回転する。
-Project/Src/Object/Pendulum/Pendulum.cpp
-  揺れの加速度の係数は 1.4。TutorialStage01 の初期角は45°。Unity 再出力時の注意はマップエディター用メモを参照。
-Project/Src/Object/Player/UI/
-  MomentumIndicator は保持した勢いの画面UI。TargetMomentumArrow は選択対象の上に現在速度の方向と大きさを3D矢印で表示する。
+■ 3. 現行のプレイヤー操作と能力
+・タイトルは Space または Enter で開始。移動は WASD／左スティック、視点はマウス／右スティック、ジャンプは Space／A、ダッシュは左 Shift／X。ゲーム中は 1 で基本操作ガイド、2 で勢い操作ガイドを開閉、Esc でタイトルへ戻る。画面は 1440×810。
+・左クリック／RTの短押しは、離した瞬間に発動する。通常時はプレイヤーから1000ユニット以内で、カメラ前方の画面中央に近く、遮蔽物に隠れていない対象を毎フレーム選ぶ。未保持なら奪取、保持中なら対象へ付与。
+・左クリック／RTを250ms以上押すと集中モード。時間倍率を0.01にし、カメラ位置を固定したまま時間倍率に左右されず視点を回せる。照準の正面へ1000ユニットのレイを飛ばし、最初に当たった物が対象になれる場合に選択する。離した瞬間に奪取・付与して通常時に戻る。集中時の演出は TimeFreeze、CRT、照準十字。
+・右クリック／LTは押した瞬間に自己付与。未保持なら選択中の対象から奪ってそのまま使う。集中中に成功すると集中が解除され、左クリック／RTを後から離しても追加発動しない。発動アニメーションの待ち時間はない。
+・保持枠は1つ。奪った瞬間の速度ベクトルを保持し、奪われた対象は物理更新ごと停止する。他の対象か自分に渡すと、奪取元は速度ゼロで物理更新を再開する。奪取元自身に返した場合は保持速度をその対象に渡す。自己付与は取得方向の速度を2.5倍にして上書き。振り子が受け取る速度は揺れの接線方向に射影される。
+・選択中の対象はリムライト。画面UIの MomentumIndicator は保持中の勢いを表示し、TargetMomentumArrow は描画時点の速度を3D矢印で表す。表示位置と全体倍率は MomentumActorBase::GetMomentumIndicatorPlacement が返す。既定はアクター座標と1.0倍。振り子は先端球の進行方向側の表面に、1.3倍の矢印の尾を合わせる。矢印モデルの尾はロード後に頂点範囲から求める。モデルの前方は +X。矢印の向きが速度方向を示す。専用の MomentumArrow シェーダーは、速度2〜24に応じて水色から金色、赤橙色へ変え、矢印全体の明滅で強さを表す。保持中UIと選択中ターゲットの両方で使用し、描画位置は0.9秒周期で前へ出て基準位置へ戻る。
 
-■ 次に作業するとき
-・円柱と円すいの軸対称な矢印のモデル生成用画像を作成済み。ゲームは既存の MomentumIndicatorArrow を使っている。新モデルに置換するときは、現行描画の前方軸 +X と、原点・大きさを合わせる。色・発光で強さを示す専用シェーダーは未実装。
-・ロード時のメモリ増加は、CityMap が12件をまとめて非同期投入する条件で再現。ゲーム開始10秒後の専用メモリは一括1459～1595 MiB、1件ずつ1244 MiB、同期1227 MiB。計測版では各件の完了を同期で待った。通常版は一括のままなので、直すなら1フレームごとに完了を確認して順に投入し、ロード画面を動かし続ける。
-・別PCでは Release x64 で、タイトル遷移、壁際のカメラ、振り子からの奪取、空中での自己付与、矢印の折り返し表示を確認する。
+■ 4. ゲーム側のコード案内（以下のパスは Project/Src 基準）
+・Application/、Scene/SceneManager.cpp、Scene/SceneBase.cpp：起動、シーン管理、フェード、ロード、更新、描画。暗転後にロード画面を1フレーム描画してからロードを開始する。
+・Scene/Game/GameScene.cpp：TutorialStage01 のロード、CityCollisionActor・振り子・プレイヤー・ゴールの生成、操作ガイド、落下復帰。開始座標は (-100, 83, 680)、現行のゴール座標は (-864, 817.5, 12112)。ゴール接触からクリアへの遷移は Player::OnCollision。
+・Object/Player/Player.cpp：UpdateMomentumInput、FindQuickMomentumTarget、TransferMomentum、StartMomentumAim／EndMomentumAim。移動等は Object/Player/State/、表示は Object/Player/UI/、操作割り当ては Manager/Input/InputManager.cpp。
+・Object/Common/MomentumActorBase/ と PhysicsBody/：VelSteal／VelGive、ターゲット通知、停止と再開。PhysicsBody は Character／Dynamic／Kinematic のモードを持つ。キャラクターの移動処理は Object/Common/MotionController/。
+・Manager/Collision/：CollisionManager がチャンクで候補を絞り込み、接触判定・レイキャストを管理。ContactSolver が接触応答を担当。形状定義は Object/Common/Collider/。速度が大きいときの壁抜けや、段差・階段の挙動は、描画モデルと実際のコライダーの両方を確認する。
+・Manager/Camera/：CurrentCamera が現在のカメラへの入口。通常追従は FollowRemoteCamera。ステージへのレイキャストで壁の25ユニット手前に寄り、遮蔽物がなくなると徐々に元へ戻る。集中・開始時のカメラは CameraEvent/。描画先切替後にカメラがずれる場合は Apply のタイミングを確認する。
+・Object/Maps/：CityMap が JSON とモデルを読み込み、CityCollisionActor が専用コリジョンを生成。Object/Pendulum/Pendulum.cpp の揺れ加速度係数は1.4。GameScene は出力済み振り子に Y 軸90°の追加回転を掛ける。
+・Manager/Shader/ と Shader/：モデル用の基本・リムライト・水面・ゴール・スカイボックス等の HLSL とリソース管理。画面効果は Scene/Common/PostEffect/。シェーダーが読み込めない場合は .cso の生成と作業ディレクトリを確認する。
+
+シェーダー追加時のルール
+・Manager/Shader/ShaderTypeDefine.h の VERTEX_SHADER_TYPE／PIXEL_SHADER_TYPE に使用する型を定義し、ShaderResourceManager.h の対応表に .cso のベース名を登録する。描画側では ShaderResourceManager の CreateVertexShader／CreatePixelShader で登録済みリソースを準備し、GetVertexShader／GetPixelShader でハンドルを取得する。
+・HLSL を Project.vcxproj の FxCompile に登録し、Debug／Release の x64 で頂点またはピクセルの種類を指定する。Solution Explorer に出すため Project.vcxproj.filters にも登録する。
+
+■ 5. UnityでTutorialStage01を更新する手順
+1. MomentumMapEditor の Assets/Maps/TutorialStage01.unity を開く。編集して保存し、アクティブシーンの直下に有効な CityMapRoot が1つあることを確認。書き出すモデルと MeshCollider はこの下に置く。
+2. 描画用には MeshFilter／MeshRenderer、当たり判定には軽量な専用 MeshCollider を使う。階段を坂として通したい場合は Tools > Momentum Map Editor > Rebuild Stair Ramp Collision を参照。箱状の当たり形状は Create Box Collision Mesh from Selection で作成できる。メッシュを読み出せない警告が出たら Unity の Import Settings の Read/Write を確認する。
+3. 振り子は Assets/Gimmicks/Pendulum/Prefabs/Pendulum.prefab と PendulumGimmick が入口。movingRoot を指定し、正の均一スケールにする。Prefab の既定初期角は30°、現行ゲームの JSON は45°。同じ挙動で再出力するなら Unity の配置インスタンスで45°を確認する。90°の方向補正はゲーム側にもあるので、Unityで回転を調整した場合は実機で揺れる方向を確認する。
+4. Tools > Momentum Map Editor > Export Active Map (DxLib X) を実行。出力先には「親フォルダ」を選ぶ。ゲームへ直接出す場合は MOMENTUM_RELAY/Project/Data/Maps を選ぶと TutorialStage01/ に出る。別の場所で確認する場合は生成された TutorialStage01 フォルダ一式を同じ場所に反映する。既存の CityMap.json を更新する場合は確認ダイアログが出る。
+5. CityMap.json、Models/（.x と PNG）、CollisionMeshes/（三角形 .txt）、Pendulums/（振り子可動部）、ExportReport.txt を確認する。現行出力のレポートは配置51、メッシュコライダー50、ユニークモデル12、振り子1、スキップ0。Unity シェーダー、メタリック・法線マップ・透過などはこの出力で再現されない。
+6. ゲーム側は Unity 座標を150倍し、XZ基準 (125, 100) をゲーム座標 (-264, 0, 712) に対応させる。描画・衝突・振り子を含めてゲームで確認する。座標系を変更する場合は CityMap と CityCollisionActor の両方を確認する。自宅絶対パスを含む PendulumPrefabBuilder.IntegrateAndVerify は検証用。通常の書き出しには手順4のメニューを使う。
+
+■ 6. 動作確認と保留事項
+・Release x64 で、タイトルからロード画面が出てゲームに入ること、壁際のカメラ、振り子の方向・折り返し時の矢印、短押し奪取、長押し照準、自己付与、別対象への付与、奪取元の再開、階段・床・ゴール接触を順に確認する。ロード失敗時は Project/Log.txt とマップの ExportReport.txt、モデルや .cso の実ファイルを確認する。
+・過去のロード計測では、CityMap の12モデルを一括で非同期投入したとき、ゲーム開始10秒後の専用メモリが1459～1595 MiB。1件ずつでは1244 MiB、同期では1227 MiB。通常実装はシーン側の非同期設定を継承してまとめて発行する。再調査する場合は Release で同条件を測り、フレームごとに完了確認して順次投入する案を検討する。チャンク構築によるロード末尾の停止は別の計測項目。
+・この文書の更新時はコード、設定、Git状態、出力済みデータを照合した。Release x64 ビルドはこの実行環境で Windows SDK 探索時のレジストリ参照が拒否され、コンパイル前に MSB4184 で停止した。実機でのビルド・起動とUnityからの再出力は未確認。

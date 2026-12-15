@@ -10,6 +10,7 @@ struct PendulumDefinition
     Vector3 pivot;
     Quaternion rotation;
     Vector3 scale;
+    float localLength = 0.0f;
     float length = 0.0f;
     float ballRadius = 0.0f;
     float initialAngle = 30.0f;

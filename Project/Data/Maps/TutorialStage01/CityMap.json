@@ -1,5 +1,5 @@
 {
-    "version": 1,
+    "version": 2,
     "scene": "TutorialStage01",
     "coordinateSystem": "Unity world; left-handed; Y up; meters",
     "objects": [

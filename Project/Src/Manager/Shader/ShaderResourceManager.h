@@ -185,6 +185,7 @@ private:
 		},
 
 		// スカイボックス
+		{ VERTEX_SHADER_TYPE::MomentumArrow, "MomentumArrowVS" },
 		{
 			VERTEX_SHADER_TYPE::SkyBox,
 			"SkyBoxVS"
@@ -287,6 +288,7 @@ private:
 	#pragma endregion
 
 		// スカイボックス
+		{ PIXEL_SHADER_TYPE::MomentumArrow, "MomentumArrowPS" },
 		{
 			PIXEL_SHADER_TYPE::SkyBox,
 			"SkyBoxPS"

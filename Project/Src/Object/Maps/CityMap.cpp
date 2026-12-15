@@ -284,6 +284,12 @@ bool CityMap::Load(const std::string& jsonPath, const std::string& assetRoot) {
     //printfDx("CityMap: %d box colliders, %d mesh colliders\n", static_cast<int>(boxCollisions.size()), static_cast<int>(meshCollisions.size()));
     std::vector<std::string> pendulumEntries;
     if (!ReadObjectArray(json, "pendulums", pendulumEntries)) { Release(); return false; }
+    float mapVersion = 1.0f;
+    if (!pendulumEntries.empty() &&
+        (!ReadNumber(json, "version", mapVersion) || (mapVersion != 1.0f && mapVersion != 2.0f))) {
+        Release();
+        return false;
+    }
     for (const std::string& entry : pendulumEntries) {
         PendulumDefinition definition;
         std::string path;
@@ -313,8 +319,10 @@ bool CityMap::Load(const std::string& jsonPath, const std::string& assetRoot) {
             pivot[1] * 150.0f, (pivot[2] - 100.0f) * 150.0f + 712.0f);
         definition.rotation = Quaternion(rotation[0], rotation[1], rotation[2], rotation[3]).Normalized();
         definition.scale = Vector3(scale[0], scale[1], scale[2]) * 150.0f;
-        definition.length *= 150.0f;
-        definition.ballRadius *= 150.0f;
+        // Version 1 already included the Unity object scale in the exported dimensions.
+        definition.localLength = mapVersion == 1.0f ? definition.length / scale[1] : definition.length;
+        definition.length *= mapVersion == 1.0f ? 150.0f : definition.scale.y;
+        definition.ballRadius *= mapVersion == 1.0f ? 150.0f : definition.scale.x;
         pendulums.push_back(std::move(definition));
     }
     return !objects.empty() && errors == 0;

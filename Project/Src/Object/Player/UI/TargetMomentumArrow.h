@@ -1,6 +1,7 @@
 ﻿#pragma once
 
 #include "../../Common/ActorBase/ActorBase.h"
+#include "../../Common/Shader/MomentumArrowShader.h"
 
 class MomentumActorBase;
 
@@ -14,5 +15,10 @@ public:
     void Draw(void) override;
 
 private:
+    void SubInit(void) override;
+    void SubRelease(void) override;
+
+    MomentumArrowShader arrowShader;
+
     MomentumActorBase* const& target;
 };

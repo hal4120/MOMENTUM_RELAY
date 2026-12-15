@@ -41,6 +41,7 @@ enum class VERTEX_SHADER_TYPE
 
     // スカイボックス
     SkyBox,
+    MomentumArrow,
 };
 
 // ピクセルシェーダーの種類
@@ -97,6 +98,7 @@ enum class PIXEL_SHADER_TYPE
 
     // スカイボックス
     SkyBox,
+    MomentumArrow,
 };
 
 // 頂点タイプ

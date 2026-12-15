@@ -2,6 +2,7 @@
 
 #include "../../../Common/Vector2I.h"
 #include "../../Common/ActorBase/ActorBase.h"
+#include "../../Common/Shader/MomentumArrowShader.h"
 #include "../../../Manager/Camera/FixedPoint/FixedPointCamera.h"
 
 class MomentumIndicator : public ActorBase
@@ -16,6 +17,8 @@ public:
     void Release(void) override;
 
 private:
+    void SubInit(void) override;
+    MomentumArrowShader arrowShader;
 
     // デフォルト描画タイプ設定
     ACTOR_DRAW_TYPE DefaultDrawType(void)const override { return ACTOR_DRAW_TYPE::Ui; }

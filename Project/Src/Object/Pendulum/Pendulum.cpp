@@ -13,7 +13,8 @@ Pendulum::Pendulum(const PendulumDefinition& definition) :
         throw std::invalid_argument("Invalid pendulum dimensions.");
     }
     trans.scale = definition.scale;
-    trans.centerDiff = Vector3::Yonly(definition.length);
+    // Transform applies the model scale when drawing.
+    trans.centerDiff = Vector3::Yonly(definition.localLength);
     UpdatePose();
     trans.prevPos = trans.pos;
 }
@@ -61,6 +62,12 @@ void Pendulum::VelGive(const Vector3& velocity)
     angularVelocity = velocity.Dot(tangent) / definition.length;
     // The hinge absorbs the component that cannot move along the swing arc.
     GetPhysicsBody()->GiveVelocity(tangent * velocity.Dot(tangent));
+}
+
+MomentumActorBase::MomentumIndicatorPlacement Pendulum::GetMomentumIndicatorPlacement() const
+{
+    // UpdatePose sets trans.pos to the center of the pendulum ball.
+    return { trans.pos, 1.3f, definition.ballRadius };
 }
 
 void Pendulum::UpdatePose(void)
