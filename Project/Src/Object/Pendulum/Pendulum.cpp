@@ -43,8 +43,9 @@ void Pendulum::SubUpdate(void)
     const float timeScale = TimeScale::Get();
     if (timeScale <= 0.0f) { return; }
 
-    // Same world-unit gravity and frame convention as the other physics bodies.
-    angularVelocity -= (0.9f / definition.length) * std::sin(angle) * timeScale;
+    // U‚èŽq‚Ì—h‚ê‚ÆA‚»‚±‚©‚ç’D‚¦‚é¨‚¢‚Ì‹­‚³‚ð’²®‚·‚éB
+    constexpr float swingGravity = 1.4f;
+    angularVelocity -= (swingGravity / definition.length) * std::sin(angle) * timeScale;
     angle += angularVelocity * timeScale;
     UpdatePose();
 

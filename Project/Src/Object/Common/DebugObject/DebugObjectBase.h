@@ -4,14 +4,14 @@
 #include "../../../Manager/TimeScale/TimeScale.h"
 #include <cmath>
 
-#include "../ActorBase/ActorBase.h"
+#include "../MomentumActorBase/MomentumActorBase.h"
 
 #include "../../../Manager/Input/InputManager.h"
 #include "../../../Manager/Camera/CurrentCamera.h"
 
 #include "../Collider/ColliderBase.h"
 
-class DebugObjectBase : public ActorBase
+class DebugObjectBase : public MomentumActorBase
 {
 public:
 	DebugObjectBase(
@@ -23,7 +23,7 @@ public:
 
 		bool isOperator
 	) :
-		ActorBase(),
+		MomentumActorBase(),
 		isOperator(isOperator)
 	{
 		trans.pos = pos;
@@ -53,7 +53,7 @@ public:
 
 		bool isOperator
 	) :
-		ActorBase(parameterPath),
+		MomentumActorBase(parameterPath),
 		isOperator(isOperator)
 	{
 		trans.pos = pos;

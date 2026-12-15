@@ -2,6 +2,8 @@
 
 #include "../Common/CharacterBase/CharacterBase.h"
 
+class MomentumActorBase;
+
 class Player : public CharacterBase
 {
 public:
@@ -151,9 +153,9 @@ private:
 	void SubRelease(void)override;
 
 	void UpdateMomentumInput();
-	bool CanTargetMomentum(const ActorBase* actor) const;
-	ActorBase* FindQuickMomentumTarget() const;
-	void SetMomentumTarget(ActorBase* actor);
+	bool CanTargetMomentum(const MomentumActorBase* actor) const;
+	MomentumActorBase* FindQuickMomentumTarget() const;
+	void SetMomentumTarget(MomentumActorBase* actor);
 	bool TransferMomentum(bool toSelf);
 	void StartMomentumAim();
 	void EndMomentumAim();
@@ -171,12 +173,12 @@ private:
 	bool isInvincble = false;
 
 	// 勢い操作を実行するターゲット
-	ActorBase* target;
+	MomentumActorBase* target;
 
 	// 奪って保持している勢い
 	Vector3 stealVelocity;
 	// 奪って保持している勢いの元の持ち主
-	ActorBase* stealSource;
+	MomentumActorBase* stealSource;
 
 	// 今勢いを保持しているか（true = している、false = していない）
 	bool IsSteal(void)const { return (stealVelocity != 0.0f && stealSource != nullptr); }

@@ -2,6 +2,8 @@
 
 #include "../CameraBase.h"
 
+class CollisionManager;
+
 class FollowRemoteCamera : public CameraBase
 {
 public:
@@ -33,7 +35,10 @@ public:
 		this->targetPos = targetPos;
 	}
 
+	void SetStageCollision(CollisionManager* manager) { stageCollision = manager; }
+
 private:
+	CollisionManager* stageCollision = nullptr;
 	friend class MomentumFocusCameraEvent;
 	void UpdateFollow(float timeScale);
 	bool UpdateControlAngle(Vector3& angle, float timeScale) const;

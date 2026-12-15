@@ -5,6 +5,7 @@
 #include "../../../Application/Application.h"
 
 #include "../../Input/InputManager.h"
+#include "../../Collision/CollisionManager.h"
 #include "../../TimeScale/TimeScale.h"
 
 FollowRemoteCamera::FollowRemoteCamera(
@@ -56,6 +57,23 @@ void FollowRemoteCamera::UpdateFollow(float timeScale)
 	const float followRate = GetSmoothCameraMoveRate() * timeScale;
 	pos += (*targetPos + cameraOffset.TransMat(orbit) - pos) * followRate;
 	lookAtPos += (*targetPos + lookAtOffset.TransMat(orbit) - lookAtPos) * followRate;
+
+	// 壁に当たったフレームでカメラを寄せ、壁がなくなったら通常の追従補間で戻す。
+	if (stageCollision) {
+		const Vector3 offset = pos - *targetPos;
+		const float distance = offset.Length();
+		if (distance > 0.0f) {
+			const Vector3 direction = offset / distance;
+			constexpr float wallClearance = 25.0f;
+			const RaycastHit hit = stageCollision->RaycastStage(*targetPos, direction, distance + wallClearance);
+			if (hit.IsHit()) {
+				const float safeDistance = (std::max)(0.0f, hit.distance - wallClearance);
+				if (safeDistance < distance) { pos = *targetPos + direction * safeDistance; }
+			}
+		}
+	}
+
+	if ((lookAtPos - pos).LengthSq() < 0.0001f) { return; }
 
 	// 角度
 	rotation = CalcCameraRotation(pos, lookAtPos);

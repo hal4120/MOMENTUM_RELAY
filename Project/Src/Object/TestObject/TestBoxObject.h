@@ -1,11 +1,11 @@
 #pragma once
 
-#include "../Common/ActorBase/ActorBase.h"
+#include "../Common/MomentumActorBase/MomentumActorBase.h"
 
 class BoxCollider;
 
 // Box•¨—‚ÌŒŸØ—pBDebugObjectŒn‚ğ‰î‚³‚¸ActorBase‚ğ’¼ÚŒp³‚·‚éB
-class TestBoxObject : public ActorBase
+class TestBoxObject : public MomentumActorBase
 {
 public:
     enum class TestMode {

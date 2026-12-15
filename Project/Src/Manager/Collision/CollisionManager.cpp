@@ -3140,7 +3140,14 @@ RaycastHit CollisionManager::Raycast(const Vector3& origin, const Vector3& direc
     return hit;
 }
 
-bool CollisionManager::Raycast(const Vector3& origin, const Vector3& direction, float maxDistance, RaycastHit& result)
+RaycastHit CollisionManager::RaycastStage(const Vector3& origin, const Vector3& direction, float maxDistance)
+{
+    RaycastHit hit;
+    Raycast(origin, direction, maxDistance, hit, true);
+    return hit;
+}
+
+bool CollisionManager::Raycast(const Vector3& origin, const Vector3& direction, float maxDistance, RaycastHit& result, bool stageOnly)
 {
     result = RaycastHit{};
     constexpr float eps = 1.0e-6f;
@@ -3182,6 +3189,8 @@ bool CollisionManager::Raycast(const Vector3& origin, const Vector3& direction, 
 
         for (ColliderBase* collider : groupColliders[i].colliders) {
             if (!collider || !collider->GetJudgeFlg()) { continue; }
+            if (stageOnly && collider->GetTag() != COLLIDER_TAG::Stage &&
+                collider->GetTag() != COLLIDER_TAG::IceStage) { continue; }
 			if (
 				collider->GetTag() == COLLIDER_TAG::CameraLine ||
 				collider->GetTag() == COLLIDER_TAG::CameraPoint

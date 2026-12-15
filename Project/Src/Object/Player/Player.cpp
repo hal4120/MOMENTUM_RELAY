@@ -1,5 +1,7 @@
 #include "Player.h"
 
+#include "../Common/MomentumActorBase/MomentumActorBase.h"
+
 #include "../../Utility/Utility.h"
 #include "../../Manager/TimeScale/TimeScale.h"
 #include <cmath>
@@ -29,6 +31,7 @@
 #include "../Common/Shader/ModelDamageFlashShader.h"
 
 #include "UI/MomentumIndicator.h"
+#include "UI/TargetMomentumArrow.h"
 
 #include "Weapon/PlayerCollOperator.h"
 
@@ -154,6 +157,7 @@ void Player::Load(void)
 	AddChildActor(kickDownAttackCollOperator);
 
 	AddChildActor(new MomentumIndicator(stealVelocity));
+	AddChildActor(new TargetMomentumArrow(target));
 
 #pragma endregion
 
@@ -283,15 +287,15 @@ void Player::SubRelease(void)
 	if (momentumAiming) { TimeScale::GetIns().ChangeDefaultTimeScale(); }
 }
 
-bool Player::CanTargetMomentum(const ActorBase* actor) const
+bool Player::CanTargetMomentum(const MomentumActorBase* actor) const
 {
-	if (!actor || actor == this) { return false; }
+	if (!actor) { return false; }
 
 	const PhysicsBody* body = actor->GetPhysicsBody();
 	return body && (IsSteal() || (!body->IsFrozen() && body->GetVelocity() != 0.0f));
 }
 
-ActorBase* Player::FindQuickMomentumTarget() const
+MomentumActorBase* Player::FindQuickMomentumTarget() const
 {
 	const auto& camera = CurrentCamera::Get();
 	const Vector3 origin = camera.GetPos();
@@ -301,10 +305,12 @@ ActorBase* Player::FindQuickMomentumTarget() const
 	constexpr float range = 1000.0f;
 	constexpr float centerConeCos = 0.94f;
 	float bestAlignment = centerConeCos;
-	ActorBase* best = nullptr;
+	MomentumActorBase* best = nullptr;
 
 	for (ActorBase* actor : scene->GetActors()) {
-		if (!CanTargetMomentum(actor)) { continue; }
+		// 勢い操作に対応するアクターだけを簡易選択の候補にする。
+		auto* candidate = dynamic_cast<MomentumActorBase*>(actor);
+		if (!CanTargetMomentum(candidate)) { continue; }
 
 		for (const ColliderBase* collider : actor->GetColliders()) {
 			if (!collider->GetJudgeFlg()) { continue; }
@@ -322,7 +328,7 @@ ActorBase* Player::FindQuickMomentumTarget() const
 
 			const RaycastHit hit = scene->GetCollisionManager()->Raycast(origin, direction, distance);
 			if (hit.IsHit() && hit.collider->GetActor() == actor) {
-				best = actor;
+				best = candidate;
 				bestAlignment = alignment;
 			}
 		}
@@ -331,7 +337,7 @@ ActorBase* Player::FindQuickMomentumTarget() const
 	return best;
 }
 
-void Player::SetMomentumTarget(ActorBase* actor)
+void Player::SetMomentumTarget(MomentumActorBase* actor)
 {
 	if (actor == target) { return; }
 	if (target) { target->OnUntargeted(); }
@@ -349,9 +355,14 @@ bool Player::TransferMomentum(bool toSelf)
 		if (!toSelf) { return true; }
 	}
 
-	ActorBase* recipient = toSelf ? this : target;
-	if (stealSource != recipient) { stealSource->VelGive(Vector3(0.0f)); }
-	recipient->VelGive(stealVelocity);
+	// 奪取元以外へ渡す場合は、奪取元の物理更新を速度ゼロで再開する。
+	if (toSelf || stealSource != target) { stealSource->VelGive(Vector3(0.0f)); }
+	// 自分に使う場合は、プレイヤーの物理ボディへ直接速度を渡す。
+	if (toSelf) {
+		constexpr float selfMomentumMultiplier = 2.5f;
+		GetPhysicsBody()->GiveVelocity(stealVelocity * selfMomentumMultiplier);
+	}
+	else { target->VelGive(stealVelocity); }
 	stealVelocity = Vector3(0.0f);
 	stealSource = nullptr;
 	return true;
@@ -399,7 +410,8 @@ void Player::UpdateMomentumInput()
 		const auto* scene = SceneManager::GetIns().GetScene();
 		const RaycastHit hit = scene->GetCollisionManager()->Raycast(
 			camera.GetPos(), camera.GetRotation().Rotate(Vector3::Zonly(1.0f)), 1000.0f);
-		ActorBase* aimed = hit.IsHit() ? hit.collider->GetActor() : nullptr;
+		// 照準に最初に当たったアクターが勢い操作に対応しているかを確認する。
+		auto* aimed = hit.IsHit() ? dynamic_cast<MomentumActorBase*>(hit.collider->GetActor()) : nullptr;
 
 		SetMomentumTarget(CanTargetMomentum(aimed) ? aimed : nullptr);
 	}

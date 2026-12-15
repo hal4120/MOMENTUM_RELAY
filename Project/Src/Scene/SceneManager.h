@@ -230,6 +230,7 @@ private:
 
 	// Œ»İ“Ç‚İ‚İ’†‚ÌƒV[ƒ“
 	std::unique_ptr<SceneBase> loadingScene;
+	bool loadingScreenDrawn = false;
 
 	// “Ç‚İ‚İŠ®—¹Œã‚Ì”½‰f•û–@
 	LOAD_COMMIT loadCommit;

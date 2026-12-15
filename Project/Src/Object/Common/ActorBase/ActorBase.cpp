@@ -17,7 +17,6 @@
 
 #include "../Shader/ShaderBase.h"
 #include "../Shader/DefaultShader.h"
-#include "../Shader/RimLightShader.h"
 
 #include "../DataLoad/ParameterLoad.h"
 
@@ -236,36 +235,6 @@ void ActorBase::DrawColliderDebug(void) const
 	for (ColliderBase* collider : GetColliders()) {
 		if (collider->GetJudgeFlg()) collider->DrawDebug(); 
 	}
-}
-
-Vector3 ActorBase::VelSteal(void)
-{
-    if (physicsBody == nullptr) { return Vector3(0.0f); }
-
-    const Vector3 taken = physicsBody->StealVelocity();
-    
-    return taken;
-}
-
-void ActorBase::VelGive(const Vector3& vel)
-{
-	if (physicsBody == nullptr) { return; }
-
-    physicsBody->GiveVelocity(vel);
-}
-
-void ActorBase::OnTargeted()
-{
-	// リムライトをつける
-	CreateShader(new RimLightShader(SHADER_VERTEX_TYPE::Frame1));
-}
-
-void ActorBase::OnUntargeted()
-{
-	// 現在のシェーダー破棄
-	ResetShader();
-	// デフォルトシェーダーに戻す
-	DefaultCreateShader();
 }
 
 void ActorBase::EnablePhysics(void)

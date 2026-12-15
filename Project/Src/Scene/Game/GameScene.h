@@ -21,7 +21,8 @@ private:
 	void SubPostLoad(void)override;
 
 	// ‰Šú‰»
-	void SubPostInit(void)override;
+
+	void SubPreInit(void) override;	void SubPostInit(void)override;
 
 	// XV
 	void SubPostUpdate(void)override;

@@ -175,11 +175,8 @@ bool CityMap::Load(const std::string& jsonPath, const std::string& assetRoot) {
             }
             modelFile.close();
 
-            // Preserve the original DxLib async setting even when load fails.
-            const int previousAsync = GetUseASyncLoadFlag();
-            SetUseASyncLoadFlag(FALSE);
+            // Inherit the scene loader's async setting. Validate the handle after loading completes.
             handle = MV1LoadModel(full.c_str());
-            SetUseASyncLoadFlag(previousAsync);
 
             if (handle < 0) {
                 printfDx("CityMap: model load failed: %s\n", full.c_str());
@@ -321,6 +318,17 @@ bool CityMap::Load(const std::string& jsonPath, const std::string& assetRoot) {
         pendulums.push_back(std::move(definition));
     }
     return !objects.empty() && errors == 0;
+}
+
+bool CityMap::ValidateLoadedModels() const
+{
+    bool valid = true;
+    for (const auto& [path, handle] : models) {
+        if (MV1GetFrameNum(handle) > 0) { continue; }
+        printfDx("CityMap: model load failed: %s\n", path.c_str());
+        valid = false;
+    }
+    return valid;
 }
 
 void CityMap::Draw() const

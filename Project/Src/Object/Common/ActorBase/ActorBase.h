@@ -89,15 +89,7 @@ public:
 
 	// 接触時の物理応答を行うかどうか（true = 応答する、false = 応答しない）
 	bool IsContactResponseEnabled(void)const { return contactResponseEnabled; }
-	// 勢いを奪われる
-	Vector3 VelSteal(void);
-	// 勢いを与えられる
-	virtual void VelGive(const Vector3& vel);
 
-	// プレイヤーのエイム状態でターゲットになった時
-	virtual void OnTargeted();
-	// プレイヤーのエイム状態でターゲットから外れた時
-	virtual void OnUntargeted();
 
 private:
 

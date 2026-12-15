@@ -1,8 +1,8 @@
 #pragma once
 
-#include "../Common/ActorBase/ActorBase.h"
+#include "../Common/MomentumActorBase/MomentumActorBase.h"
 
-class TestObject : public ActorBase
+class TestObject : public MomentumActorBase
 {
 public:
 	TestObject(const Vector3& initPos,const Vector3& MOVE_POWER);

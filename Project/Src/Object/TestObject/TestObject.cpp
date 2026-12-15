@@ -9,7 +9,7 @@
 int TestObject::modelHandleOriginal = -1;
 
 TestObject::TestObject(const Vector3& initPos, const Vector3& MOVE_POWER) :
-	ActorBase(),
+	MomentumActorBase(),
 
 	MOVE_POWER(MOVE_POWER),
 

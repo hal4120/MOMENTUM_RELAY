@@ -6,7 +6,7 @@
 int TestBoxObject::modelHandleOriginal = -1;
 
 TestBoxObject::TestBoxObject(const Vector3& size, const Vector3& pos, TestMode mode) :
-    ActorBase(), testMode(mode), boxSize(size)
+    MomentumActorBase(), testMode(mode), boxSize(size)
 {
     trans.pos = pos;
 

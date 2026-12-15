@@ -1,9 +1,9 @@
 #pragma once
 
-#include "../Common/ActorBase/ActorBase.h"
+#include "../Common/MomentumActorBase/MomentumActorBase.h"
 #include "PendulumDefinition.h"
 
-class Pendulum : public ActorBase
+class Pendulum : public MomentumActorBase
 {
 public:
     explicit Pendulum(const PendulumDefinition& definition);

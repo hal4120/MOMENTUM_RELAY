@@ -123,6 +123,12 @@ void SceneManager::Update(void)
 
 void SceneManager::Draw(void)
 {
+	if (loadingScene != nullptr) {
+		Loading::GetInstance()->Draw();
+		loadingScreenDrawn = true;
+		return;
+	}
+
 	// シーンが存在する場合、透明シーンの範囲だけ下から描画する
 	if (!scenes.empty())	{
 		// 透明シーンの下も描画対象に含めるため、描画開始インデックスを取得する
@@ -132,9 +138,6 @@ void SceneManager::Draw(void)
 
 	// フェードは必ず最前面へ描画する
 	if (fade != nullptr) { fade->Draw(); }
-
-	// ロード中はシーンの上へLoading画面を描画する
-	if (loadingScene != nullptr) { Loading::GetInstance()->Draw(); }
 }
 
 #pragma region 公開シーン遷移関数
@@ -393,6 +396,7 @@ void SceneManager::StartLoad(std::unique_ptr<SceneBase> scene, LOAD_COMMIT commi
 
 	// 新規シーンをロード中としてローカル変数で保持する
 	loadingScene = std::move(scene);
+	loadingScreenDrawn = false;
 
 	// ロード完了後の反映方法をローカル変数で保持する
 	loadCommit = commit;
@@ -414,14 +418,21 @@ void SceneManager::StartLoad(std::unique_ptr<SceneBase> scene, LOAD_COMMIT commi
 		return;
 	}
 
-	// DxLibの非同期ロードフラグを有効にしてからシーンのLoadを呼ぶ
-	Loading::GetInstance()->StartAsyncLoad();
-	loadingScene->Load();
-	Loading::GetInstance()->EndAsyncLoad();
 }
 
 void SceneManager::UpdateLoading(void)
 {
+	// ロード画面を描画し、画面に表示した次のフレームでシーンのロードを始める。
+	if (!loadingScreenDrawn) { return; }
+
+	if (loadingScene->GetState() == SceneBase::STATE::Created) {
+		auto* loading = Loading::GetInstance();
+		loading->StartAsyncLoad();
+		loadingScene->Load();
+		loading->EndAsyncLoad();
+	}
+
+
 	// ローディング画面の更新を行う
 	Loading::GetInstance()->Update();
 

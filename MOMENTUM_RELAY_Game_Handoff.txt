@@ -1,0 +1,46 @@
+﻿モメンタム・リレー 引き継ぎメモ｜ゲーム本体
+
+■ プロジェクトと起動
+リポジトリ https://github.com/hal4120/MOMENTUM_RELAY.git
+元PCのフォルダ C:\Project\MOMENTUM_RELAY
+確認時のブランチ main、HEAD 0e590e2（操作変更）
+Windows、Visual Studio 2022、C++ デスクトップ開発、MSVC v143、DxLib。
+Project/Project.sln を開き、Release / x64 でビルドする。
+出力先 Project/x64/Release/Project.exe。直接起動する場合の作業ディレクトリは Project.sln がある Project フォルダ。Data をそこから相対参照する。
+DxLib は Project/Lib/DxLib を参照。HLSL はビルド時に Project/Data/Shader に .cso として出力する。
+タイトルから Space または Enter でゲーム開始。ゲーム内の「2」キーで勢い操作ガイド。
+
+■ 別PCへ移す前に
+元PCにはコミット済みの 0e590e2 より新しい作業が残っている。コミットしてリモートへ反映するか、現在の作業フォルダを引き継ぐ。Git で移す場合は追跡済みの変更・削除に加え、未追跡の下記ファイルも含める。
+・Project/Src/Object/Common/MomentumActorBase/ の .h と .cpp
+・Project/Src/Object/Player/UI/TargetMomentumArrow.h と .cpp
+Project/Data/Maps/TutorialStage01/ の変更も必要。移行後は git status と git log で確認する。
+この引き継ぎ文書を作成した時点では、コミット・プッシュ・別PCでの起動は実施していない。
+
+■ ゲームの目的と操作
+「勢い」で機械が動く街を舞台に、配達屋が動く物から奪った勢いを自分や別の物に渡す3Dアクション。試作マップは TutorialStage01。
+左クリック／RTの短押しは、離した瞬間に簡易選択の対象から奪う。保持中は対象へ渡す。
+左クリック／RTの長押しは、0.25秒で集中モード。離した瞬間に照準先と奪取・付与する。
+右クリック／LTは、押した瞬間に自分へ付与。未保持なら、選択先から奪ってそのまま使う。集中中に成功すると集中が終わり、左クリック／RTを離しても追加発動しない。
+専用の発動アニメーション待ちはなく、勢いの方向は元のまま。自分への付与は速度2.5倍、他の物への付与は従来倍率。
+
+■ 主なコード
+Project/Src/Scene/SceneManager.cpp と SceneBase.cpp
+  シーン遷移、フェード、ロード、描画。暗転後にロード画面を1フレーム表示してから Load を開始する。
+Project/Src/Scene/Game/GameScene.cpp
+  TutorialStage01 を読み込み、CityCollisionActor、振り子、プレイヤー、ゴールを生成する。
+Project/Src/Object/Player/Player.cpp
+  単押し・長押し、ターゲット選択、即時奪取・付与の入口。
+Project/Src/Object/Common/MomentumActorBase/
+  VelSteal、VelGive、OnTargeted、OnUntargeted を管理。Player が保持する選択先・奪取元は MomentumActorBase*。自分への還元は自身の PhysicsBody に直接渡す。
+Project/Src/Manager/Camera/FollowRemote/ と CameraEvent/MomentumFocusCameraEvent.h
+  通常時はステージにレイキャストし、壁の25ユニット手前へ寄せる。障害物が消えるとゆっくり元に戻る。集中時は開始位置を固定し、時間倍率に関係なく視点だけ回転する。
+Project/Src/Object/Pendulum/Pendulum.cpp
+  揺れの加速度の係数は 1.4。TutorialStage01 の初期角は45°。Unity 再出力時の注意はマップエディター用メモを参照。
+Project/Src/Object/Player/UI/
+  MomentumIndicator は保持した勢いの画面UI。TargetMomentumArrow は選択対象の上に現在速度の方向と大きさを3D矢印で表示する。
+
+■ 次に作業するとき
+・円柱と円すいの軸対称な矢印のモデル生成用画像を作成済み。ゲームは既存の MomentumIndicatorArrow を使っている。新モデルに置換するときは、現行描画の前方軸 +X と、原点・大きさを合わせる。色・発光で強さを示す専用シェーダーは未実装。
+・ロード時のメモリ増加は、CityMap が12件をまとめて非同期投入する条件で再現。ゲーム開始10秒後の専用メモリは一括1459～1595 MiB、1件ずつ1244 MiB、同期1227 MiB。計測版では各件の完了を同期で待った。通常版は一括のままなので、直すなら1フレームごとに完了を確認して順に投入し、ロード画面を動かし続ける。
+・別PCでは Release x64 で、タイトル遷移、壁際のカメラ、振り子からの奪取、空中での自己付与、矢印の折り返し表示を確認する。

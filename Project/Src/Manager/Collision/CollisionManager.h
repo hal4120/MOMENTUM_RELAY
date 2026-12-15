@@ -142,8 +142,9 @@ public:
 	/// <param name="maxDistance">検索する最大距離</param>
 	/// <param name="result">最も近くで命中したコライダーと命中情報</param>
 	/// <returns></returns>
-	bool Raycast(const Vector3& origin, const Vector3& direction, float maxDistance, RaycastHit& result);
+	bool Raycast(const Vector3& origin, const Vector3& direction, float maxDistance, RaycastHit& result, bool stageOnly = false);
 	RaycastHit Raycast(const Vector3& origin, const Vector3& direction, float maxDistance);
+	RaycastHit RaycastStage(const Vector3& origin, const Vector3& direction, float maxDistance);
 
 	// チャンク描画
 	void DrawChunkGrid(const Vector3& cameraPos) const;

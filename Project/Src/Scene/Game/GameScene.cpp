@@ -90,6 +90,13 @@ void GameScene::SubPostLoad(void)
 	AddActor(new Player);
 }
 
+void GameScene::SubPreInit(void)
+{
+    if (!map->ValidateLoadedModels()) {
+        throw std::runtime_error("Failed to finish loading TutorialStage01 models.");
+    }
+}
+
 void GameScene::SubPostInit(void)
 {
     // SceneManagerにGameSceneが登録された後にイベントを開始する。
@@ -165,7 +172,9 @@ void GameScene::SubPreRelease(void)
 
 void GameScene::CreateCamera(void)
 {
-	camera = new FollowRemoteCamera(&ActorSerch<Player>(actors)->GetTrans().pos);
+	auto* followCamera = new FollowRemoteCamera(&ActorSerch<Player>(actors)->GetTrans().pos);
+	followCamera->SetStageCollision(GetCollisionManager());
+	camera = followCamera;
 
 	// カメラの当たり判定オペレーターを追加
 	AddActor(new CameraPointCollOperator(camera->GetPos()));

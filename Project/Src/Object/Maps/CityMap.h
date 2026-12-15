@@ -11,6 +11,7 @@ public:
     CityMap() = default;
 
     bool Load(const std::string& jsonPath, const std::string& assetRoot);
+    bool ValidateLoadedModels() const;
     void Draw() const;
     void Release();
     size_t GetObjectCount() const { return objects.size(); }
