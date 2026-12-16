@@ -191,6 +191,22 @@
     <ClCompile Include="Src\Object\Common\Shader\DefaultShader.cpp" />
     <ClCompile Include="Src\Object\Common\Shader\GoalFieldShader.cpp" />
     <ClCompile Include="Src\Object\Common\Shader\MomentumArrowShader.cpp" />
+    <ClCompile Include="Src\Object\Common\Effect\DustBurstActor.cpp" />
+    <ClCompile Include="Src\Object\Common\Effect\EffectBase.cpp" />
+    <ClCompile Include="Src\Object\Common\Effect\MomentumArrowEffect.cpp" />
+    <ClCompile Include="Src\Object\Common\Effect\ExplosionActor.cpp" />
+    <ClCompile Include="Src\Object\Common\Effect\FlameBreathActor.cpp" />
+    <ClCompile Include="Src\Object\Common\Effect\HitSparkActor.cpp" />
+    <ClCompile Include="Src\Object\Common\Effect\RushAuraActor.cpp" />
+    <ClCompile Include="Src\Object\Common\Effect\StampDustActor.cpp" />
+    <ClCompile Include="Src\Object\Common\Effect\SupportParticleActor.cpp" />
+    <ClCompile Include="Src\Object\Common\Shader\DustBurstShader.cpp" />
+    <ClCompile Include="Src\Object\Common\Shader\FlameBreathShader.cpp" />
+    <ClCompile Include="Src\Object\Common\Shader\HitSparkShader.cpp" />
+    <ClCompile Include="Src\Object\Common\Shader\ExplosionShader.cpp" />
+    <ClCompile Include="Src\Object\Common\Shader\RushAuraShader.cpp" />
+    <ClCompile Include="Src\Object\Common\Shader\StampDustShader.cpp" />
+    <ClCompile Include="Src\Object\Common\Shader\SupportParticleShader.cpp" />
     <ClCompile Include="Src\Object\Common\Shader\ModelDamageFlashShader.cpp" />
     <ClCompile Include="Src\Object\Common\Shader\RimLightShader.cpp" />
     <ClCompile Include="Src\Object\Common\Shader\ShaderBase.cpp" />
@@ -297,6 +313,22 @@
     <ClInclude Include="Src\Object\Common\Shader\DefaultShader.h" />
     <ClInclude Include="Src\Object\Common\Shader\GoalFieldShader.h" />
     <ClInclude Include="Src\Object\Common\Shader\MomentumArrowShader.h" />
+    <ClInclude Include="Src\Object\Common\Effect\DustBurstActor.h" />
+    <ClInclude Include="Src\Object\Common\Effect\EffectBase.h" />
+    <ClInclude Include="Src\Object\Common\Effect\MomentumArrowEffect.h" />
+    <ClInclude Include="Src\Object\Common\Effect\ExplosionActor.h" />
+    <ClInclude Include="Src\Object\Common\Effect\FlameBreathActor.h" />
+    <ClInclude Include="Src\Object\Common\Effect\HitSparkActor.h" />
+    <ClInclude Include="Src\Object\Common\Effect\RushAuraActor.h" />
+    <ClInclude Include="Src\Object\Common\Effect\StampDustActor.h" />
+    <ClInclude Include="Src\Object\Common\Effect\SupportParticleActor.h" />
+    <ClInclude Include="Src\Object\Common\Shader\DustBurstShader.h" />
+    <ClInclude Include="Src\Object\Common\Shader\FlameBreathShader.h" />
+    <ClInclude Include="Src\Object\Common\Shader\HitSparkShader.h" />
+    <ClInclude Include="Src\Object\Common\Shader\ExplosionShader.h" />
+    <ClInclude Include="Src\Object\Common\Shader\RushAuraShader.h" />
+    <ClInclude Include="Src\Object\Common\Shader\StampDustShader.h" />
+    <ClInclude Include="Src\Object\Common\Shader\SupportParticleShader.h" />
     <ClInclude Include="Src\Object\Common\Shader\ModelDamageFlashShader.h" />
     <ClInclude Include="Src\Object\Common\Shader\RimLightShader.h" />
     <ClInclude Include="Src\Object\Common\Shader\ShaderBase.h" />
@@ -423,6 +455,62 @@
       <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Vertex</ShaderType>
     </FxCompile>
     <None Include="Src\Shader\MomentumArrow\MomentumArrowVarying.hlsli" />
+    <FxCompile Include="Src\Shader\DustBurst\DustBurstVS.hlsl">
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Vertex</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Vertex</ShaderType>
+    </FxCompile>
+    <FxCompile Include="Src\Shader\DustBurst\DustBurstPS.hlsl">
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Pixel</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Pixel</ShaderType>
+    </FxCompile>
+    <FxCompile Include="Src\Shader\FlameBreath\FlameBreathVS.hlsl">
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Vertex</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Vertex</ShaderType>
+    </FxCompile>
+    <FxCompile Include="Src\Shader\FlameBreath\FlameBreathPS.hlsl">
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Pixel</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Pixel</ShaderType>
+    </FxCompile>
+    <FxCompile Include="Src\Shader\HitSpark\HitSparkVS.hlsl">
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Vertex</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Vertex</ShaderType>
+    </FxCompile>
+    <FxCompile Include="Src\Shader\HitSpark\HitSparkPS.hlsl">
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Pixel</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Pixel</ShaderType>
+    </FxCompile>
+    <FxCompile Include="Src\Shader\PurpleExplosion\PurpleExplosionVS.hlsl">
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Vertex</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Vertex</ShaderType>
+    </FxCompile>
+    <FxCompile Include="Src\Shader\PurpleExplosion\PurpleExplosionPS.hlsl">
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Pixel</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Pixel</ShaderType>
+    </FxCompile>
+    <FxCompile Include="Src\Shader\RushAura\RushAuraVS.hlsl">
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Vertex</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Vertex</ShaderType>
+    </FxCompile>
+    <FxCompile Include="Src\Shader\RushAura\RushAuraPS.hlsl">
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Pixel</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Pixel</ShaderType>
+    </FxCompile>
+    <FxCompile Include="Src\Shader\StampDust\StampDustVS.hlsl">
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Vertex</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Vertex</ShaderType>
+    </FxCompile>
+    <FxCompile Include="Src\Shader\StampDust\StampDustPS.hlsl">
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Pixel</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Pixel</ShaderType>
+    </FxCompile>
+    <FxCompile Include="Src\Shader\SupportParticle\SupportParticleVS.hlsl">
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Vertex</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Vertex</ShaderType>
+    </FxCompile>
+    <FxCompile Include="Src\Shader\SupportParticle\SupportParticlePS.hlsl">
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Pixel</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Pixel</ShaderType>
+    </FxCompile>
     <FxCompile Include="Src\Shader\MomentumArrow\MomentumArrowVS.hlsl">
       <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Vertex</ShaderType>
       <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Vertex</ShaderType>

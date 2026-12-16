@@ -42,6 +42,13 @@ enum class VERTEX_SHADER_TYPE
     // スカイボックス
     SkyBox,
     MomentumArrow,
+    DustBurst,
+    FlameBreath,
+    HitSpark,
+    PurpleExplosion,
+    RushAura,
+    StampDust,
+    SupportParticle,
 };
 
 // ピクセルシェーダーの種類
@@ -99,6 +106,13 @@ enum class PIXEL_SHADER_TYPE
     // スカイボックス
     SkyBox,
     MomentumArrow,
+    DustBurst,
+    FlameBreath,
+    HitSpark,
+    PurpleExplosion,
+    RushAura,
+    StampDust,
+    SupportParticle,
 };
 
 // 頂点タイプ

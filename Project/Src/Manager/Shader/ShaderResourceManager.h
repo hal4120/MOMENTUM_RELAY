@@ -186,6 +186,13 @@ private:
 
 		// スカイボックス
 		{ VERTEX_SHADER_TYPE::MomentumArrow, "MomentumArrowVS" },
+		{ VERTEX_SHADER_TYPE::DustBurst, "DustBurstVS" },
+		{ VERTEX_SHADER_TYPE::FlameBreath, "FlameBreathVS" },
+		{ VERTEX_SHADER_TYPE::HitSpark, "HitSparkVS" },
+		{ VERTEX_SHADER_TYPE::PurpleExplosion, "PurpleExplosionVS" },
+		{ VERTEX_SHADER_TYPE::RushAura, "RushAuraVS" },
+		{ VERTEX_SHADER_TYPE::StampDust, "StampDustVS" },
+		{ VERTEX_SHADER_TYPE::SupportParticle, "SupportParticleVS" },
 		{
 			VERTEX_SHADER_TYPE::SkyBox,
 			"SkyBoxVS"
@@ -289,6 +296,13 @@ private:
 
 		// スカイボックス
 		{ PIXEL_SHADER_TYPE::MomentumArrow, "MomentumArrowPS" },
+		{ PIXEL_SHADER_TYPE::DustBurst, "DustBurstPS" },
+		{ PIXEL_SHADER_TYPE::FlameBreath, "FlameBreathPS" },
+		{ PIXEL_SHADER_TYPE::HitSpark, "HitSparkPS" },
+		{ PIXEL_SHADER_TYPE::PurpleExplosion, "PurpleExplosionPS" },
+		{ PIXEL_SHADER_TYPE::RushAura, "RushAuraPS" },
+		{ PIXEL_SHADER_TYPE::StampDust, "StampDustPS" },
+		{ PIXEL_SHADER_TYPE::SupportParticle, "SupportParticlePS" },
 		{
 			PIXEL_SHADER_TYPE::SkyBox,
 			"SkyBoxPS"

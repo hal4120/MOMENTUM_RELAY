@@ -1,21 +1,24 @@
 #pragma once
-
 #include "ShaderBase.h"
 
-struct Transform;
-
-class MomentumArrowShader : private ShaderBase
+class MomentumArrowShader final : public ShaderBase
 {
 public:
-    void Init(int model);
-    void Draw(Transform& transform, float speed);
+    void Init() override;
+    void Apply() override;
+    void ResetApply() override;
     void Release() override;
-
-    float GetTailX() const { return tailX; }
+    bool IsReady() const;
+    void SetParameters(float strength, float elapsedSeconds, float motionCycle, bool isHalo);
 
 private:
+    struct Parameters {
+        float strength = 0.0f;
+        float elapsed = 0.0f;
+        float halo = 0.0f;
+        float motionCycle = 0.0f;
+    };
+    static_assert(sizeof(Parameters) == 16);
+    Parameters parameters;
     int constantBuffer = -1;
-    float tailX = 0.0f;
-    float inverseLength = 0.0f;
-    long long startTime = 0;
 };

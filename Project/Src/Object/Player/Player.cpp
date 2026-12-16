@@ -23,7 +23,6 @@
 #include "../Common/MotionController/GroundMotionController.h"
 
 #include "../../Scene/Common/PostEffect/FocusLinesPostEffect/FocusLinesPostEffect.h"
-#include "../../Scene/Common/PostEffect/CRTPostEffect/CRTPostEffect.h"
 
 #include "../Common/Shader/DefaultShader.h"
 #include "../Common/Shader/RimLightShader.h"
@@ -379,7 +378,6 @@ void Player::StartMomentumAim()
 
 	auto* scene = SceneManager::GetIns().GetScene();
 	scene->AddPostEffect(new TimeFreezePostEffect());
-	scene->AddPostEffect(new CRTPostEffect(1.0f, 0.05f));
 	scene->AddPostEffect(new AimCrosshairPostEffect());
 }
 
@@ -391,7 +389,6 @@ void Player::EndMomentumAim()
 
 	auto* scene = SceneManager::GetIns().GetScene();
 	scene->RemovePostEffect<AimCrosshairPostEffect>();
-	scene->RemovePostEffect<CRTPostEffect>();
 	scene->RemovePostEffect<TimeFreezePostEffect>();
 	CurrentCamera::Get().EndEvent();
 }
