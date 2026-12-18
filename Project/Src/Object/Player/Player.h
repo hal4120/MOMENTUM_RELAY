@@ -6,8 +6,9 @@ class MomentumActorBase;
 
 class Player : public CharacterBase
 {
+    const Vector3 spawnPosition;
 public:
-	Player();
+	explicit Player(const Vector3& start);
 	~Player()override = default;
 
 	// ì«Ç›çûÇ›

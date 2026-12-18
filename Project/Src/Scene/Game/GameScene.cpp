@@ -48,6 +48,17 @@
 
 #include "../../Object/Player/Player.h"
 
+#include "../../Manager/Collision/CollisionManager.h"
+#include <cstdlib>
+#include <cstring>
+
+bool GameScene::BenchmarkRequested()
+{
+    for (int i = 1; i < __argc; ++i)
+        if (std::strcmp(__argv[i], "--canal-benchmark") == 0) return true;
+    return false;
+}
+
 GameScene::GameScene() :
 	SceneBase(),
 
@@ -67,33 +78,55 @@ void GameScene::SubPostLoad(void)
 	ShaderResourceManager::GetIns().CreateVertexShader(VERTEX_SHADER_TYPE::Default1Frame);
 	ShaderResourceManager::GetIns().CreateVertexShader(VERTEX_SHADER_TYPE::RimLight1Frame);
 
-	map = new CityMap();
-	if (!map->Load("Data/Maps/TutorialStage01/CityMap.json", "Data/Maps/TutorialStage01")) {
-		throw std::runtime_error("Failed to load TutorialStage01 map. Export it from Unity first.");
+	for (int i = 1; i < __argc; ++i) {
+        if (std::strcmp(__argv[i], "--tutorial") == 0) canalPerf = false;
+        else {
+            for (int scale : {1, 2, 4, 8}) {
+                const std::string flag = scale == 1 ? "--canal-perf" : "--canal-perf-" + std::to_string(scale) + "x";
+                if (flag == __argv[i]) {
+                    canalPerf = true;
+                    renderScale = scale;
+                }
+            }
+        }
+    }
+    if (canalPerf) playerStart = Vector3(-3435.29235f, 82.5f, -1887.20528f);
+    const std::string root = canalPerf ? "Data/Maps/CanalCity_PerfTest" : "Data/Maps/TutorialStage01";
+    const std::string variant = renderScale == 1 ? "Static" : "Render" + std::to_string(renderScale) + "x";
+    const std::string path = root + (canalPerf ? "/CityMap.Perf" + variant + ".json" : "/CityMap.json");
+    if (canalPerf && BenchmarkRequested()) {
+        std::ifstream input(root + "/BenchmarkRoute.txt");
+        Vector3 point;
+        while (input >> point.x >> point.y >> point.z) route.push_back(point);
+        if (route.size() != 1000) throw std::runtime_error("Invalid CanalCity benchmark route");
+    }
+    map = new CityMap();
+	if (!map->Load(path, root)) {
+		throw std::runtime_error("Failed to load " + path);
 	}
 	AddActor(new CityCollisionActor(*map));
 
 	GoalArea* goal = new GoalArea();
 	AddActor(goal);
-	goal->SetPos(Vector3(-864.0f, 817.5f, 12112.0f));
+	goal->SetPos(canalPerf ? Vector3(7321.6938f, 442.5f, -171.384935f) : Vector3(-864.0f, 817.5f, 12112.0f));
 
 #pragma region テストオブジェクト
 
 	const Quaternion pendulumYaw = Quaternion::FromRotationY(DX_PI_F * 0.5f);
 	for (PendulumDefinition definition : map->GetPendulums()) {
-		definition.rotation = pendulumYaw * definition.rotation;
+		if (!canalPerf) definition.rotation = pendulumYaw * definition.rotation;
 		AddActor(new Pendulum(definition));
 	}
 
 #pragma endregion
 
-	AddActor(new Player);
+	AddActor(new Player(playerStart));
 }
 
 void GameScene::SubPreInit(void)
 {
     if (!map->ValidateLoadedModels()) {
-        throw std::runtime_error("Failed to finish loading TutorialStage01 models.");
+        throw std::runtime_error("Failed to finish loading map models.");
     }
 }
 
@@ -103,6 +136,7 @@ void GameScene::SubPostInit(void)
     // Load中のCreateCamera()から開始するとGetScene()が旧シーンを返す。
     const Vector3& goalPos = ActorSerch<GoalArea>(actors)->GetTrans().pos;
 
+    if (!route.empty()) return;
     camera->StartEvent(
         new GameStartCameraEvent(
             GameStartCameraEvent::LookAt,
@@ -115,11 +149,19 @@ void GameScene::SubPostInit(void)
     );
 }
 
+void GameScene::SubPreUpdate()
+{
+    if (route.empty()) return;
+    Player* player = ActorSerch<Player>(actors);
+    player->SetPos(route[routeFrame < 0 ? 0 : routeFrame]);
+    player->GetPhysicsBody()->SetVelocity(Vector3(0.0f));
+}
+
 void GameScene::SubPostUpdate(void)
 {
     Player* player = ActorSerch<Player>(actors);
     if (player != nullptr && player->GetTrans().pos.y < -1000.0f) {
-        player->SetPos(Vector3(-100.0f, 83.0f, 680.0f));
+        player->SetPos(playerStart);
         player->GetPhysicsBody()->SetVelocity(Vector3(0.0f));
     }
 	// ゲーム終了処理
@@ -152,7 +194,43 @@ void GameScene::SubPostUpdate(void)
 
 void GameScene::SubPreDraw(void)
 {
-	map->Draw();
+	if (!canalPerf) {
+        map->Draw();
+        return;
+    }
+    if (!route.empty()) {
+        const auto& target = route[routeFrame < 0 ? 0 : routeFrame];
+        camera->SetPos(target + Vector3(-600, 400, 0));
+        camera->SetRotation(Quaternion::FromRotationY(DX_PI_F * 0.5f) * Quaternion::FromRotationX(0.45f));
+        camera->SetFov(DX_PI_F / 3);
+        camera->Apply();
+    }
+    if (!previousDraw) {
+        std::string name = "CanalPerf";
+        if (!route.empty()) name += ".Benchmark";
+        if (renderScale != 1 || !route.empty()) name += "." + std::to_string(renderScale) + "x";
+#ifdef _DEBUG
+        name += ".Debug";
+
+#endif
+        samples.open(name + ".csv");
+        samples << "frameMs,mapCpuMs,chunksMs,matchingMs,solverMs,candidates,uniquePairs,hits,x,y,z\n";
+    }
+    const auto start = GetNowHiPerformanceCount();
+    map->Draw();
+    const double drawMs = (GetNowHiPerformanceCount() - start) / 1000.0;
+    if (previousDraw && samples && (route.empty() || routeFrame >= 0)) {
+        const auto& c = GetCollisionManager()->GetCheckStats();
+        const auto& p = ActorSerch<Player>(actors)->GetTrans().pos;
+        samples << (start - previousDraw) / 1000.0 << ',' << drawMs << ',' << c.buildChunksMs
+                << ',' << c.matchingMs << ',' << c.solverMs << ',' << c.pairCandidates
+                << ',' << c.uniquePairs << ',' << c.hitPairs << ',' << p.x << ',' << p.y << ',' << p.z << '\n';
+    }
+    previousDraw = start;
+    if (!route.empty() && ++routeFrame == static_cast<int>(route.size())) {
+        samples.close();
+        App::GetIns().GameEnd();
+    }
 }
 
 void GameScene::SubUiDraw(void)

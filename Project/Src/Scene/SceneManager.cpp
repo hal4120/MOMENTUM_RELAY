@@ -53,7 +53,7 @@ void SceneManager::Init(void)
 	Init3D();
 
 	// 最初のタイトルシーンは予約を経由せず、この初期化処理内で読み込みを開始する
-	StartLoad(CreateScene(SCENE_ID::Title), LOAD_COMMIT::Jump);
+	StartLoad(CreateScene(GameScene::BenchmarkRequested() ? SCENE_ID::Game : SCENE_ID::Title), LOAD_COMMIT::Jump);
 }
 
 void SceneManager::Release(void)

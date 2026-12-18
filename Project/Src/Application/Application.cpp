@@ -115,6 +115,7 @@ void Application::Run(void)
 
 		// フレームレートデバッグ描画
 		if (IsDrawDebug()) { fps->DrawFrameRate(); }
+		fps->DrawFrameRate(); 
 
 		// 描画が完了した背面画面を表に持ってくる
 		ScreenFlip();

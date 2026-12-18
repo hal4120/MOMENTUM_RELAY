@@ -1,4 +1,6 @@
 #pragma once
+#include <fstream>
+#include "../../Common/Vector3.h"
 
 #include"../SceneBase.h"
 
@@ -8,6 +10,7 @@ class GameScene : public SceneBase
 {
 public:
 	GameScene();
+    static bool BenchmarkRequested();
 	~GameScene()override = default;
 
 private:
@@ -45,4 +48,12 @@ private:
 	void DrawMomentumGuide(void);
 
 	CityMap* map;
+    bool canalPerf = true;
+    int renderScale = 1;
+    std::vector<Vector3> route;
+    int routeFrame = -120; // Warm up at the first camera position.
+    void SubPreUpdate() override;
+    Vector3 playerStart = Vector3(-100, 83, 680);
+    long long previousDraw = 0;
+    std::ofstream samples;
 };

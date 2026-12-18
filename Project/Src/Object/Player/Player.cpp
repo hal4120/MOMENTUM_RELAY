@@ -43,8 +43,9 @@
 
 bool Player::isFirstCameraEvent = true;
 
-Player::Player() :
+Player::Player(const Vector3& start) :
 	CharacterBase(),
+    spawnPosition(start),
 
 	target(nullptr),
 
@@ -245,7 +246,7 @@ void Player::Load(void)
 
 #pragma endregion
 
-	trans.pos = Vector3(-100, 83, 680);
+	trans.pos = spawnPosition;
 }
 
 void Player::DefaultCreateShader(void)
