@@ -101,20 +101,29 @@ void GameScene::SubPostLoad(void)
 	ShaderResourceManager::GetIns().CreateVertexShader(VERTEX_SHADER_TYPE::Default1Frame);
 	ShaderResourceManager::GetIns().CreateVertexShader(VERTEX_SHADER_TYPE::RimLight1Frame);
 
-	for (int i = 1; i < __argc; ++i) {
-        if (std::strcmp(__argv[i], "--tutorial") == 0) canalPerf = false;
+	enum class Stage { CanalBend, CanalCity, Tutorial };
+    Stage stage = BenchmarkRequested() || RideTestRequested() ? Stage::CanalCity : Stage::CanalBend;
+    for (int i = 1; i < __argc; ++i) {
+        const std::string arg = __argv[i];
+        if (arg == "--tutorial") stage = Stage::Tutorial;
+        else if (arg == "--harbour") stage = Stage::CanalCity;
         else {
             for (int scale : {1, 2, 4, 8}) {
                 const std::string flag = scale == 1 ? "--canal-perf" : "--canal-perf-" + std::to_string(scale) + "x";
-                if (flag == __argv[i]) {
-                    canalPerf = true;
+                if (flag == arg) {
+                    stage = Stage::CanalCity;
                     renderScale = scale;
                 }
             }
         }
     }
+    canalPerf = stage == Stage::CanalCity;
+    const bool tutorial = stage == Stage::Tutorial;
+    if (stage == Stage::CanalBend)
+        playerStart = Vector3(-1710.0f, 82.5f, -11639.0f); // Unity PlayerStart (115.36, 0.55, 17.66)
     if (canalPerf) playerStart = Vector3(-3435.29235f, 82.5f, -1887.20528f);
-    const std::string root = canalPerf ? "Data/Maps/CanalCity_PerfTest" : "Data/Maps/TutorialStage01";
+    const std::string root = canalPerf ? "Data/Maps/CanalCity_PerfTest" :
+        tutorial ? "Data/Maps/TutorialStage01" : "Data/Maps/CanalBend";
     const std::string variant = renderScale == 1 ? "Static" : "Render" + std::to_string(renderScale) + "x";
     const bool playCity = canalPerf && renderScale == 1 && !BenchmarkRequested();
     const std::string path = root + (playCity ? "/CityMap.Play.json" :
@@ -131,7 +140,7 @@ void GameScene::SubPostLoad(void)
 	}
 	AddActor(new CityCollisionActor(*map));
 
-    // Preserve the original benchmark workload and the tutorial.
+    // CanalBend already includes the harbour.
     if (playCity) {
         const std::string port = "Data/Maps/SouthHarbour";
         harbour = std::make_unique<CityMap>();
@@ -155,13 +164,14 @@ void GameScene::SubPostLoad(void)
 
 	GoalArea* goal = new GoalArea();
 	AddActor(goal);
-	goal->SetPos(canalPerf ? Vector3(7321.6938f, 442.5f, -171.384935f) : Vector3(-864.0f, 817.5f, 12112.0f));
+	goal->SetPos(stage == Stage::CanalBend ? Vector3(7321.6938f, 1396.5f, -171.384935f) :
+        canalPerf ? Vector3(7321.6938f, 442.5f, -171.384935f) : Vector3(-864.0f, 817.5f, 12112.0f));
 
 #pragma region テストオブジェクト
 
 	const Quaternion pendulumYaw = Quaternion::FromRotationY(DX_PI_F * 0.5f);
 	for (PendulumDefinition definition : map->GetPendulums()) {
-		if (!canalPerf) definition.rotation = pendulumYaw * definition.rotation;
+		if (tutorial) definition.rotation = pendulumYaw * definition.rotation;
 		AddActor(new Pendulum(definition));
 	}
 
