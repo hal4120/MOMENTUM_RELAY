@@ -5,7 +5,7 @@
 #include "../../Object/Common/Transform/Transform.h"
 #include "../Pendulum/PendulumDefinition.h"
 
-// Static map renderer. Model handles are shared and owned by this class.
+// Map renderer. Model handles are shared and owned by this class.
 class CityMap {
 public:
     CityMap() = default;
@@ -13,6 +13,14 @@ public:
     bool Load(const std::string& jsonPath, const std::string& assetRoot);
     bool ValidateLoadedModels() const;
     void Draw() const;
+    bool LoadDrives(const std::string& path);
+    void Animate(double seconds);
+    struct Platform {
+        size_t drive;
+        Vector3 center, size;
+    };
+    const std::vector<Platform>& Platforms() const { return platforms; }
+    Vector3 PlatformOffset(size_t drive) const { return drives[drive].offset * 150.0f; }
     void Release();
     size_t GetObjectCount() const { return objects.size(); }
     size_t GetModelCount() const { return models.size(); }
@@ -32,6 +40,22 @@ public:
     const std::vector<MeshCollision>& GetMeshCollisions() const { return meshCollisions; }
 
 private:
+    struct Drive {
+        std::string kind;
+        int parent;
+        Vector3 pivot, axis, end, offset;
+        float amount, period, phase;
+        Quaternion rotation;
+    };
+    std::vector<Drive> drives;
+    std::vector<Platform> platforms;
+    struct Binding {
+        size_t model;
+        int drive;
+        Vector3 pos, scale;
+        Quaternion rotation;
+    };
+    std::vector<Binding> bindings;
     struct Instance {
         std::string meshName;
         int handle = -1;

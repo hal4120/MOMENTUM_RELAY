@@ -1,3 +1,27 @@
+﻿モメンタム・リレー　学校での再開メモ　2026年12月20日夜～21日未明
+
+■ 最初に開くもの
+学校では MomentumMapEditor と MOMENTUM_RELAY の両方で git status -sb を確認。学校側の作業を保存してから、それぞれ main で git pull --ff-only origin main を実行する。履歴が分岐していたら上書きせず差分を照合する。
+Unity Hubで MomentumMapEditor を追加。Unity 6000.3.8f1 で Assets/Maps/CanalBend.unity を開く。旧作の CanalCity.unity は保存用。別シーンのまま維持する。
+ゲームは MOMENTUM_RELAY/Project/Project.sln を Visual Studio 2022（C++、Release x64）で開く。作業ディレクトリは Project。DxLib の .lib は Git 管理外。学校側の Project/Lib/DxLib に既存のライブラリを残す。
+マップ制作側は https://github.com/hal4120/MomentumMapEditor 、ゲーム側は https://github.com/hal4120/MOMENTUM_RELAY 。両方の main に今回の作業を記録。
+
+■ 今の街
+港から旧北門を経て上流へ約400m。建物やプレイヤーの縮尺を維持し、上流に180m拡張。住宅171区画、橋5本、空中レール12路線。CityMapRoot の倍率は1。旧市街の港に運搬船、対岸の振り子塔の隣にパン屋。大振り子の軸受けの向きも修正済み。
+Hierarchy の 11_MomentumRail は港の初期路線、13_Waterfront は船着き場と商店、14_AerialRoutes は旧市街の追加路線、15_UpperCanal は新市街。UpperLines は新区画の4路線。旧北門の塔は地区の境目に残した。
+目標画像は References/CanalCity/Concepts/、現状は References/CanalCity/Previews/ExpandedTown.png（左が港、右が上流）、ExpandedUpper.png、ExpandedGate.png。マルチビューは References/CanalCity/Multiview/。
+実施済みのUnity側確認は両岸の床732地点、階段と橋440地点のレイ判定、12路線の往復位置のサンプル確認。全路地の実プレイは未確認。
+
+■ 今夜の出力と注意点
+MOMENTUM_RELAY/Project/Data/Maps/CanalBend/CityMap.json が新しいDxLib向け出力。Models、CollisionMeshes、Pendulums、ExportReport.txt を同じフォルダのまま扱う。配置2295、通常Xモデル202、当たり判定668、振り子1、描画スキップ0、警告なし。JSONからの参照871ファイルとXモデルのテクスチャ参照89件を確認。
+標準メニュー Tools > Momentum Map Editor > Export Active Map (DxLib X) は親フォルダを指定。標準出力は MeshCollider のみなので今回は一時シーン上で BoxCollider 10個（PierFloor 8枚、運搬船、パン屋）をメッシュ化した。再出力はまず別フォルダを使う。再現用の参考コードは References/CanalCity/SchoolExport.cs.txt。出力前にシーンを保存し、別の作業コピーで使用。元のシーンに変換したメッシュを重複保存しない。
+ゲームの起動先は変更していない。現在の GameScene.cpp は通常起動で CanalCity_PerfTest/CityMap.Play.json と SouthHarbour を読む。--tutorial は TutorialStage01。新しい街の実機ロード、描画、衝突、負荷は未検証。
+次にゲームで確認するなら、既存モードを残し CanalBend 単独を読む選択肢を作る。旧港の二重読み込みを避ける。PlayerStart は Unity ワールド (115.36, 0.55, 17.66)、現行換算の開始候補は (-1710, 82.5, -11639)。船着き場での接地を確認。CanalDrive と CanalRailShuttle の動作は今回の標準JSONには含まれない。gimmicks は空、振り子は専用データあり。旧港の Drives.txt と乗れる床の仕組みを参照し、レールの重りから勢いを奪う処理やリフト・貨物列車の追従を別途検証する。
+
+■ 次のチャットに貼る文
+MomentumMapEditor の CanalBend.unity を引き継いでください。まず引き継ぎメモと俯瞰・目標画像、学校側の差分を確認してください。旧市街の明るい地中海風の雰囲気を維持し、上流の新市街の運河沿いから生活感と勢いを利用するインフラを作り込んでください。街は一括スケーリングせず、道幅、庭と塀、家と階段の干渉、プレイヤー目線を重視。既存プレハブを活用し、目立つ新モデルは先に白背景の4面図を渡して、こちらが生成したモデルを使ってください。床や小さな金具はその場で作成可。可動部は独立させ、完成した仕掛けを一つのプレハブにまとめる方針です。旧CanalCityと既存のゲームモードは残してください。
+
+──────── 以前の記録（12月15日時点。起動先等は上記を優先） ────────
 モメンタム・リレー｜プロジェクト引き継ぎ
 確認日 2026-12-15（自宅PC）
 
@@ -54,3 +78,4 @@
 ・Release x64 で、タイトルからロード画面が出てゲームに入ること、壁際のカメラ、振り子の方向・折り返し時の矢印、短押し奪取、長押し照準、自己付与、別対象への付与、奪取元の再開、階段・床・ゴール接触を順に確認する。ロード失敗時は Project/Log.txt とマップの ExportReport.txt、モデルや .cso の実ファイルを確認する。
 ・過去のロード計測では、CityMap の12モデルを一括で非同期投入したとき、ゲーム開始10秒後の専用メモリが1459～1595 MiB。1件ずつでは1244 MiB、同期では1227 MiB。通常実装はシーン側の非同期設定を継承してまとめて発行する。再調査する場合は Release で同条件を測り、フレームごとに完了確認して順次投入する案を検討する。チャンク構築によるロード末尾の停止は別の計測項目。
 ・この文書の更新時はコード、設定、Git状態、出力済みデータを照合した。Release x64 ビルドはこの実行環境で Windows SDK 探索時のレジストリ参照が拒否され、コンパイル前に MSB4184 で停止した。実機でのビルド・起動とUnityからの再出力は未確認。
+

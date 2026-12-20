@@ -339,6 +339,77 @@ bool CityMap::ValidateLoadedModels() const
     return valid;
 }
 
+// Bindings reference the exact renderer order of the companion CityMap.json.
+// Pivots and axes are in rest-world space. Apply child motion before its parent.
+bool CityMap::LoadDrives(const std::string& path)
+{
+    std::ifstream input(path);
+    std::string token;
+    int version;
+    if (!(input >> token >> version) || token != "CanalDrives" || version != 1) return false;
+    auto read = [&](Vector3& v) { return bool(input >> v.x >> v.y >> v.z); };
+    while (input >> token) {
+        if (token == "drive") {
+            Drive d{};
+            if (!(input >> d.kind >> d.parent) || !read(d.pivot) || !read(d.axis) || !read(d.end)
+                || !(input >> d.amount >> d.period >> d.phase) || d.period < 0.1f
+                || d.parent < -1 || d.parent >= static_cast<int>(drives.size())
+                || (d.kind != "Travel" && d.kind != "Spin" && d.kind != "Swing" && d.kind != "Cable")) return false;
+            drives.push_back(d);
+        } else if (token == "bind") {
+            size_t index;
+            int drive;
+            if (!(input >> index >> drive) || index >= objects.size() || drive < 0
+                || drive >= static_cast<int>(drives.size())) return false;
+            const auto& t = objects[index].transform;
+            bindings.push_back({index, drive, t.pos, t.scale, t.rotation});
+        } else if (token == "box") {
+            Platform p{};
+            if (!(input >> p.drive) || p.drive >= drives.size() || drives[p.drive].kind != "Travel"
+                || !read(p.center) || !read(p.size)) return false;
+            p.center = (p.center - Vector3(125,0,100)) * 150.0f + Vector3(-264,0,712);
+            p.size *= 150.0f;
+            platforms.push_back(p);
+        } else return false;
+    }
+    return input.eof() && !bindings.empty() && !platforms.empty();
+}
+
+void CityMap::Animate(double seconds)
+{
+    for (auto& d : drives) {
+        const float t = static_cast<float>(0.5 - 0.5 * std::cos(6.283185307179586 * (d.phase + seconds / d.period)));
+        if (d.kind == "Travel" || d.kind == "Cable")
+            d.offset = d.axis * (d.amount * t);
+        else {
+            const double degrees = d.amount * (d.kind == "Spin" ? seconds : t);
+            d.rotation = Quaternion::FromAxisAngle(d.axis, static_cast<float>(std::fmod(degrees,360.0)) * DX_PI_F / 180.0f);
+        }
+    }
+    for (const auto& b : bindings) {
+        auto& t = objects[b.model].transform;
+        t.pos = b.pos;
+        t.scale = b.scale;
+        t.rotation = b.rotation;
+        for (int id = b.drive; id >= 0; id = drives[id].parent) {
+            const Drive& d = drives[id];
+            if (d.kind == "Travel") t.pos += d.offset;
+            else if (d.kind == "Cable") {
+                const auto delta = d.end + d.offset - d.pivot;
+                t.pos = d.pivot + delta * 0.5f;
+                t.scale.y = delta.Length();
+                const auto dir = delta.Normalized();
+                // Shortest arc from local +Y, including a straight downward cable.
+                t.rotation = dir.y < -0.999999f ? Quaternion::FromRotationX(DX_PI_F)
+                    : Quaternion(dir.z, 0, -dir.x, 1 + dir.y).Normalized();
+            } else {
+                t.pos = d.pivot + d.rotation.Rotate(t.pos - d.pivot);
+                t.rotation = d.rotation * t.rotation;
+            }
+        }
+    }
+}
+
 void CityMap::Draw() const
 {
     // マップ描画時だけライティングを無効化
@@ -380,6 +451,9 @@ void CityMap::Draw() const
 }
 
 void CityMap::Release() {
+    drives.clear();
+    bindings.clear();
+    platforms.clear();
     pendulums.clear();
     boxCollisions.clear();
     meshCollisions.clear();

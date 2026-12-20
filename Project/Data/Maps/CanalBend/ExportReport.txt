@@ -1,0 +1,12 @@
+DxLib X export
+Scene: CanalBend
+Instances: 2295
+Mesh colliders: 668
+Unique X models: 202
+Skipped: 0
+Pendulums: 1
+
+Supported: MeshFilter/MeshRenderer, triangles, UV0, normals, material base color and main texture.
+Not supported: Unity shaders, metallic/roughness, normal maps, transparency, skinned meshes, terrain, complex material graphs.
+Textures are converted to PNG beside each X file. Check output in DxLib Model Viewer before importing all.
+Warnings:

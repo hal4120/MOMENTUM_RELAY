@@ -265,12 +265,14 @@ void Player::OnCollision(COLLIDER_TAG ownTag, const ColliderBase& other, const C
 void Player::SubOnPushed(COLLIDER_TAG ownTag, const ColliderBase& other, const Vector3& pushVec)
 {
 	ActorBase::SubOnPushed(ownTag, other, pushVec);
+    if (pushVec.y > 0 && pushVec.Abs().MaxElement().y > 0) groundActor = other.GetActor();
 
 	if (other.GetTag() == COLLIDER_TAG::IceStage && pushVec.Abs().MaxElement().y > 0.0f) { nowIsOnIce = true; }
 }
 
 void Player::SubUpdate(void)
 {
+    groundActor = nullptr;
 	prevIsOnIce = nowIsOnIce;
 	nowIsOnIce = false;
 

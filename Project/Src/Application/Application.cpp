@@ -1,4 +1,6 @@
 #include "Application.h"
+#include <cstdlib>
+#include <cstring>
 
 #include "../pch.h"
 
@@ -45,6 +47,12 @@ void Application::Init(void)
 #endif // _DEBUG
 
 	SetAlwaysRunFlag(false);
+    for (int i = 1; i < __argc; ++i) {
+        if (std::strcmp(__argv[i], "--harbour-test") != 0) continue;
+        ChangeWindowMode(true);
+        SetWindowVisibleFlag(FALSE);
+        SetAlwaysRunFlag(TRUE);
+    }
 
 	// DxLib‚Ì‰Šú‰»
 	isInitFail = false;

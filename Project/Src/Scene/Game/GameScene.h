@@ -11,7 +11,8 @@ class GameScene : public SceneBase
 public:
 	GameScene();
     static bool BenchmarkRequested();
-	~GameScene()override = default;
+    static bool RideTestRequested();
+	~GameScene()override;
 
 private:
 
@@ -48,6 +49,11 @@ private:
 	void DrawMomentumGuide(void);
 
 	CityMap* map;
+    std::unique_ptr<CityMap> harbour;
+    std::vector<ActorBase*> platforms;
+    double harbourSeconds = 0;
+    int rideFrame = -1;
+    std::ofstream rideLog;
     bool canalPerf = true;
     int renderScale = 1;
     std::vector<Vector3> route;

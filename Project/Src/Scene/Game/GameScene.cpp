@@ -29,6 +29,7 @@
 #include "../Common/PostEffect/UnderWaterPostEffect/UnderWaterPostEffect.h"
 
 #include "../../Object/Maps/CityMap.h"
+#include "../../Object/Common/Collider/BoxCollider.h"
 #include "../../Object/Maps/CityCollisionActor.h"
 
 #include	"../../Object/Common/DebugObject/BoxDebugObject.h"
@@ -51,6 +52,28 @@
 #include "../../Manager/Collision/CollisionManager.h"
 #include <cstdlib>
 #include <cstring>
+
+namespace {
+    // Movable for broad-phase updates, with no dynamic body for the solver to displace.
+    class MovingDeck final : public ActorBase {
+    public:
+        explicit MovingDeck(const CityMap::Platform& p) {
+            SetColliderMobility(COLLIDER_MOBILITY::Movable);
+            SetPos(p.center);
+            AddCollider(new BoxCollider(COLLIDER_TAG::Stage, p.size));
+        }
+        void Load() override {}
+    };
+}
+
+GameScene::~GameScene() = default;
+
+bool GameScene::RideTestRequested()
+{
+    for (int i = 1; i < __argc; ++i)
+        if (std::strcmp(__argv[i], "--harbour-test") == 0) return true;
+    return false;
+}
 
 bool GameScene::BenchmarkRequested()
 {
@@ -93,7 +116,9 @@ void GameScene::SubPostLoad(void)
     if (canalPerf) playerStart = Vector3(-3435.29235f, 82.5f, -1887.20528f);
     const std::string root = canalPerf ? "Data/Maps/CanalCity_PerfTest" : "Data/Maps/TutorialStage01";
     const std::string variant = renderScale == 1 ? "Static" : "Render" + std::to_string(renderScale) + "x";
-    const std::string path = root + (canalPerf ? "/CityMap.Perf" + variant + ".json" : "/CityMap.json");
+    const bool playCity = canalPerf && renderScale == 1 && !BenchmarkRequested();
+    const std::string path = root + (playCity ? "/CityMap.Play.json" :
+        canalPerf ? "/CityMap.Perf" + variant + ".json" : "/CityMap.json");
     if (canalPerf && BenchmarkRequested()) {
         std::ifstream input(root + "/BenchmarkRoute.txt");
         Vector3 point;
@@ -105,6 +130,28 @@ void GameScene::SubPostLoad(void)
 		throw std::runtime_error("Failed to load " + path);
 	}
 	AddActor(new CityCollisionActor(*map));
+
+    // Preserve the original benchmark workload and the tutorial.
+    if (playCity) {
+        const std::string port = "Data/Maps/SouthHarbour";
+        harbour = std::make_unique<CityMap>();
+        if (!harbour->Load(port + "/CityMap.json", port) || !harbour->LoadDrives(port + "/Drives.txt"))
+            throw std::runtime_error("Failed to load SouthHarbour");
+        AddActor(new CityCollisionActor(*harbour));
+        for (const auto& p : harbour->Platforms()) {
+            auto* deck = new MovingDeck(p);
+            platforms.push_back(deck);
+            AddActor(deck);
+        }
+        if (RideTestRequested()) {
+            rideFrame = 0;
+            rideLog.open("x64/HarbourRide.csv");
+            rideLog << "frame,x,y,z,deck\n";
+        }
+        for (int i = 1; i < __argc; ++i)
+            if (std::strcmp(__argv[i], "--harbour") == 0)
+                playerStart = Vector3(-429, 100, -11470);
+    }
 
 	GoalArea* goal = new GoalArea();
 	AddActor(goal);
@@ -125,7 +172,7 @@ void GameScene::SubPostLoad(void)
 
 void GameScene::SubPreInit(void)
 {
-    if (!map->ValidateLoadedModels()) {
+    if (!map->ValidateLoadedModels() || (harbour && !harbour->ValidateLoadedModels())) {
         throw std::runtime_error("Failed to finish loading map models.");
     }
 }
@@ -136,7 +183,7 @@ void GameScene::SubPostInit(void)
     // Load中のCreateCamera()から開始するとGetScene()が旧シーンを返す。
     const Vector3& goalPos = ActorSerch<GoalArea>(actors)->GetTrans().pos;
 
-    if (!route.empty()) return;
+    if (!route.empty() || rideFrame >= 0) return;
     camera->StartEvent(
         new GameStartCameraEvent(
             GameStartCameraEvent::LookAt,
@@ -151,6 +198,32 @@ void GameScene::SubPostInit(void)
 
 void GameScene::SubPreUpdate()
 {
+    if (harbour) {
+        Player* rider = ActorSerch<Player>(actors);
+        harbourSeconds += TimeScale::Get() / 60.0;
+        harbour->Animate(harbourSeconds);
+        for (size_t i = 0; i < platforms.size(); ++i) {
+            auto* deck = platforms[i];
+            const auto& p = harbour->Platforms()[i];
+            const auto next = p.center + harbour->PlatformOffset(p.drive);
+            if (rider->GroundActor() == deck && rider->GetPhysicsBody()->GetVelocity().y <= 0.01f)
+                rider->SetPos(rider->GetTrans().pos + (next - deck->GetTrans().pos));
+            deck->SetPos(next);
+        }
+        if (rideFrame == 1630) rider->GetPhysicsBody()->SetVelocity(Vector3::Yonly(20.0f));
+        if (rideFrame == 0 || rideFrame == 480 || rideFrame == 1710) {
+            // Drop onto the pier lift, empty flatcar and station lift in turn.
+            const Vector3 target = rideFrame == 0 ? Vector3(123.9f,-.125f,18.79f)
+                : rideFrame == 480 ? Vector3(140.f,13.7f,-10.75f) : Vector3(125.f,2.30f,-4.f);
+            const auto center = (target - Vector3(125,0,100))*150 + Vector3(-264,0,712);
+            for (size_t i=0; i<platforms.size(); ++i) {
+                const auto& p = harbour->Platforms()[i];
+                if ((p.center-center).Length() > 1) continue;
+                rider->SetPos(platforms[i]->GetTrans().pos + Vector3::Yonly(p.size.y*.5f + 86));
+                rider->GetPhysicsBody()->SetVelocity(Vector3(0));
+            }
+        }
+    }
     if (route.empty()) return;
     Player* player = ActorSerch<Player>(actors);
     player->SetPos(route[routeFrame < 0 ? 0 : routeFrame]);
@@ -160,6 +233,14 @@ void GameScene::SubPreUpdate()
 void GameScene::SubPostUpdate(void)
 {
     Player* player = ActorSerch<Player>(actors);
+    if (rideFrame >= 0) {
+        const auto& p = player->GetTrans().pos;
+        int deck = -1;
+        for (size_t i=0; i<platforms.size(); ++i)
+            if (player->GroundActor()==platforms[i]) deck = static_cast<int>(i);
+        rideLog << rideFrame << ',' << p.x << ',' << p.y << ',' << p.z << ',' << deck << '\n';
+        if (++rideFrame == 2560) { rideLog.close(); App::GetIns().GameEnd(); }
+    }
     if (player != nullptr && player->GetTrans().pos.y < -1000.0f) {
         player->SetPos(playerStart);
         player->GetPhysicsBody()->SetVelocity(Vector3(0.0f));
@@ -194,7 +275,8 @@ void GameScene::SubPostUpdate(void)
 
 void GameScene::SubPreDraw(void)
 {
-	if (!canalPerf) {
+    if (harbour) harbour->Draw();
+    if (!canalPerf || rideFrame >= 0) {
         map->Draw();
         return;
     }
@@ -241,6 +323,7 @@ void GameScene::SubUiDraw(void)
 
 void GameScene::SubPreRelease(void)
 {
+    if (harbour) harbour->Release();
 	if (map != nullptr) {
 		map->Release();
 		delete map;

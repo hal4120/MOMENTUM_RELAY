@@ -8,7 +8,8 @@ class Player : public CharacterBase
 {
     const Vector3 spawnPosition;
 public:
-	explicit Player(const Vector3& start);
+    const ActorBase* GroundActor() const { return groundActor; }
+    explicit Player(const Vector3& start);
 	~Player()override = default;
 
 	// “Ç‚İ‚İ
@@ -27,6 +28,7 @@ public:
 	static bool isFirstCameraEvent;
 
 private:
+    const ActorBase* groundActor = nullptr;
 
 	// ó‘Ô’è‹`
 	enum class STATE
