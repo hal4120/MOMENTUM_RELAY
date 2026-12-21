@@ -217,6 +217,7 @@
     <ClCompile Include="Src\Object\GoalArea\GoalArea.cpp" />
     <ClCompile Include="Src\Object\Maps\CityCollisionActor.cpp" />
     <ClCompile Include="Src\Object\Maps\CityMap.cpp" />
+    <ClCompile Include="Src\Object\Maps\CanalActor.cpp" />
     <ClCompile Include="Src\Object\Player\Player.cpp" />
     <ClCompile Include="Src\Object\Player\State\PlayerIdleState.cpp" />
     <ClCompile Include="Src\Object\Player\State\PlayerJumpState.cpp" />
@@ -340,6 +341,7 @@
     <ClInclude Include="Src\Object\GoalArea\GoalArea.h" />
     <ClInclude Include="Src\Object\Maps\CityCollisionActor.h" />
     <ClInclude Include="Src\Object\Maps\CityMap.h" />
+    <ClInclude Include="Src\Object\Maps\CanalActor.h" />
     <ClInclude Include="Src\Object\Player\Player.h" />
     <ClInclude Include="Src\Object\Player\State\PlayerIdleState.h" />
     <ClInclude Include="Src\Object\Player\State\PlayerJumpState.h" />
@@ -427,6 +429,10 @@
       <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Vertex</ShaderType>
     </FxCompile>
     <FxCompile Include="Src\Shader\Default\DefaultPS.hlsl">
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Pixel</ShaderType>
+      <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Pixel</ShaderType>
+    </FxCompile>
+    <FxCompile Include="Src\Shader\Default\PlayerFocusPS.hlsl">
       <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Pixel</ShaderType>
       <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Pixel</ShaderType>
     </FxCompile>

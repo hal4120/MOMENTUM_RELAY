@@ -346,7 +346,18 @@ bool CityMap::LoadDrives(const std::string& path)
     std::ifstream input(path);
     std::string token;
     int version;
-    if (!(input >> token >> version) || token != "CanalDrives" || version != 1) return false;
+    if (!(input >> token >> version) || token != "CanalDrives" || (version != 1 && version != 2)) return false;
+    if (version == 2) {
+        size_t objectCount, meshCount;
+        if (!(input >> objectCount >> meshCount) || objectCount != objects.size() ||
+            meshCount != meshCollisions.size()) return false;
+    }
+    std::vector<size_t> removed;
+    auto group = [&](Drive& d) {
+        if (!(input >> d.group) || d.group < 0 || d.group > static_cast<int>(clocks.size())) return false;
+        if (d.group == static_cast<int>(clocks.size())) clocks.emplace_back();
+        return true;
+    };
     auto read = [&](Vector3& v) { return bool(input >> v.x >> v.y >> v.z); };
     while (input >> token) {
         if (token == "drive") {
@@ -355,13 +366,48 @@ bool CityMap::LoadDrives(const std::string& path)
                 || !(input >> d.amount >> d.period >> d.phase) || d.period < 0.1f
                 || d.parent < -1 || d.parent >= static_cast<int>(drives.size())
                 || (d.kind != "Travel" && d.kind != "Spin" && d.kind != "Swing" && d.kind != "Cable")) return false;
+            if (version == 2 && !group(d)) return false;
             drives.push_back(d);
+        } else if (version == 2 && token == "rail") {
+            Drive d{};
+            d.kind = "Rail";
+            d.parent = -1;
+            size_t count;
+            if (!group(d) || !read(d.pivot) || !read(d.axis) || !read(d.center) ||
+                !(input >> d.radius >> d.period >> d.phase >> count) ||
+                d.radius <= 0 || d.period < 1 || count < 2 || count > 100000) return false;
+            d.path.resize(count);
+            d.distances.resize(count);
+            for (size_t i=0; i<count; ++i) {
+                if (!read(d.path[i])) return false;
+                if (i) d.distances[i] = d.distances[i-1] + (d.path[i]-d.path[i-1]).Length();
+            }
+            if (d.distances.back() <= 0) return false;
+            drives.push_back(std::move(d));
+        } else if (version == 2 && token == "pendulum") {
+            if (pendulums.size() != 1) return false;
+            auto& p = pendulums.front();
+            if (!(input >> p.swingDegrees >> p.period >> p.phase) || p.period < .1f) return false;
+        } else if (version == 2 && token == "remove") {
+            size_t i;
+            if (!(input >> i) || i >= meshCollisions.size() || (!removed.empty() && i <= removed.back())) return false;
+            removed.push_back(i);
         } else if (token == "bind") {
             size_t index;
             int drive;
             if (!(input >> index >> drive) || index >= objects.size() || drive < 0
                 || drive >= static_cast<int>(drives.size())) return false;
             const auto& t = objects[index].transform;
+            if (version == 2) {
+                auto& d = drives[drive];
+                Vector3 center, size;
+                if (!read(center) || !read(size)) return false;
+                objects[index].group = d.group;
+                if (d.kind != "Rail" && size.LengthSq() > d.size.LengthSq()) {
+                    d.center = center;
+                    d.size = size;
+                }
+            }
             bindings.push_back({index, drive, t.pos, t.scale, t.rotation});
         } else if (token == "box") {
             Platform p{};
@@ -372,16 +418,43 @@ bool CityMap::LoadDrives(const std::string& path)
             platforms.push_back(p);
         } else return false;
     }
-    return input.eof() && !bindings.empty() && !platforms.empty();
+    for (auto i = removed.rbegin(); i != removed.rend(); ++i)
+        meshCollisions.erase(meshCollisions.begin() + *i);
+    return input.eof() && !bindings.empty() && (version == 2 || !platforms.empty());
 }
 
-void CityMap::Animate(double seconds)
+void CityMap::AdvanceMotion(float frames)
+{
+    if (clocks.empty()) return;
+    for (auto& c : clocks) {
+        if (c.frozen) continue;
+        c.seconds += frames * c.rate / 60.0;
+        c.rate += (1 - c.rate) * (std::min)(1.0f, frames / 45.0f);
+    }
+    Animate(0);
+}
+
+void CityMap::Animate(double elapsed)
 {
     for (auto& d : drives) {
+        const double seconds = d.group < 0 ? elapsed : clocks[d.group].seconds;
         const float t = static_cast<float>(0.5 - 0.5 * std::cos(6.283185307179586 * (d.phase + seconds / d.period)));
-        if (d.kind == "Travel" || d.kind == "Cable")
+        const float phaseRate = DX_PI_F / d.period *
+            static_cast<float>(std::sin(6.283185307179586 * (d.phase + seconds / d.period)));
+        if (d.kind == "Rail") {
+            const float s = d.distances.back() * t;
+            auto it = std::lower_bound(d.distances.begin()+1, d.distances.end(), s);
+            const size_t i = it - d.distances.begin();
+            const Vector3 dir = d.path[i] - d.path[i-1];
+            const float span = d.distances[i] - d.distances[i-1];
+            d.offset = d.path[i-1] - d.pivot + dir * (span > 0 ? (s-d.distances[i-1])/span : 0);
+            d.velocity = dir.Normalized() * (phaseRate * d.distances.back());
+            d.rotation = Quaternion::FromRotationY(std::atan2(dir.x, dir.z) - std::atan2(d.axis.x,d.axis.z));
+        } else if (d.kind == "Travel" || d.kind == "Cable") {
             d.offset = d.axis * (d.amount * t);
-        else {
+            d.velocity = d.axis * (d.amount * phaseRate);
+        } else {
+            d.omega = d.axis * (d.amount * DX_PI_F / 180.0f * (d.kind == "Spin" ? 1 : phaseRate));
             const double degrees = d.amount * (d.kind == "Spin" ? seconds : t);
             d.rotation = Quaternion::FromAxisAngle(d.axis, static_cast<float>(std::fmod(degrees,360.0)) * DX_PI_F / 180.0f);
         }
@@ -403,14 +476,14 @@ void CityMap::Animate(double seconds)
                 t.rotation = dir.y < -0.999999f ? Quaternion::FromRotationX(DX_PI_F)
                     : Quaternion(dir.z, 0, -dir.x, 1 + dir.y).Normalized();
             } else {
-                t.pos = d.pivot + d.rotation.Rotate(t.pos - d.pivot);
+                t.pos = d.pivot + d.offset + d.rotation.Rotate(t.pos - d.pivot);
                 t.rotation = d.rotation * t.rotation;
             }
         }
     }
 }
 
-void CityMap::Draw() const
+void CityMap::Draw(int selectedGroup) const
 {
     // マップ描画時だけライティングを無効化
     SetUseLighting(FALSE);
@@ -426,6 +499,8 @@ void CityMap::Draw() const
 
     for (const Instance& obj : objects) {
         if (obj.handle < 0) continue;
+        const int highlighted = obj.group >= 0 && clocks[obj.group].selected ? obj.group : -1;
+        if (highlighted != selectedGroup) continue;
 
         MATRIX world = obj.transform.GetWorldMatrix();
 
@@ -451,6 +526,7 @@ void CityMap::Draw() const
 }
 
 void CityMap::Release() {
+    clocks.clear();
     drives.clear();
     bindings.clear();
     platforms.clear();

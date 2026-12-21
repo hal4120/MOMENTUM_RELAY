@@ -56,6 +56,7 @@ enum class PIXEL_SHADER_TYPE
 {
     // デフォルト
     Default,
+    PlayerFocus,
 
     // リムライト
     RimLight,

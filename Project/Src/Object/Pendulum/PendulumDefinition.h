@@ -14,4 +14,5 @@ struct PendulumDefinition
     float length = 0.0f;
     float ballRadius = 0.0f;
     float initialAngle = 30.0f;
+    float swingDegrees = 0, period = 0, phase = 0;
 };

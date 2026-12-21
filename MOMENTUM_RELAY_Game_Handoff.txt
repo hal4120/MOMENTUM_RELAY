@@ -1,4 +1,29 @@
-﻿モメンタム・リレー　学校での再開メモ　2026年12月20日夜～21日未明
+モメンタム・リレー　自宅での再開メモ　2026年12月21日（学校）
+
+■ 最初に確認すること
+この追記を下の旧メモより優先。通常起動はすでに CanalBend 単独。旧港を追加ロードしない。--harbour は旧市街＋旧港、--tutorial は TutorialStage01。
+記入直前の学校側は両方 main。ゲームの基点は 2c88231、エディターは 90a8622。今日の変更はこの時点で未コミット。Git で持ち帰る場合は両方の変更と新規ファイルをコミットして push する必要がある。自宅では両方で git status -sb と git log -1 --oneline を確認し、自宅側の作業を保護した上で main を git pull --ff-only origin main で更新。分岐時は上書きしない。
+特に新規ファイルの取りこぼしに注意。ゲーム側は Project/Data/Maps/CanalBend/Drives.txt、Project/Src/Object/Maps/CanalActor.cpp と .h、Project/Src/Shader/Default/PlayerFocusPS.hlsl。Unity 側は References/CanalCity/CanalMotionExport.cs.txt。既存コード、プロジェクト設定、両引き継ぎテキストの変更も一緒に移す。
+
+■ ゲーム側の変更（Project/Src 基準）
+・Object/Maps/CanalActor は MomentumActorBase を継承。CityMap が Drives.txt（CanalDrives 2）を読み、Scene/Game/GameScene.cpp が可動部を生成。空中レール12路線の重り、クレーン、貨物リフト、滑車、水車、バルブなど計27個が新しい奪取対象。ロープ6本は機械に追従。旧港の形式（バージョン1）も維持。旧港の貨物列車は今回の27個に含まない。
+・Unity の経路長、周期、位相から往復位置と速度を計算。回転体は接線速度を使う。奪取すると同じ機械の連動部も停止し、手放すと再開。付与した速度は動ける方向に投影し、徐々に元の速さへ戻す。クレーンとリフトの固定判定5件を外し、可動判定に置換。リフトには乗車追従あり。機械の判定は主に簡易ボックス、重りは球。
+・大振り子は既存の Object/Pendulum/Pendulum を使用。CanalBend では Unity の初期姿勢から54度の範囲を6秒周期で往復。チュートリアルは従来の物理振り子。
+・Object/Player/Player.cpp の通常射程は1000のまま。集中時はカメラから3000（約20m）、最初の遮蔽物まで。集中時のみ Alpha 描画と PlayerFocusShader を使用。Shader/Default/PlayerFocusPS.hlsl の opacity は 0.30f。元のアルファに乗算し、解除時に通常シェーダーとマテリアルのブレンド設定を戻す。以前の MV1SetOpacityRate だけの処理は廃止。
+
+■ Unity 側と再出力
+Unity 6000.3.8f1 の Assets/Maps/CanalBend.unity を使用。学校では一時コピーから抽出し、元シーンは変更していない。CityMap.json の gimmicks が空でも、可動部は別ファイル Drives.txt から読み込む。欠落すると通常起動のロードが失敗する。
+再出力時は別の作業コピーと出力先を用意。従来の SchoolExport.cs.txt による BoxCollider 変換を含めてマップを書き出す。References/CanalCity/CanalMotionExport.cs.txt を作業コピーの Assets/Editor/CanalMotionExport.cs として配置し、同じ配置の CanalBend を編集モードで開く。Momentum > Export CanalBend motion から対応する CityMap.json を選択すると隣に Drives.txt が生成される。モデルと判定の配列番号で対応するため、配置や順番を変えたら必ず再生成し、マップ一式をまとめて反映する。
+
+■ 確認済みと自宅での優先事項
+学校では Release x64 ビルド成功。PlayerFocusPS.cso の生成を確認。描画用モデル読み込みを省いた一時 C++ テストで27個のレイ判定、速度取得、停止と返却後の再開、12路線の一周期後の復帰、旧港データの読み込みを確認。テスト用一時コピーは削除済み。
+1. 自宅で Project/Project.sln を VS2022 Release x64 で再ビルド。作業ディレクトリは Project。DxLib の .lib と生成される .cso は Git 管理外。Data/Shader/PlayerFocusPS.cso の生成を確認。
+2. 通常起動で港の重りを狙い、左長押しで遠距離の選択とプレイヤーの透け具合を確認。左を離した場合と集中中に右クリックで自己付与した場合の両方で、通常描画に戻るか確認。30%はシェーダーの設定値で、画面での見え方は未確認。
+3. 重りの往復、奪取時の矢印と停止、自己付与の飛ぶ方向、別対象への付与と再開を実プレイで確認。大振り子の向き、クレーンのロープ、リフト乗車中の接地・停止・再開、簡易判定のずれも確認。実機での描画負荷と旧モードの起動も未確認。
+
+──────── 以下は12月20日夜～21日未明の旧メモ ────────
+
+モメンタム・リレー　学校での再開メモ　2026年12月20日夜～21日未明
 
 ■ 最初に開くもの
 学校では MomentumMapEditor と MOMENTUM_RELAY の両方で git status -sb を確認。学校側の作業を保存してから、それぞれ main で git pull --ff-only origin main を実行する。履歴が分岐していたら上書きせず差分を照合する。

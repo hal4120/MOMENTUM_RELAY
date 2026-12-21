@@ -211,6 +211,7 @@ private:
 			PIXEL_SHADER_TYPE::Default,
 			"DefaultPS"
 		},
+		{ PIXEL_SHADER_TYPE::PlayerFocus, "PlayerFocusPS" },
 
 		// ƒŠƒ€ƒ‰ƒCƒg
 		{

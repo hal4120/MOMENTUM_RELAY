@@ -24,6 +24,7 @@
 
 #include "../../Scene/Common/PostEffect/FocusLinesPostEffect/FocusLinesPostEffect.h"
 
+#include "../../Manager/Shader/ShaderResourceManager.h"
 #include "../Common/Shader/DefaultShader.h"
 #include "../Common/Shader/RimLightShader.h"
 #include "../Common/Shader/WaterShader.h"
@@ -40,6 +41,36 @@
 #include "State/PlayerAttackState.h"
 #include "State/PlayerRollingState.h"
 
+
+namespace {
+    class PlayerFocusShader final : public DefaultShader {
+    public:
+        explicit PlayerFocusShader(int model) : model(model) {}
+
+        void Init() override {
+            DefaultShader::Init();
+            auto& manager = ShaderResourceManager::GetIns();
+            manager.CreatePixelShader(PIXEL_SHADER_TYPE::PlayerFocus);
+            pixelShaderHandle = manager.GetPixelShader(PIXEL_SHADER_TYPE::PlayerFocus);
+
+            // MV1 materials have their own blend state. Preserve it for normal play.
+            const int count = MV1GetMaterialNum(model);
+            for (int i = 0; i < count; ++i)
+                blendModes.push_back(MV1GetMaterialDrawBlendMode(model, i));
+            MV1SetMaterialDrawBlendModeAll(model, DX_BLENDMODE_ALPHA);
+        }
+
+        void Release() override {
+            for (int i = 0; i < static_cast<int>(blendModes.size()); ++i)
+                MV1SetMaterialDrawBlendMode(model, i, blendModes[i]);
+            DefaultShader::Release();
+        }
+
+    private:
+        int model;
+        std::vector<int> blendModes;
+    };
+}
 
 bool Player::isFirstCameraEvent = true;
 
@@ -281,6 +312,7 @@ void Player::SubUpdate(void)
 	}
 
 	if (!isFirstCameraEvent) { UpdateMomentumInput(); }
+	if (momentumAiming) { SetDrawType(ACTOR_DRAW_TYPE::Alpha); }
 }
 
 void Player::SubRelease(void)
@@ -377,6 +409,7 @@ void Player::StartMomentumAim()
 
 	camera->StartEvent(new MomentumFocusCameraEvent(*camera));
 	momentumAiming = true;
+	CreateShader(new PlayerFocusShader(trans.model));
 	TimeScale::GetIns().ChangeTimeScale(0.01f);
 
 	auto* scene = SceneManager::GetIns().GetScene();
@@ -388,6 +421,7 @@ void Player::EndMomentumAim()
 {
 	if (!momentumAiming) { return; }
 	momentumAiming = false;
+	DefaultCreateShader();
 	TimeScale::GetIns().ChangeDefaultTimeScale();
 
 	auto* scene = SceneManager::GetIns().GetScene();
@@ -408,8 +442,9 @@ void Player::UpdateMomentumInput()
 	else {
 		const auto& camera = CurrentCamera::Get();
 		const auto* scene = SceneManager::GetIns().GetScene();
+		constexpr float focusRange = 3000.0f;
 		const RaycastHit hit = scene->GetCollisionManager()->Raycast(
-			camera.GetPos(), camera.GetRotation().Rotate(Vector3::Zonly(1.0f)), 1000.0f);
+			camera.GetPos(), camera.GetRotation().Rotate(Vector3::Zonly(1.0f)), focusRange);
 		// 照準に最初に当たったアクターが勢い操作に対応しているかを確認する。
 		auto* aimed = hit.IsHit() ? dynamic_cast<MomentumActorBase*>(hit.collider->GetActor()) : nullptr;
 

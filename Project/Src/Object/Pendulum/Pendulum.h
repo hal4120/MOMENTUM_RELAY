@@ -18,4 +18,6 @@ private:
     PendulumDefinition definition;
     float angle;
     float angularVelocity;
+    double seconds = 0;
+    float rate = 1;
 };

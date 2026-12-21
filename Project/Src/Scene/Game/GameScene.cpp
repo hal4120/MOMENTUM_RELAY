@@ -1,4 +1,5 @@
 #include "GameScene.h"
+#include "../../Object/Maps/CanalActor.h"
 
 #include <stdexcept>
 
@@ -138,7 +139,19 @@ void GameScene::SubPostLoad(void)
 	if (!map->Load(path, root)) {
 		throw std::runtime_error("Failed to load " + path);
 	}
-	AddActor(new CityCollisionActor(*map));
+	if (stage == Stage::CanalBend) {
+        if (!map->LoadDrives(root + "/Drives.txt"))
+            throw std::runtime_error("Invalid CanalBend motion data");
+        map->AdvanceMotion(0);
+        for (size_t i = 0; i < map->DriveCount(); ++i)
+            if (map->HasActor(i)) {
+                auto* actor = new CanalActor(*map, i);
+                AddActor(actor);
+                for (const auto& deck : map->Platforms())
+                    if (deck.drive == i) platforms.push_back(actor);
+            }
+    }
+    AddActor(new CityCollisionActor(*map));
 
     // CanalBend already includes the harbour.
     if (playCity) {
@@ -208,6 +221,16 @@ void GameScene::SubPostInit(void)
 
 void GameScene::SubPreUpdate()
 {
+    map->AdvanceMotion(TimeScale::Get());
+    if (!map->Platforms().empty()) {
+        Player* rider = ActorSerch<Player>(actors);
+        for (size_t i = 0; i < map->Platforms().size(); ++i) {
+            if (rider->GroundActor() != platforms[i] || rider->GetPhysicsBody()->GetVelocity().y > .01f) continue;
+            const auto& deck = map->Platforms()[i];
+            const auto next = deck.center + map->PlatformOffset(deck.drive);
+            rider->SetPos(rider->GetTrans().pos + (next - platforms[i]->GetTrans().pos));
+        }
+    }
     if (harbour) {
         Player* rider = ActorSerch<Player>(actors);
         harbourSeconds += TimeScale::Get() / 60.0;

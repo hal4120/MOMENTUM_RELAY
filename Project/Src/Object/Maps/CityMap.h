@@ -12,7 +12,10 @@ public:
 
     bool Load(const std::string& jsonPath, const std::string& assetRoot);
     bool ValidateLoadedModels() const;
-    void Draw() const;
+    void Draw(int selectedGroup = -1) const;
+    void AdvanceMotion(float frames);
+    size_t DriveCount() const { return drives.size(); }
+    bool HasActor(size_t i) const { return drives[i].kind != "Cable"; }
     bool LoadDrives(const std::string& path);
     void Animate(double seconds);
     struct Platform {
@@ -40,7 +43,19 @@ public:
     const std::vector<MeshCollision>& GetMeshCollisions() const { return meshCollisions; }
 
 private:
+    friend class CanalActor;
+    struct Clock {
+        double seconds = 0;
+        bool frozen = false, selected = false;
+        float rate = 1;
+    };
+    std::vector<Clock> clocks;
     struct Drive {
+        int group = -1;
+        Vector3 center, size, velocity, omega;
+        float radius = 0;
+        std::vector<Vector3> path;
+        std::vector<float> distances;
         std::string kind;
         int parent;
         Vector3 pivot, axis, end, offset;
@@ -59,6 +74,7 @@ private:
     struct Instance {
         std::string meshName;
         int handle = -1;
+        int group = -1;
         Transform transform;
     };
     std::unordered_map<std::string, int> models;
