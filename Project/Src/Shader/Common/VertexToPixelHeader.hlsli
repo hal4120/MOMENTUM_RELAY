@@ -9,5 +9,9 @@ struct VertexToPixelLit
     float3 lightDir:TEXCOORD3;
     float3 lightAtPos:TEXCOORD4;
     float4 effectColor:TEXCOORD5;
+#ifdef DEFAULT_DAYLIGHT
+    float3 worldPos:TEXCOORD6;
+    float3 worldNormal:TEXCOORD7;
+#endif
 };
 struct VertexToPixelShadow { float4 svPos:SV_POSITION; float2 uv:TEXCOORD0; float4 vwPos:TEXCOORD1; };

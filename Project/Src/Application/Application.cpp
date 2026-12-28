@@ -11,6 +11,7 @@
 #include "../Manager/Font/FontManager.h"
 #include "../Manager/Shader/ShaderResourceManager.h"
 #include "../Scene/SceneManager.h"
+#include "../Scene/Game/GameScene.h"
 
 Application* Application::ins = nullptr;
 
@@ -44,6 +45,7 @@ void Application::Init(void)
 	ChangeWindowMode(false);
 #ifdef _DEBUG
 	ChangeWindowMode(true);
+	SetWindowSize(1440, 810);
 #endif // _DEBUG
 
 	SetAlwaysRunFlag(false);
@@ -122,8 +124,8 @@ void Application::Run(void)
 		SceneManager::GetIns().Draw();
 
 		// フレームレートデバッグ描画
-		if (IsDrawDebug()) { fps->DrawFrameRate(); }
-		fps->DrawFrameRate(); 
+		const auto* game = dynamic_cast<const GameScene*>(SceneManager::GetIns().GetScene());
+		if (!game || !game->IsWakingKoma() || IsDrawDebug()) fps->DrawFrameRate();
 
 		// 描画が完了した背面画面を表に持ってくる
 		ScreenFlip();

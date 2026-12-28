@@ -134,17 +134,7 @@ void RushAuraActor::SubDraw(void)
         }
     }
 
-    int previousBlend = 0, previousBlendParameter = 0;
-    GetDrawBlendMode(&previousBlend, &previousBlendParameter);
-    const int previousCulling = GetUseBackCulling();
-    SetDrawBlendMode(DX_BLENDMODE_PMA_ADD, 255);
-    SetUseBackCulling(DX_CULLING_NONE);
-    SetUseZBuffer3D(true);
-    SetWriteZBuffer3D(false);
-    DrawPolygonIndexed3DToShader(vertices.data(), vertexCount, indices.data(), count / 3);
-    SetWriteZBuffer3D(true);
-    SetUseBackCulling(previousCulling);
-    SetDrawBlendMode(previousBlend, previousBlendParameter);
+    DrawEffectMesh(Blend::Additive, vertices.data(), vertexCount, indices.data(), count / 3);
 }
 
 void RushAuraActor::SubRelease(void)

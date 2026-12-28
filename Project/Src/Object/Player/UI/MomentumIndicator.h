@@ -8,7 +8,7 @@
 class MomentumIndicator : public ActorBase
 {
 public:
-    explicit MomentumIndicator(const Vector3& stealVelocity);
+    explicit MomentumIndicator(const Vector3& stealVelocity, const Vector3& nextMarker, const bool& showNextMarker);
     ~MomentumIndicator() override = default;
 
     void Load(void) override;
@@ -24,13 +24,12 @@ private:
     ACTOR_DRAW_TYPE DefaultDrawType(void)const override { return ACTOR_DRAW_TYPE::Ui; }
 
     const Vector2I TEMP_SCREEN_SIZE = Vector2I(200, 200);
-    static constexpr int UI_X = 10;
-    static constexpr int UI_Y = 600;
     static constexpr float ARROW_LENGTH = 108.0f;
     static constexpr float UI_CAMERA_DISTANCE = 200.0f;
 
     int tempScreenHandle;
-    int frameHandle;
     FixedPointCamera uiCamera;
+    const Vector3& nextMarker;
+    const bool& showNextMarker;
     const Vector3& stealVelocity;
 };

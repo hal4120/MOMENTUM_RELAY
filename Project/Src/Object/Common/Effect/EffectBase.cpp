@@ -59,3 +59,33 @@ void EffectBase::Stop(void)
     finished = true;
     SetIsDraw(false);
 }
+
+void EffectBase::DrawEffectMesh(Blend blend, const VERTEX3DSHADER* vertices, int vertexCount,
+    const unsigned short* indices, int triangleCount, int texture)
+{
+    if (!vertices || !indices || vertexCount <= 0 || triangleCount <= 0) return;
+
+    int previousBlend = 0, previousValue = 0;
+    GetDrawBlendMode(&previousBlend, &previousValue);
+    const int culling = GetUseBackCulling();
+    SetDrawBlendMode(blend == Blend::Alpha ? DX_BLENDMODE_PMA_ALPHA : DX_BLENDMODE_PMA_ADD, 255);
+    SetUseBackCulling(DX_CULLING_NONE);
+
+    // 壁の裏では隠し、透明な部分が後続の描画を遮らないようにする。
+    SetUseZBuffer3D(true);
+    SetWriteZBuffer3D(false);
+
+    // 勢いの矢印で発生したアクセス違反を防ぐため、直前のモデルの参照を解除する。
+    constexpr int textureSlotCount = 16;
+    for (int slot = 0; slot < textureSlotCount; ++slot) {
+        SetUseTextureToShader(slot, -1);
+    }
+    if (texture >= 0) SetUseTextureToShader(0, texture);
+    DrawPolygonIndexed3DToShader(vertices, vertexCount, indices, triangleCount);
+    if (texture >= 0) SetUseTextureToShader(0, -1);
+
+    // シーンの標準設定では深度書き込みが有効。
+    SetWriteZBuffer3D(true);
+    SetUseBackCulling(culling);
+    SetDrawBlendMode(previousBlend, previousValue);
+}

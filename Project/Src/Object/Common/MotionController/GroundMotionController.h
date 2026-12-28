@@ -55,6 +55,9 @@ public:
 
     // 接地中ならジャンプ速度を設定
     bool TryJump();
+    bool HasMomentum() const;
+    // 壁に押し戻された直後の入力を接線に沿わせる。
+    void NoteWall(const Vector3& normal) { wallNormal = normal; }
 
     // CharacterBaseが持つ接地状態を一度だけ登録する（所有しない）
     void SetGroundedSource(const bool* value) { groundedSource = value; }
@@ -64,6 +67,8 @@ public:
 
 private:
 
+    Vector3 wallNormal = Vector3(0.0f);
+    bool steeringThisFrame = false;
     const bool* groundedSource = nullptr;
 
     Transform* transform = nullptr; // CharacterBaseが所有

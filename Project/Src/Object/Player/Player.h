@@ -7,7 +7,27 @@ class MomentumActorBase;
 class Player : public CharacterBase
 {
     const Vector3 spawnPosition;
+    int wakeModel = -1, wakeFace = -1; // GameScene が所有する接写用モデル
 public:
+    void WakePose(float time);
+    void GreetingPose(float time);
+    void FaceDuringEvent(float yaw) { trans.SetRotation(Quaternion::FromRotationY(yaw)); }
+    bool HasR15() const { return r15 && wakeModel < 0; }
+    void PrepareRig(int buffer, float* params);
+private:
+    bool r15 = false;
+    int thighs[2] = {-1,-1};
+public:
+    void SetWakeModel(int handle, int face = -1) { wakeModel = handle; wakeFace = face; }
+    int DrawModelHandle() const { return wakeModel >= 0 ? wakeModel : trans.model; }
+    void Draw() override;
+    void DrawMomentumEffects() const;
+    void DrawBendGuide(int screenWidth, int screenHeight) const;
+    bool HoldingMomentum() const { return IsSteal(); }
+    void ResetRelay(const Vector3& start, float yaw, bool resetUses = true);
+    struct WorkLog { unsigned int taken = 0, given = 0, boosted = 0; };
+    const WorkLog& GetWorkLog() const { return workLog; }
+    unsigned int RelayUses() const { return relayUses; }
     const ActorBase* GroundActor() const { return groundActor; }
     explicit Player(const Vector3& start);
 	~Player()override = default;
@@ -28,6 +48,23 @@ public:
 	static bool isFirstCameraEvent;
 
 private:
+    struct MomentumPulse {
+        unsigned long long start = 0;
+        Vector3 point = Vector3(0.0f);
+    };
+    MomentumPulse intake, discharge, thrust;
+    bool usePending = false;
+    bool adjusting = false;
+    unsigned long long usePressedAt = 0;
+    Vector3 originalMomentum = Vector3(0.0f);
+    float bendX = 0, bendY = 0;
+    Vector3 bendRight, bendUp, bendForward;
+    void UpdateBend();
+    void PlayLocomotion(bool dash);
+    float airborneFrames = 0.0f;
+    void EndBend();
+    WorkLog workLog;
+    unsigned int relayUses = 0;
     const ActorBase* groundActor = nullptr;
 
 	// 状態定義
@@ -67,7 +104,7 @@ private:
 
 		Rolling,
 
-		Swim,
+		MomentumBoost,
 
 		Max
 	};
@@ -75,21 +112,21 @@ private:
 	// アニメーション再生速度テーブル
 	float ANIME_SPEED_TABLE[(int)ANIME_TYPE::Max] =
 	{
-		0.5f,	// Idle
+		1.0f,	// Idle
 
-		0.75f,	// Walk
-		1.25f,	// Run
+		1.12f,	// Walk
+		1.2f,	// Run
 
-		2.0f,	// JumpStart
-		0.5f,	// JumpLoop
-		2.5f,	// JumpEnd,
+		3.5f,	// JumpStart
+		1.0f,	// JumpLoop
+		3.0f,	// JumpEnd,
 
 		5.0f,	// Totta
 
-		2.5f,	// Rolling
+		2.1f,	// Rolling
 		
 
-		1.0f,	// Swim
+		1.9f,	// MomentumBoost
 	};
 
 	// アニメーションループ再生フラグテーブル
@@ -109,7 +146,7 @@ private:
 		false,	// Rolling
 
 
-		true,	// Swim
+		false,	// MomentumBoost
 	};
 
 	// アニメーションファイルパス
@@ -129,10 +166,10 @@ private:
 
 		"Totta",			// Totta
 
-		"Rolling",			// Rolling
+		"RollDodge1",			// Rolling
 		
 		
-		"Swim",				// Swim
+		"MomentumBoost",				// MomentumBoost
 	};
 
 	// アニメーションファイル拡張子
@@ -157,7 +194,11 @@ private:
 
 	void UpdateMomentumInput();
 	bool CanTargetMomentum(const MomentumActorBase* actor) const;
-	MomentumActorBase* FindQuickMomentumTarget() const;
+	MomentumActorBase* FindQuickMomentumTarget(unsigned long long now);
+    // 直前の候補を短時間だけ保持。予告マーカーは取得対象とは別に管理する。
+    unsigned long long quickVisibleAt = 0;
+    Vector3 nextMarker = Vector3(0.0f);
+    bool showNextMarker = false;
 	void SetMomentumTarget(MomentumActorBase* actor);
 	bool TransferMomentum(bool toSelf);
 	void StartMomentumAim();

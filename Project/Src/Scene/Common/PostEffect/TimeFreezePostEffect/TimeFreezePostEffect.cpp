@@ -1,9 +1,6 @@
-﻿#include "TimeFreezePostEffect.h"
-#include "../../../../Manager/Shader/ShaderResourceManager.h"
+#include "TimeFreezePostEffect.h"
 
-void TimeFreezePostEffect::Init(void)
+TimeFreezePostEffect::TimeFreezePostEffect()
+    : PostEffectBase(PIXEL_SHADER_TYPE::TimeFreeze)
 {
-    auto& shaders = ShaderResourceManager::GetIns();
-    shaders.CreatePixelShader(PIXEL_SHADER_TYPE::TimeFreeze);
-    pixelShaderHandle = shaders.GetPixelShader(PIXEL_SHADER_TYPE::TimeFreeze);
 }

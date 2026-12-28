@@ -1,12 +1,9 @@
 #pragma once
-
 #include "../PostEffectBase.h"
 
+// グレースケール
 class GrayScalePostEffect : public PostEffectBase
 {
 public:
-	GrayScalePostEffect();
-	~GrayScalePostEffect() override = default;
-
-	void Init(void) override;
+    GrayScalePostEffect();
 };

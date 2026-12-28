@@ -35,10 +35,6 @@ enum class VERTEX_SHADER_TYPE
     GoalFieldNMap4Frame,
     GoalFieldNMap8Frame,
 
-    // 水面
-    Water,
-
-
     // スカイボックス
     SkyBox,
     MomentumArrow,
@@ -57,6 +53,11 @@ enum class PIXEL_SHADER_TYPE
     // デフォルト
     Default,
     PlayerFocus,
+    SSAO,
+    SceneFinish,
+    Water,
+    SunDepth,
+    CameraDepth,
 
     // リムライト
     RimLight,
@@ -66,9 +67,6 @@ enum class PIXEL_SHADER_TYPE
 
     // ゴール
     GoalField,
-
-    // 水面
-    Water,
 
 #pragma region ポストエフェクト
 
@@ -80,9 +78,6 @@ enum class PIXEL_SHADER_TYPE
 
     // 集中線ポストエフェクト
     FocusLines,
-
-    // 水中ポストエフェクト
-    UnderWater,
 
     // ゴゴゴゴ…エフェクト
     Menacing,

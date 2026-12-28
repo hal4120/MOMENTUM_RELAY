@@ -73,5 +73,8 @@ Testing/
 /Project/Project
 
 /Project/Data/Shader/*.cso
-/Project/Data/Maps/City/Models/
+/ResourceEdit/Map/Archive/City/Models/
 
+
+/ResourceEdit/**/Log.txt
+/ResourceEdit/**/*.blend1

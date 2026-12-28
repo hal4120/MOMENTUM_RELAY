@@ -119,7 +119,7 @@ void SceneBase::Update(void)
 	if (skyBox != nullptr) { skyBox->Update(); }
 
 	// ポストエフェクト更新
-	for (PostEffectBase* postEffect : postEffects) { postEffect->Update(); }
+	for (const auto& postEffect : postEffects) { postEffect->Update(); }
 }
 
 void SceneBase::Draw(void)
@@ -171,15 +171,17 @@ void SceneBase::Draw(void)
 
 	// tempScreen[0] → tempScreen[1] → tempScreen[0]...
 	int tempIndex = 0;
+	if (FinishWorld(mainScreen, tempScreen[0])) {
+		srcScreen = tempScreen[0];
+		tempIndex = 1;
+	}
 
-	for (PostEffectBase* postEffect : postEffects) {
-		if (postEffect == nullptr) { continue; }
-
+	for (const auto& postEffect : postEffects) {
 		const int dstScreen = tempScreen[tempIndex];
 
 		// srcScreenの内容にポストエフェクトを掛けて
 		// dstScreenへ描画
-		postEffect->Apply(srcScreen, dstScreen);
+		if (!postEffect->Apply(srcScreen, dstScreen)) { continue; }
 
 		// 今生成した画面を次の入力にする
 		srcScreen = dstScreen;
@@ -189,19 +191,7 @@ void SceneBase::Draw(void)
 	}
 
 	// ポストエフェクトの終了確認
-	for (auto it = postEffects.begin(); it != postEffects.end();) {
-		PostEffectBase* effect = *it;
-
-		if (effect == nullptr) { it = postEffects.erase(it); continue; }
-
-		// 再生が終了したら自動削除
-		if (effect->IsFinished()) {
-			effect->Release();
-			delete effect;
-			it = postEffects.erase(it);
-		}
-		else { ++it; }
-	}
+	std::erase_if(postEffects, [](const auto& effect) { return effect->IsFinished(); });
 
 #pragma endregion
 
@@ -231,11 +221,6 @@ void SceneBase::Release(void)
 	SubPreRelease();
 
 	// 全てのポストエフェクトを解放
-	for (PostEffectBase*& postEffect : postEffects) {
-		postEffect->Release();
-		delete postEffect;
-		postEffect = nullptr;
-	}
 	postEffects.clear();
 
 	// 全てのオブジェクトを解放
@@ -288,9 +273,8 @@ void SceneBase::AddPostEffect(PostEffectBase* postEffect)
 {
 	if (postEffect == nullptr) { return; }
 
-	postEffect->Init();
-
-	postEffects.emplace_back(postEffect);
+	std::unique_ptr<PostEffectBase> effect(postEffect);
+	if (effect->Init()) { postEffects.emplace_back(std::move(effect)); }
 }
 
 void SceneBase::AddActor(ActorBase* newActor)

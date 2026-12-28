@@ -1,5 +1,6 @@
 #pragma once
 
+#include "Common/PostEffect/PostEffectBase.h"
 #include <functional>
 #include <memory>
 #include <type_traits>
@@ -12,8 +13,6 @@ class CollisionManager;
 class CameraBase;
 class ActorBase;
 struct Vector2I;
-
-class PostEffectBase;
 
 class SkyBox;
 
@@ -72,13 +71,9 @@ public:
 	template<class T = PostEffectBase>
 	void RemovePostEffect() {
 		for (auto it = postEffects.begin(); it != postEffects.end(); ++it) {
-			T* effect = dynamic_cast<T*>(*it);
+			T* effect = dynamic_cast<T*>(it->get());
 
 			if (effect == nullptr) { continue; }
-
-			effect->Release();
-
-			delete effect;
 
 			postEffects.erase(it);
 
@@ -134,6 +129,7 @@ protected:
 	virtual void SubPostDraw(void) {}
 	// 半透明描画
 	virtual void SubAlphaDraw(void) {}
+	virtual bool FinishWorld(int, int) { return false; }
 	// UI描画
 	virtual void SubUiDraw(void) {}
 
@@ -159,7 +155,7 @@ private:
 	CollisionManager* collision;
 
 	// ポストエフェクト配列
-	std::vector<PostEffectBase*> postEffects;
+	std::vector<std::unique_ptr<PostEffectBase>> postEffects;
 
 	// ポストエフェクト用のスクリーンハンドル
 	int mainScreen;

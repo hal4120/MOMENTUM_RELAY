@@ -299,19 +299,7 @@ void FlameBreathActor::SubDraw(void)
         }
     }
 
-    int previousBlend = 0, previousBlendParameter = 0;
-    GetDrawBlendMode(&previousBlend, &previousBlendParameter);
-    const int previousCulling = GetUseBackCulling();
-    SetDrawBlendMode(DX_BLENDMODE_PMA_ADD, 255);
-    SetUseBackCulling(DX_CULLING_NONE);
-    // 壁には隠れるが、透明部分で後続の物体を遮らないよう深度を書き込まない。
-    SetUseZBuffer3D(true);
-    SetWriteZBuffer3D(false);
-    DrawPolygonIndexed3DToShader(vertices.data(), vertexCount, indices.data(), index / 3);
-    // 既存の3Dシーンが使用する通常設定へ戻す。
-    SetWriteZBuffer3D(true);
-    SetUseBackCulling(previousCulling);
-    SetDrawBlendMode(previousBlend, previousBlendParameter);
+    DrawEffectMesh(Blend::Additive, vertices.data(), vertexCount, indices.data(), index / 3);
 }
 
 void FlameBreathActor::SubRelease(void)

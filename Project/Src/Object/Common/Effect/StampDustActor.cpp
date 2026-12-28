@@ -87,22 +87,10 @@ void StampDustActor::SubDraw(void)
         indices[index + 3] = a + 2; indices[index + 4] = a + 1; indices[index + 5] = a + 3;
     }
 
-    int previousBlend = 0, previousBlendParameter = 0;
-    GetDrawBlendMode(&previousBlend, &previousBlendParameter);
-    const int previousCulling = GetUseBackCulling();
-    SetUseBackCulling(DX_CULLING_NONE);
-    SetUseZBuffer3D(true);
-    SetWriteZBuffer3D(false);
-    // 砂埃は半透明、混ざった赤い光は加算で重ねて質感を分ける。
-    SetDrawBlendMode(DX_BLENDMODE_PMA_ALPHA, 255);
-    DrawPolygonIndexed3DToShader(vertices.data(), static_cast<int>(vertices.size()), indices.data(), quadCount * 2);
+    DrawEffectMesh(Blend::Alpha, vertices.data(), static_cast<int>(vertices.size()), indices.data(), quadCount * 2);
     dustShader->SetRenderMode(1.0f);
     dustShader->Apply();
-    SetDrawBlendMode(DX_BLENDMODE_PMA_ADD, 255);
-    DrawPolygonIndexed3DToShader(vertices.data(), static_cast<int>(vertices.size()), indices.data(), quadCount * 2);
-    SetWriteZBuffer3D(true);
-    SetUseBackCulling(previousCulling);
-    SetDrawBlendMode(previousBlend, previousBlendParameter);
+    DrawEffectMesh(Blend::Additive, vertices.data(), static_cast<int>(vertices.size()), indices.data(), quadCount * 2);
 }
 
 void StampDustActor::SubRelease(void)

@@ -196,16 +196,6 @@ void DustBurstActor::SubDraw(void)
         indices[i+3] = a + 1; indices[i+4] = b; indices[i+5] = b + 1;
     }
     // インデックスは輪→奥から並べた砂煙の順。煙が輪の上へ重なるようにする。
-    int blend = 0, blendValue = 0;
-    GetDrawBlendMode(&blend, &blendValue);
-    const int culling = GetUseBackCulling();
-    SetDrawBlendMode(DX_BLENDMODE_PMA_ALPHA, 255);
-    SetUseBackCulling(DX_CULLING_NONE);
-    SetUseZBuffer3D(true);
-    SetWriteZBuffer3D(false);
-    DrawPolygonIndexed3DToShader(vertices.data(), static_cast<int>(vertices.size()), indices.data(), indexCount / 3);
-    SetWriteZBuffer3D(true);
-    SetUseBackCulling(culling);
-    SetDrawBlendMode(blend, blendValue);
+    DrawEffectMesh(Blend::Alpha, vertices.data(), static_cast<int>(vertices.size()), indices.data(), indexCount / 3);
 }
 void DustBurstActor::SubRelease(void) { dustShader = nullptr; }

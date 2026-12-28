@@ -1,33 +1,16 @@
 #pragma once
-
 #include "../PostEffectBase.h"
 
-class CRTPostEffect : public PostEffectBase
+struct CRTParameters
+{
+    float time, intensity, distortion, scanLineStrength;
+};
+static_assert(sizeof(CRTParameters) == 16);
+
+// ƒuƒ‰ƒEƒ“ŠÇ
+class CRTPostEffect : public ParameterPostEffect<CRTParameters>
 {
 public:
-
-	CRTPostEffect(float intensity, float distortion);
-
-	void Init(void) override;
-	void Update(void) override;
-	void Release(void) override;
-
-protected:
-
-	void ApplyParameter(void) override;
-	void ResetParameter(void) override;
-
-private:
-
-	struct ConstBuffer
-	{
-		float time;
-		float intensity;
-		float distortion;
-		float scanLineStrength;
-	};
-
-	ConstBuffer constBufferData;
-
-	int constBufferHandle;
+    CRTPostEffect(float intensity, float distortion);
+    void Update() override;
 };

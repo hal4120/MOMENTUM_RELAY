@@ -87,17 +87,7 @@ void SupportParticleActor::SubDraw(void)
         addQuad(pos, size, size, particle % 5 == 0 ? 1.0f : 0.0f, phase, seed);
     }
 
-    int previousBlend = 0, previousBlendParameter = 0;
-    GetDrawBlendMode(&previousBlend, &previousBlendParameter);
-    const int previousCulling = GetUseBackCulling();
-    SetDrawBlendMode(DX_BLENDMODE_PMA_ADD, 255);
-    SetUseBackCulling(DX_CULLING_NONE);
-    SetUseZBuffer3D(true);
-    SetWriteZBuffer3D(false);
-    DrawPolygonIndexed3DToShader(vertices.data(), quads * 4, indices.data(), quads * 2);
-    SetWriteZBuffer3D(true);
-    SetUseBackCulling(previousCulling);
-    SetDrawBlendMode(previousBlend, previousBlendParameter);
+    DrawEffectMesh(Blend::Additive, vertices.data(), quads * 4, indices.data(), quads * 2);
 }
 
 void SupportParticleActor::SubRelease(void)

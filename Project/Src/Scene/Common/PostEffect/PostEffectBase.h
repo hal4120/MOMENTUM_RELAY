@@ -1,45 +1,54 @@
 #pragma once
 
 #include "../../../pch.h"
+#include "../../../Manager/Shader/ShaderTypeDefine.h"
+#include <string>
+#include <type_traits>
 
+// シーンが所有する全画面エフェクト。共有のシェーダー本体は解放しない。
 class PostEffectBase
 {
 public:
+    virtual ~PostEffectBase();
+    PostEffectBase(const PostEffectBase&) = delete;
+    PostEffectBase& operator=(const PostEffectBase&) = delete;
 
-	PostEffectBase();
-	virtual ~PostEffectBase() = default;
+    bool Init();
+    void Release();
+    virtual void Update() {}
+    virtual bool IsFinished() const { return false; }
 
-	// ポストエフェクトの初期化
-	virtual void Init(void) {}
-
-	// ポストエフェクトの更新
-	virtual void Update(void) {}
-
-	// ポストエフェクトを適用
-	void Apply(int srcScreenHandle, int dstScreenHandle);
-
-	/// エフェクトの再生が終了したか
-	virtual bool IsFinished(void) const { return false; }
-
-	// ポストエフェクト固有リソースの解放
-	virtual void Release(void) {}
+    // 失敗時は呼び出し側で入力画面をそのまま次の処理に渡す。
+    bool Apply(int src, int dst);
+    static bool DrawFullScreenPolygon();
 
 protected:
-
-	// 描画直前の固有設定
-	// 定数バッファ等を設定する場合に派生先で再定義
-	virtual void ApplyParameter(void) {}
-
-	// 描画後の固有設定リセット
-	virtual void ResetParameter(void) {}
-
-protected:
-
-	// 使用するピクセルシェーダーハンドル
-	int pixelShaderHandle;
+    explicit PostEffectBase(PIXEL_SHADER_TYPE type, const char* image = "", int bytes = 0);
+    virtual void OnInit() {}
 
 private:
+    virtual const void* ParameterData() const { return nullptr; }
 
-	// 画面全体を覆う板ポリゴンを描画
-	void DrawFullScreenPolygon(void);
+    const PIXEL_SHADER_TYPE type;
+    const std::string imagePath;
+    const int byteSize;
+    int shader = -1;
+    int buffer = -1;
+    int image = -1;
+};
+
+// HLSL の b0 と同じ順番で値を並べる。パディングも含めてゼロで初期化する。
+template<class T>
+class ParameterPostEffect : public PostEffectBase
+{
+    static_assert(std::is_trivially_copyable_v<T> && std::is_standard_layout_v<T>);
+    static_assert(sizeof(T) % 16 == 0);
+
+protected:
+    explicit ParameterPostEffect(PIXEL_SHADER_TYPE type, const char* image = "")
+        : PostEffectBase(type, image, sizeof(T)) {}
+    T parameters{};
+
+private:
+    const void* ParameterData() const final { return &parameters; }
 };

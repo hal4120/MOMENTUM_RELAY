@@ -1,15 +1,6 @@
 #include "GrayScalePostEffect.h"
 
-#include "../../../../Manager/Shader/ShaderResourceManager.h"
-
-
-GrayScalePostEffect::GrayScalePostEffect() : 
-	PostEffectBase()
+GrayScalePostEffect::GrayScalePostEffect()
+    : PostEffectBase(PIXEL_SHADER_TYPE::GrayScale)
 {
-}
-
-void GrayScalePostEffect::Init(void)
-{
-	ShaderResourceManager::GetIns().CreatePixelShader(PIXEL_SHADER_TYPE::GrayScale);
-	pixelShaderHandle = ShaderResourceManager::GetIns().GetPixelShader(PIXEL_SHADER_TYPE::GrayScale);
 }

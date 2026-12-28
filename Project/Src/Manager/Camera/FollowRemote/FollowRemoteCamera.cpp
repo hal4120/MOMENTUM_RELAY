@@ -97,3 +97,13 @@ void FollowRemoteCamera::SubRelease(void)
 	// ê∂ê¨éûå≈íËÇµÇΩÉ}ÉEÉXÇñﬂÇ∑
 	Input::GetIns().SetMouseFixed(false);
 }
+
+void FollowRemoteCamera::SnapBehind(float yaw)
+{
+    controlAngle = Vector3(.19f, yaw, 0.0f);
+    const MATRIX orbit = MatrixAllMultXY({Vector3::XYonly(controlAngle.x, controlAngle.y)});
+    pos = *targetPos + cameraOffset.TransMat(orbit);
+    lookAtPos = *targetPos + lookAtOffset.TransMat(orbit);
+    rotation = CalcCameraRotation(pos, lookAtPos);
+    Apply();
+}

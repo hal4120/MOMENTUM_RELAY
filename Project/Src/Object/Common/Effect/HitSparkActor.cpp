@@ -44,17 +44,7 @@ void HitSparkActor::SubDraw(void)
         vertices[i].v = (1.0f - corners[i][1]) * 0.5f;
     }
     const unsigned short indices[6] = {0, 1, 2, 1, 3, 2};
-    int previousBlend = 0, previousBlendParameter = 0;
-    GetDrawBlendMode(&previousBlend, &previousBlendParameter);
-    const int previousCulling = GetUseBackCulling();
-    SetDrawBlendMode(DX_BLENDMODE_PMA_ADD, 255);
-    SetUseBackCulling(DX_CULLING_NONE);
-    SetUseZBuffer3D(true);
-    SetWriteZBuffer3D(false);
-    DrawPolygonIndexed3DToShader(vertices, 4, indices, 2);
-    SetWriteZBuffer3D(true);
-    SetUseBackCulling(previousCulling);
-    SetDrawBlendMode(previousBlend, previousBlendParameter);
+    DrawEffectMesh(Blend::Additive, vertices, 4, indices, 2);
 }
 
 void HitSparkActor::SubRelease(void)

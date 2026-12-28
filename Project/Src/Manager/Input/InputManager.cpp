@@ -63,7 +63,9 @@ void InputManager::Init(void)
 
 	SET_KEYBOARD(KEY_TYPE::PlayerRolling, KEY_INPUT_LCONTROL);
 
-	SET_MOUSE_BUTTON(KEY_TYPE::PlayerMomentumSteal, MOUSE_INPUT_LEFT);
+	SET_KEYBOARD(KEY_TYPE::WorkshopLog, KEY_INPUT_F);
+    SET_C_BUTTON(KEY_TYPE::WorkshopLog, XINPUT_BUTTON_Y);
+    SET_MOUSE_BUTTON(KEY_TYPE::PlayerMomentumSteal, MOUSE_INPUT_LEFT);
 	SET_C_OTHERS(KEY_TYPE::PlayerMomentumSteal, CONTROLLER_OTHERS::RightTrigger);
 	SET_MOUSE_BUTTON(KEY_TYPE::PlayerMomentumUse, MOUSE_INPUT_RIGHT);
 	SET_C_OTHERS(KEY_TYPE::PlayerMomentumUse, CONTROLLER_OTHERS::LeftTrigger);
@@ -328,6 +330,10 @@ void InputManager::MouseUpdate(void)
 
 	// しきい値を超えていたらマウス移動ベクトルを保存
 	mouseInfo.moveVec = (move.Length() > MOUSE_THRESHOLD) ? move : Vector2(0, 0);
+    if (mouseFixed) {
+        if (GetRightStickVec(false).LengthSq() > 0.f) lastInputKinds = true;
+        else if (mouseInfo.moveVec.LengthSq() > 0.f) lastInputKinds = false;
+    }
 
 	// マウス座標固定のフラグが立っている場合はマウス座標を中心に移動させる
 	if (mouseFixed) { SetMousePoint(Application::SCREEN_SIZE_X_HALF, Application::SCREEN_SIZE_Y_HALF); }

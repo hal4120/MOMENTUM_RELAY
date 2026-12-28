@@ -178,12 +178,6 @@ private:
 		},
 	#pragma endregion
 
-		// 水面
-		{
-			VERTEX_SHADER_TYPE::Water,
-			"WaterVS"
-		},
-
 		// スカイボックス
 		{ VERTEX_SHADER_TYPE::MomentumArrow, "MomentumArrowVS" },
 		{ VERTEX_SHADER_TYPE::DustBurst, "DustBurstVS" },
@@ -211,6 +205,12 @@ private:
 			PIXEL_SHADER_TYPE::Default,
 			"DefaultPS"
 		},
+		{ PIXEL_SHADER_TYPE::GrayScale, "GrayScalePS" },
+		{ PIXEL_SHADER_TYPE::SceneFinish, "SceneFinishPS" },
+		{ PIXEL_SHADER_TYPE::Water, "WaterPS" },
+		{ PIXEL_SHADER_TYPE::SunDepth, "SunDepthPS" },
+		{ PIXEL_SHADER_TYPE::CameraDepth, "CameraDepthPS" },
+		{ PIXEL_SHADER_TYPE::SSAO, "SSAOPS" },
 		{ PIXEL_SHADER_TYPE::PlayerFocus, "PlayerFocusPS" },
 
 		// リムライト
@@ -231,12 +231,6 @@ private:
 			"GoalFieldPS"
 		},
 
-		// 水面
-		{
-			PIXEL_SHADER_TYPE::Water,
-			"WaterPS"
-		},
-
 	#pragma region ポストエフェクト
 
 		// ブラウン管
@@ -249,12 +243,6 @@ private:
 		{
 			PIXEL_SHADER_TYPE::FocusLines,
 			"FocusLinesPS"
-		},
-
-		// 集中線
-		{
-			PIXEL_SHADER_TYPE::UnderWater,
-			"UnderWaterPS"
 		},
 
 		// ゴゴゴゴ…エフェクト

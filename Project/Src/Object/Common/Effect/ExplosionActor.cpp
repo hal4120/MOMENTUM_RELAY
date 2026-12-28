@@ -52,20 +52,7 @@ void ExplosionActor::SubDraw(void)
     const unsigned short indices[6] = {0, 1, 2, 1, 3, 2};
 
     // 半透明描画パスの設定を保持し、このエフェクトの描画後に戻す。
-    int previousBlend = 0, previousBlendParameter = 0;
-    GetDrawBlendMode(&previousBlend, &previousBlendParameter);
-    const int previousCulling = GetUseBackCulling();
-    SetDrawBlendMode(DX_BLENDMODE_PMA_ADD, 255);
-    SetUseBackCulling(DX_CULLING_NONE);
-    // 通常の3Dシーンでは深度判定・書き込みが有効になっている。
-    // 爆発は壁の裏に隠すが、透明部分で後続の描画を遮らないよう深度は書き込まない。
-    // 描画後はシーンの通常設定（深度書き込み有効）に戻す。
-    SetUseZBuffer3D(true);
-    SetWriteZBuffer3D(false);
-    DrawPolygonIndexed3DToShader(vertices, 4, indices, 2);
-    SetWriteZBuffer3D(true);
-    SetUseBackCulling(previousCulling);
-    SetDrawBlendMode(previousBlend, previousBlendParameter);
+    DrawEffectMesh(Blend::Additive, vertices, 4, indices, 2);
 }
 
 void ExplosionActor::SubRelease(void)

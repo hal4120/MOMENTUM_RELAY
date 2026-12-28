@@ -58,6 +58,7 @@ public:
 		// ¨‚¢‚ğ’D‚¤
 		PlayerMomentumSteal,
 		PlayerMomentumUse,
+        WorkshopLog,
 
 		// ‰ñ”ğ
 		PlayerRolling,

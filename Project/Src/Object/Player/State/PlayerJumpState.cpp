@@ -47,9 +47,16 @@ void PlayerJumpState::Enter(void)
 {
 	// フラグリセット
 	step = STEP::Start;
+    justLaunched = false;
 
 	// ジャンプ開始アニメを再生
 	playAnimeJumpStart();
+    // 高速時は踏み切りアニメ中に足場を通過してしまうので入力フレームで跳ぶ。
+    if (motion.HasMomentum() && motion.TryJump()) {
+        step = STEP::Loop;
+        playAnimeJumpLoop();
+        justLaunched = true;
+    }
 }
 
 void PlayerJumpState::Update(void)
@@ -101,6 +108,7 @@ void PlayerJumpState::Update(void)
 		}
 
 		// 着地
+		if (justLaunched) { justLaunched = false; break; }
 		if (motion.IsGrounded()) {
 
 			// 着地のアニメーションを再生

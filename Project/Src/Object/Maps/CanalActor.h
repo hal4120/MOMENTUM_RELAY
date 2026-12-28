@@ -9,6 +9,9 @@ public:
     CanalActor(CityMap& map, size_t index) : map(map), index(index) {}
     void Load() override;
     Vector3 VelSteal() override;
+    float UpwardBoostLimit() const override;
+    bool InspectionTarget(const Vector3& position) const override;
+    bool CanReceiveMomentum() const override;
     void VelGive(const Vector3& velocity) override;
     void OnTargeted() override;
     void OnUntargeted() override;

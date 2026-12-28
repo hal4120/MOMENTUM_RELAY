@@ -21,12 +21,13 @@ void CanalActor::Load()
 
     const auto& d = map.drives[index];
     center = d.center;
-    if (d.kind == "Rail") {
+    if (d.kind == "Jet") SetContactResponseEnabled(false);
+    if (d.radius > 0) {
         radius = d.radius * 150.0f;
         AddCollider(new SphereCollider(COLLIDER_TAG::Pendulum, radius));
     } else {
         Vector3 size = d.size * 150.0f;
-        auto tag = COLLIDER_TAG::Pendulum;
+        auto tag = d.kind == "Shutter" ? COLLIDER_TAG::Stage : COLLIDER_TAG::Pendulum;
         for (const auto& deck : map.platforms) {
             if (deck.drive != index) continue;
             center = (deck.center - Vector3(-264,0,712)) / 150.0f + Vector3(125,0,100);
@@ -48,13 +49,13 @@ void CanalActor::SubUpdate()
 {
     const auto& clock = map.clocks[map.drives[index].group];
     Vector3 point = center, velocity(0);
-    Quaternion rotation;
+    Quaternion rotation = map.drives[index].colliderRotation;
     for (int i = static_cast<int>(index); i >= 0; i = map.drives[i].parent) {
         const auto& d = map.drives[i];
         point = d.pivot + d.offset + d.rotation.Rotate(point - d.pivot);
         rotation = d.rotation * rotation;
         velocity = d.rotation.Rotate(velocity) + d.velocity +
-            d.omega.Cross(point + rotation.Rotate(sample) - d.pivot);
+            d.omega.Cross(point + (d.rim ? Vector3::Yonly(d.radius) : rotation.Rotate(sample)) - d.pivot);
     }
     trans.pos = World(point);
     trans.rotation = rotation;
@@ -67,12 +68,45 @@ void CanalActor::SubUpdate()
 Vector3 CanalActor::VelSteal()
 {
     map.clocks[map.drives[index].group].frozen = true;
-    return MomentumActorBase::VelSteal();
+    auto taken = MomentumActorBase::VelSteal();
+    // 点検リフトは上昇中のどの位置で奪っても足場へ届くようにする。
+    if (map.drives[index].serviceLift && taken.y > 0.f)
+        taken.y = UpwardBoostLimit() / 2.5f;
+    return taken;
+}
+
+float CanalActor::UpwardBoostLimit() const
+{
+    return map.drives[index].serviceLift ? 42.5f : MomentumActorBase::UpwardBoostLimit();
+}
+
+bool CanalActor::InspectionTarget(const Vector3& p) const
+{
+    return index == map.upperWheel && map.OnInspectionDeck(p) &&
+        (map.wheelJob == CityMap::WheelJob::Fault || map.wheelJob == CityMap::WheelJob::Cleared);
+}
+
+bool CanalActor::CanReceiveMomentum() const
+{
+    const auto& drive = map.drives[index];
+    if (index == map.workshopFan && map.shutterDrive >= 0 &&
+        map.clocks[map.drives[map.shutterDrive].group].frozen) return false;
+    if (drive.kind == "Shutter") return false;
+    return drive.kind != "ShutterControl" || map.clocks[drive.group].frozen;
 }
 
 void CanalActor::VelGive(const Vector3& velocity)
 {
+    const auto& drive = map.drives[index];
+    if (drive.kind == "ShutterControl") {
+        // 一度だけ開放。付与速度を装置自身の移動速度にはしない。
+        if (velocity.LengthSq() > 0) map.clocks[drive.group].frozen = false;
+        return;
+    }
     auto& clock = map.clocks[map.drives[index].group];
+    // 自分に使用した場合の自動再開（速度ゼロ）は納品扱いにしない。
+    if (index == map.upperWheel && map.wheelJob == CityMap::WheelJob::Cleared &&
+        clock.frozen && velocity.LengthSq() > 0.f) map.wheelJob = CityMap::WheelJob::Done;
     clock.frozen = false;
     clock.rate = nominal.LengthSq() > .0001f && velocity.LengthSq() > .0001f
         ? std::clamp(velocity.Dot(nominal) / nominal.LengthSq(), -3.0f, 3.0f) : 1.0f;
@@ -81,6 +115,7 @@ void CanalActor::VelGive(const Vector3& velocity)
 
 MomentumActorBase::MomentumIndicatorPlacement CanalActor::GetMomentumIndicatorPlacement() const
 {
+    if (map.drives[index].rim) return {trans.pos + Vector3::Yonly(radius), 1.0f};
     return {trans.pos + trans.rotation.Rotate(sample) * 150.0f, 1.0f, radius};
 }
 

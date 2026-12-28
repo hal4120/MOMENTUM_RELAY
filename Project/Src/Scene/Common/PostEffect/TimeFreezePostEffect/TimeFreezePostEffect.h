@@ -1,9 +1,9 @@
-ï»¿#pragma once
+#pragma once
 #include "../PostEffectBase.h"
 
+// W’†‚ÌŠÔ’â~‰‰o
 class TimeFreezePostEffect : public PostEffectBase
 {
 public:
-    TimeFreezePostEffect() = default;
-    void Init(void) override;
+    TimeFreezePostEffect();
 };

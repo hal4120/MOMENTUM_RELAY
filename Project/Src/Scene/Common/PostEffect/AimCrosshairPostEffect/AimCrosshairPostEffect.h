@@ -1,9 +1,9 @@
-ï»¿#pragma once
+#pragma once
 #include "../PostEffectBase.h"
 
+// W’†‚ÌÆ€
 class AimCrosshairPostEffect : public PostEffectBase
 {
 public:
-    AimCrosshairPostEffect() = default;
-    void Init(void) override;
+    AimCrosshairPostEffect();
 };

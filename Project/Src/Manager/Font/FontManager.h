@@ -28,6 +28,7 @@ public:
 
 	enum class FONT_KINDS_SIZE
 	{
+        HudSmall, HudBody, HudTitle, HudNumber,
 		Default20,
 		Default45,
 		Default64,
@@ -57,6 +58,7 @@ public:
 	// サイズテーブル
 	const unsigned char FONT_SIZE_TABLE[(int)FONT_KINDS_SIZE::Max] =
 	{
+        15, 19, 24, 30,
 		20,		// Default20
 		45,		// Default45
 		64,		// Default64
@@ -90,6 +92,7 @@ private:
 	// フォント名テーブル
 	const char* FONT_NAME_TABLE[(int)FONT_KINDS_SIZE::Max] =
 	{
+        "Meiryo UI", "Meiryo UI", "Meiryo UI", "Bahnschrift",
 		nullptr,				// Default20
 		nullptr,				// Default45
 		nullptr,				// Default64
@@ -114,6 +117,7 @@ private:
 	// フォントの太さテーブル
 	const int FONT_THICK_TABLE[(int)FONT_KINDS_SIZE::Max] =
 	{
+        7, 7, 8, 7,
 		-1,	// Default20
 		-1,	// Default45
 		-1,	// Default64
@@ -151,6 +155,7 @@ private:
 	// フォントタイプテーブル
 	const int FONT_TYPE_TABLE[(int)FONT_KINDS_SIZE::Max] =
 	{
+        0x12, 0x12, 0x12, 0x12,
 		0x01,	// Default20
 		0x01,	// Default45
 		0x01,	// Default64

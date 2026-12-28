@@ -188,7 +188,14 @@ bool CityMap::Load(const std::string& jsonPath, const std::string& assetRoot) {
         }
         else handle = it->second;
         Instance instance;
+        ReadString(item, "hierarchyPath", instance.hierarchyPath);
         instance.handle = handle;
+        instance.water = mesh == "River" || mesh == "CentralFountainWater";
+        // The alternating terraces use the masonry texture on odd paving levels.
+        if (mesh.ends_with("Masonry") || mesh.ends_with("1Paving") || mesh.ends_with("3Paving")) instance.stone = 0;
+        else if (mesh.ends_with("Paving")) instance.stone = 1;
+        else if (mesh.ends_with("Promenade") || mesh == "MarketRing") instance.stone = 2;
+        else if (mesh == "ArchBridge") instance.stone = 3;
         instance.meshName = std::move(mesh);
         instance.transform.pos = Vector3(pos[0], pos[1], pos[2]);
         instance.transform.rotation = Quaternion(rot[0], rot[1], rot[2], rot[3]);
@@ -244,6 +251,7 @@ bool CityMap::Load(const std::string& jsonPath, const std::string& assetRoot) {
                     ++errors; continue;
                 }
                 MeshCollision mesh;
+                ReadString(entry, "hierarchyPath", mesh.hierarchyPath);
                 mesh.vertices.reserve(vertexCount);
                 mesh.indices.reserve(indexCount);
                 bool valid = true;
@@ -328,13 +336,32 @@ bool CityMap::Load(const std::string& jsonPath, const std::string& assetRoot) {
     return !objects.empty() && errors == 0;
 }
 
-bool CityMap::ValidateLoadedModels() const
+bool CityMap::ValidateLoadedModels()
 {
     bool valid = true;
     for (const auto& [path, handle] : models) {
         if (MV1GetFrameNum(handle) > 0) { continue; }
         printfDx("CityMap: model load failed: %s\n", path.c_str());
         valid = false;
+    }
+    // Conservative bounds around each shared X mesh's local origin.
+    struct Bounds { float radius = 0; VECTOR extent{}; }; std::unordered_map<int,Bounds> radii;
+    if (valid) for (auto& obj : objects) {
+        auto [it, fresh] = radii.try_emplace(obj.handle);
+        if (fresh) for (int i=0; i<MV1GetMeshNum(obj.handle); ++i) {
+            const VECTOR lo = MV1GetMeshMinPosition(obj.handle, i);
+            const VECTOR hi = MV1GetMeshMaxPosition(obj.handle, i);
+            auto& extent = it->second.extent;
+            extent.x = (std::max)({extent.x,fabsf(lo.x),fabsf(hi.x)});
+            extent.y = (std::max)({extent.y,fabsf(lo.y),fabsf(hi.y)});
+            extent.z = (std::max)({extent.z,fabsf(lo.z),fabsf(hi.z)});
+            it->second.radius = (std::max)(it->second.radius, VSize(VGet(
+                (std::max)(fabsf(lo.x),fabsf(hi.x)), (std::max)(fabsf(lo.y),fabsf(hi.y)),
+                (std::max)(fabsf(lo.z),fabsf(hi.z)))));
+        }
+        obj.localRadius = it->second.radius;
+        obj.localExtent = it->second.extent;
+        obj.worldValid = false;
     }
     return valid;
 }
@@ -408,6 +435,10 @@ bool CityMap::LoadDrives(const std::string& path)
                     d.size = size;
                 }
             }
+            if (drive >= 0 && objects[index].hierarchyPath.starts_with("17_WheelService/MovingDeck/"))
+                drives[drive].serviceLift = true;
+            if (objects[index].hierarchyPath == "15_UpperCanal/Wharves/GrandWaterwheel/Rotor/DriveShaft")
+                upperWheel = drive;
             bindings.push_back({index, drive, t.pos, t.scale, t.rotation});
         } else if (token == "box") {
             Platform p{};
@@ -418,9 +449,132 @@ bool CityMap::LoadDrives(const std::string& path)
             platforms.push_back(p);
         } else return false;
     }
+    for (const auto& mesh : meshCollisions) {
+        if (mesh.hierarchyPath != "17_WheelService/InspectionDeck/Landing/BoxSurface" || mesh.vertices.empty()) continue;
+        landingMin = mesh.vertices.front();
+        landingMax = landingMin;
+        for (const auto& v : mesh.vertices) {
+            landingMin.x = (std::min)(landingMin.x,v.x);
+            landingMin.z = (std::min)(landingMin.z,v.z);
+            landingMax.x = (std::max)(landingMax.x,v.x);
+            landingMax.y = (std::max)(landingMax.y,v.y);
+            landingMax.z = (std::max)(landingMax.z,v.z);
+        }
+        hasLanding = true;
+    }
     for (auto i = removed.rbegin(); i != removed.rend(); ++i)
         meshCollisions.erase(meshCollisions.begin() + *i);
-    return input.eof() && !bindings.empty() && (version == 2 || !platforms.empty());
+    return input.eof() && !bindings.empty() && (version == 2 || !platforms.empty()) && BindWorkshop();
+}
+
+// 固定判定のまま残すと開放後も入口を塞ぐため、Unityの箱を可動判定に置き換える。
+bool CityMap::BindWorkshop()
+{
+    constexpr auto root = "16_Workshop/";
+    if (std::none_of(objects.begin(), objects.end(), [](const Instance& o) {
+        return o.hierarchyPath.starts_with("16_Workshop/");
+    })) return true;
+
+    const int group = static_cast<int>(clocks.size());
+    clocks.emplace_back().frozen = true;
+    for (const std::string kind : {"ShutterControl", "Shutter"}) {
+        const auto prefix = root + kind + "/";
+        auto box = std::find_if(meshCollisions.begin(), meshCollisions.end(), [&](const MeshCollision& m) {
+            return m.hierarchyPath == prefix + "BoxSurface";
+        });
+        if (box == meshCollisions.end()) return false;
+        Vector3 lo = box->vertices.front(), hi = lo;
+        for (const auto& v : box->vertices) {
+            lo.x = (std::min)(lo.x,v.x); hi.x = (std::max)(hi.x,v.x);
+            lo.y = (std::min)(lo.y,v.y); hi.y = (std::max)(hi.y,v.y);
+            lo.z = (std::min)(lo.z,v.z); hi.z = (std::max)(hi.z,v.z);
+        }
+        Drive d{};
+        d.kind = kind;
+        d.parent = -1;
+        d.group = group;
+        d.period = 1.0f;
+        d.center = (lo + hi - Vector3(-264,0,712)*2.f)/300.f + Vector3(125,0,100);
+        d.size = (hi-lo)/150.f;
+        d.pivot = d.center;
+        const int id = static_cast<int>(drives.size());
+        if (kind == "Shutter") shutterDrive = id;
+        else workshopControl = id;
+        bool found = false;
+        for (size_t i=0; i<objects.size(); ++i) {
+            auto& obj = objects[i];
+            if (!obj.hierarchyPath.starts_with(prefix)) continue;
+            obj.group = group;
+            const auto& t = obj.transform;
+            bindings.push_back({i,id,t.pos,t.scale,t.rotation});
+            found = true;
+        }
+        if (!found) return false;
+        drives.push_back(d);
+        meshCollisions.erase(box);
+    }
+    for (const auto& box : meshCollisions) {
+        if (box.hierarchyPath != "16_Workshop/Workbench/BoxSurface") continue;
+        benchCenter = Vector3(0);
+        for (const auto& v : box.vertices) benchCenter += v;
+        benchCenter = benchCenter / static_cast<float>(box.vertices.size());
+        const auto door = (drives[shutterDrive].center - Vector3(125,0,100))*150.f + Vector3(-264,0,712);
+        benchFront = Vector3(door.x-benchCenter.x,0.f,door.z-benchCenter.z).Normalized();
+        break;
+    }
+    return true;
+}
+
+bool CityMap::OnInspectionDeck(const Vector3& p) const
+{
+    return hasLanding && p.x >= landingMin.x && p.x <= landingMax.x &&
+        p.z >= landingMin.z && p.z <= landingMax.z && std::abs(p.y-landingMax.y-82.5f) < 12.f;
+}
+
+bool CityMap::WheelStopped() const
+{
+    return upperWheel >= 0 && clocks[drives[upperWheel].group].frozen;
+}
+
+double CityMap::WheelTurns() const
+{
+    if (upperWheel < 0) return 0;
+    const auto& d = drives[upperWheel];
+    return clocks[d.group].seconds*d.amount/360.0;
+}
+
+Vector3 CityMap::WheelFaultPoint() const
+{
+    if (upperWheel < 0) return Vector3(0);
+    const auto hub = (drives[upperWheel].pivot-Vector3(125,0,100))*150.f + Vector3(-264,0,712);
+    return Vector3((landingMin.x+landingMax.x)*.5f-65.f,hub.y-35.f,landingMin.z-125.f);
+}
+
+void CityMap::InspectWheel(const Vector3& p)
+{
+    if (wheelJob == WheelJob::Waiting && AtWorkbench(p)) wheelJob = WheelJob::Fault;
+    else if (wheelJob == WheelJob::Fault && WheelStopped() && OnInspectionDeck(p))
+        wheelJob = WheelJob::Cleared;
+}
+
+float CityMap::WheelDistance(const Vector3& position) const
+{
+    if (upperWheel < 0) return -1.f;
+    auto delta = drives[upperWheel].pivot - ((position - Vector3(-264,0,712))/150.f + Vector3(125,0,100));
+    delta.y = 0;
+    return delta.Length();
+}
+
+bool CityMap::WorkshopOpen() const
+{
+    return shutterDrive >= 0 && drives[shutterDrive].offset.y >= drives[shutterDrive].size.y*.99f;
+}
+
+bool CityMap::AtWorkbench(const Vector3& position) const
+{
+    if (!WorkshopOpen()) return false;
+    const auto delta = position - benchCenter;
+    return delta.Dot(benchFront) > 0 && delta.LengthSq() <= 285.f*285.f;
 }
 
 void CityMap::AdvanceMotion(float frames)
@@ -441,7 +595,15 @@ void CityMap::Animate(double elapsed)
         const float t = static_cast<float>(0.5 - 0.5 * std::cos(6.283185307179586 * (d.phase + seconds / d.period)));
         const float phaseRate = DX_PI_F / d.period *
             static_cast<float>(std::sin(6.283185307179586 * (d.phase + seconds / d.period)));
-        if (d.kind == "Rail") {
+        if (d.kind == "ShutterControl") continue;
+        if (d.kind == "Shutter") {
+            const float u = std::clamp(static_cast<float>(seconds / d.period),0.f,1.f);
+            d.offset = Vector3::Yonly(d.size.y * u*u*(3.f-2.f*u));
+            continue;
+        }
+        if (d.kind == "Jet") {
+            d.velocity = d.axis * d.amount;
+        } else if (d.kind == "Rail") {
             const float s = d.distances.back() * t;
             auto it = std::lower_bound(d.distances.begin()+1, d.distances.end(), s);
             const size_t i = it - d.distances.begin();
@@ -460,6 +622,7 @@ void CityMap::Animate(double elapsed)
         }
     }
     for (const auto& b : bindings) {
+        objects[b.model].worldValid = false;
         auto& t = objects[b.model].transform;
         t.pos = b.pos;
         t.scale = b.scale;
@@ -483,10 +646,25 @@ void CityMap::Animate(double elapsed)
     }
 }
 
-void CityMap::Draw(int selectedGroup) const
+int CityMap::StoneTexture(int type) const
 {
-    // マップ描画時だけライティングを無効化
-    SetUseLighting(FALSE);
+    for (const auto& obj : objects) {
+        if (obj.stone != type || obj.handle < 0) continue;
+        const int texture = MV1GetMaterialDifMapTexture(obj.handle,0);
+        if (texture >= 0) return MV1GetTextureGraphHandle(obj.handle,texture);
+    }
+    return -1;
+}
+
+void CityMap::Draw(int selectedGroup, Pass pass, const int* normals) const
+{
+    if (pass == Pass::Legacy) SetUseLighting(FALSE);
+    const bool directional = pass == Pass::SunDepth || pass == Pass::StaticSunDepth;
+    const bool depth = directional || pass == Pass::CameraDepth;
+    const bool clipBounds = depth || pass == Pass::Daylight || pass == Pass::DryCity;
+    int activeNormal = -1;
+    const MATRIX passView = clipBounds ? GetCameraViewMatrix() : MGetIdent();
+    const MATRIX projection = clipBounds ? GetCameraProjectionMatrix() : MGetIdent();
 
     const float MAP_SCALE = 150.0f;
 
@@ -499,35 +677,75 @@ void CityMap::Draw(int selectedGroup) const
 
     for (const Instance& obj : objects) {
         if (obj.handle < 0) continue;
+        if (pass == Pass::StaticSunDepth && obj.group >= 0) continue;
+        if (pass == Pass::Water && !obj.water) continue;
+        if ((depth || pass == Pass::DryCity) && obj.water) continue;
         const int highlighted = obj.group >= 0 && clocks[obj.group].selected ? obj.group : -1;
-        if (highlighted != selectedGroup) continue;
+        if (!depth && highlighted != selectedGroup) continue;
 
-        MATRIX world = obj.transform.GetWorldMatrix();
-
-        // モデルのサイズと配置座標を拡大
-        for (int row = 0; row < 4; ++row) {
-            for (int col = 0; col < 3; ++col) {
-                world.m[row][col] *= MAP_SCALE;
+        if (!obj.worldValid) {
+            MATRIX& world = obj.world;
+            world = obj.transform.GetWorldMatrix();
+            for (int row = 0; row < 4; ++row)
+                for (int col = 0; col < 3; ++col)
+                    world.m[row][col] *= MAP_SCALE;
+            world.m[3][0] += MAP_ORIGIN.x - MAP_CENTER_X * MAP_SCALE;
+            world.m[3][1] += MAP_ORIGIN.y;
+            world.m[3][2] += MAP_ORIGIN.z - MAP_CENTER_Z * MAP_SCALE;
+            const auto& scale = obj.transform.scale;
+            obj.radius = MAP_SCALE * obj.localRadius *
+                (std::max)({fabsf(scale.x),fabsf(scale.y),fabsf(scale.z)});
+            obj.worldValid = true;
+        }
+        const MATRIX& world = obj.world;
+        if (clipBounds && obj.localRadius > 0) {
+            const float radius = obj.radius;
+            const VECTOR center = VTransform(VGet(world.m[3][0],world.m[3][1],world.m[3][2]),passView);
+            if (directional) {
+                // Project the local box onto the light axes. Never reject by camera visibility.
+                auto outside = [&](int axis, float distance) {
+                    float excess = fabsf(distance) - 1.f / fabsf(projection.m[axis][axis]);
+                    if (excess <= 0) return false;
+                    if (excess > radius) return true;
+                    auto span = [&](int row) {
+                        return fabsf(world.m[row][0]*passView.m[0][axis] +
+                                     world.m[row][1]*passView.m[1][axis] +
+                                     world.m[row][2]*passView.m[2][axis]);
+                    };
+                    const VECTOR& d = obj.localExtent;
+                    return excess > d.x*span(0) + d.y*span(1) + d.z*span(2) + 1.f;
+                };
+                if (outside(0,center.x) || outside(1,center.y)) continue;
+            } else {
+                if (center.z + radius < 0 || (depth && center.z - radius > 8800)) continue;
+                if ((fabsf(center.x)-radius)*fabsf(projection.m[0][0]) > center.z+radius ||
+                    (fabsf(center.y)-radius)*fabsf(projection.m[1][1]) > center.z+radius) continue;
             }
         }
-
-        // マップ全体の配置を調整
-        world.m[3][0] += MAP_ORIGIN.x - MAP_CENTER_X * MAP_SCALE;
-        world.m[3][1] += MAP_ORIGIN.y;
-        world.m[3][2] += MAP_ORIGIN.z - MAP_CENTER_Z * MAP_SCALE;
-
+        const int normal = normals && obj.stone >= 0 ? normals[obj.stone] : -1;
+        if (activeNormal != normal) {
+            SetUseTextureToShader(6,normal);
+            activeNormal = normal;
+        }
         MV1SetMatrix(obj.handle, world);
         MV1DrawModel(obj.handle);
     }
 
 
     // 他のモデルに影響しないよう戻す
-    SetUseLighting(TRUE);
+    if (activeNormal >= 0) SetUseTextureToShader(6,-1);
+    if (pass == Pass::Legacy) SetUseLighting(TRUE);
 }
 
 void CityMap::Release() {
+    upperWheel = -1;
+    wheelJob = WheelJob::Waiting;
+    hasLanding = false;
+    shutterDrive = workshopControl = workshopFan = -1;
+    benchFront = Vector3(0);
     clocks.clear();
     drives.clear();
+    relayGates.clear();
     bindings.clear();
     platforms.clear();
     pendulums.clear();

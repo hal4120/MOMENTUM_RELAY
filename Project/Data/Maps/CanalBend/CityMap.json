@@ -2380,7 +2380,7 @@
             "meshName": "ArchBridge",
             "position": [
                 131.0,
-                -3.2446413040161135,
+                -3.1616413593292236,
                 100.0
             ],
             "rotation": [
@@ -2495,7 +2495,7 @@
             "meshName": "ArchBridge",
             "position": [
                 105.45600128173828,
-                -3.2446413040161135,
+                -3.1616413593292236,
                 138.0
             ],
             "rotation": [
@@ -7232,9 +7232,9 @@
             "modelFile": "Models/mesh_0074.x",
             "meshName": "Mesh_0",
             "position": [
-                154.48965454101563,
+                152.48965454101562,
                 3.3004870414733888,
-                96.9984359741211
+                100.0484390258789
             ],
             "rotation": [
                 -0.6172501444816589,
@@ -7255,9 +7255,9 @@
             "modelFile": "Models/mesh_0067.x",
             "meshName": "PicketGardenOchreVisual",
             "position": [
-                156.2425537109375,
+                154.2425537109375,
                 0.0,
-                95.92057800292969
+                98.9705810546875
             ],
             "rotation": [
                 0.0,
@@ -7278,9 +7278,9 @@
             "modelFile": "Models/mesh_0071.x",
             "meshName": "Mesh_0",
             "position": [
-                154.09312438964845,
+                152.09312438964844,
                 1.090318202972412,
-                101.12936401367188
+                104.17936706542969
             ],
             "rotation": [
                 -0.6803904175758362,
@@ -10293,7 +10293,7 @@
             "position": [
                 110.00302124023438,
                 4.5092668533325199,
-                22.00000762939453
+                21.400007247924805
             ],
             "rotation": [
                 -0.5000000596046448,
@@ -15489,9 +15489,9 @@
             "modelFile": "Models/mesh_0070.x",
             "meshName": "Mesh_0",
             "position": [
-                113.3653793334961,
+                112.1153793334961,
                 3.8627185821533205,
-                66.00049591064453
+                66.70049285888672
             ],
             "rotation": [
                 -0.5043442845344544,
@@ -15512,9 +15512,9 @@
             "modelFile": "Models/mesh_0117.x",
             "meshName": "PicketGardenRoseVisual",
             "position": [
-                111.66825866699219,
+                110.41825866699219,
                 0.0,
-                65.97032928466797
+                66.67032623291016
             ],
             "rotation": [
                 0.0,
@@ -16708,9 +16708,9 @@
             "modelFile": "Models/mesh_0071.x",
             "meshName": "Mesh_0",
             "position": [
-                155.43222045898438,
+                159.7322235107422,
                 1.4992502927780152,
-                76.00010681152344
+                74.20010375976562
             ],
             "rotation": [
                 -0.5000000596046448,
@@ -24827,7 +24827,7 @@
             "modelFile": "Models/mesh_0072.x",
             "meshName": "Mesh_0",
             "position": [
-                108.55636596679688,
+                105.65636444091797,
                 5.674107551574707,
                 58.617889404296878
             ],
@@ -26759,9 +26759,9 @@
             "modelFile": "Models/mesh_0072.x",
             "meshName": "Mesh_0",
             "position": [
-                157.0063018798828,
+                156.35630798339844,
                 6.207244873046875,
-                81.81233978271485
+                80.26233673095703
             ],
             "rotation": [
                 -0.5086500644683838,
@@ -37202,7 +37202,7 @@
             "meshName": "ArchBridge",
             "position": [
                 145.5247344970703,
-                -3.2446413040161135,
+                -3.1616413593292236,
                 248.0
             ],
             "rotation": [
@@ -37317,7 +37317,7 @@
             "meshName": "ArchBridge",
             "position": [
                 130.0,
-                -3.2446413040161135,
+                -3.1616413593292236,
                 300.0
             ],
             "rotation": [
@@ -37432,7 +37432,7 @@
             "meshName": "ArchBridge",
             "position": [
                 114.087646484375,
-                -3.2446413040161135,
+                -3.1616413593292236,
                 348.0
             ],
             "rotation": [
@@ -37822,9 +37822,9 @@
             "modelFile": "Models/mesh_0034.x",
             "meshName": "Mesh_0",
             "position": [
-                82.70849609375,
+                83.03880310058594,
                 4.837588310241699,
-                362.5
+                366.5
             ],
             "rotation": [
                 -0.5000000596046448,
@@ -37845,9 +37845,9 @@
             "modelFile": "Models/mesh_0034.x",
             "meshName": "Mesh_0",
             "position": [
-                82.70849609375,
+                83.03880310058594,
                 4.837588310241699,
-                367.5
+                371.5
             ],
             "rotation": [
                 -0.5000000596046448,
@@ -37868,9 +37868,9 @@
             "modelFile": "Models/mesh_0182.x",
             "meshName": "Stair_-1_1_375Steps",
             "position": [
-                83.69894409179688,
+                84.02925109863281,
                 0.0,
-                365.0
+                369
             ],
             "rotation": [
                 0.0,
@@ -52787,6 +52787,190 @@
                 0.10499999672174454,
                 1.7899999618530274
             ]
+        },
+        {
+            "name": "Visual",
+            "hierarchyPath": "16_Workshop/WorkshopHall/Dimensions/Visual",
+            "modelId": "mesh_0202.x",
+            "modelFile": "Models/mesh_0202.x",
+            "meshName": "Mesh_0",
+            "position": [
+                90.498046875,
+                3.8002147674560547,
+                361.1869812011719
+            ],
+            "rotation": [
+                -0.5,
+                0.5,
+                0.5,
+                0.5
+            ],
+            "scale": [
+                422.0202331542969,
+                390.5785217285156,
+                462.56842041015627
+            ]
+        },
+        {
+            "name": "Visual",
+            "hierarchyPath": "16_Workshop/Shutter/Dimensions/Visual",
+            "modelId": "mesh_0203.x",
+            "modelFile": "Models/mesh_0203.x",
+            "meshName": "Mesh_0",
+            "position": [
+                92.21963500976562,
+                1.206466555595398,
+                362.0099792480469
+            ],
+            "rotation": [
+                -0.5,
+                0.5,
+                0.5,
+                0.5
+            ],
+            "scale": [
+                201.196044921875,
+                120.55056762695313,
+                226.6284637451172
+            ]
+        },
+        {
+            "name": "Visual",
+            "hierarchyPath": "16_Workshop/ShutterControl/Dimensions/Visual",
+            "modelId": "mesh_0204.x",
+            "modelFile": "Models/mesh_0204.x",
+            "meshName": "Mesh_0",
+            "position": [
+                92.81048583984375,
+                0.6751376986503601,
+                359.7112121582031
+            ],
+            "rotation": [
+                -0.5,
+                0.5,
+                0.5,
+                0.5
+            ],
+            "scale": [
+                68.09461975097656,
+                69.81107330322266,
+                70.93939971923828
+            ]
+        },
+        {
+            "name": "Visual",
+            "hierarchyPath": "16_Workshop/Workbench/Dimensions/Visual",
+            "modelId": "mesh_0205.x",
+            "modelFile": "Models/mesh_0205.x",
+            "meshName": "Mesh_0",
+            "position": [
+                88.9523696899414,
+                0.6348087787628174,
+                362.01019287109375
+            ],
+            "rotation": [
+                -0.5,
+                0.5,
+                0.5,
+                0.5
+            ],
+            "scale": [
+                101.29034423828125,
+                102.2407455444336,
+                102.04508209228516
+            ]
+        },
+        {
+            "name": "Visual",
+            "hierarchyPath": "16_Workshop/WorkshopSign/Dimensions/Visual",
+            "modelId": "mesh_0206.x",
+            "modelFile": "Models/mesh_0206.x",
+            "meshName": "Mesh_0",
+            "position": [
+                93.15252685546875,
+                3.2541074752807617,
+                357.7701110839844
+            ],
+            "rotation": [
+                0,
+                0.7071067690849304,
+                0.7071067690849304,
+                0
+            ],
+            "scale": [
+                81.63375854492188,
+                79.2360610961914,
+                81.42649841308594
+            ]
+        },
+        {
+            "name": "Visual",
+            "hierarchyPath": "17_WheelService/InspectionDeck/Fit/Visual",
+            "modelId": "mesh_0207.x",
+            "modelFile": "Models/mesh_0207.x",
+            "meshName": "Mesh_0",
+            "position": [
+                99.44795227050781,
+                2.8291404247283936,
+                333.398681640625
+            ],
+            "rotation": [
+                -0.7071068286895752,
+                0,
+                0,
+                0.7071068286895752
+            ],
+            "scale": [
+                245.96009826660156,
+                204.52679443359375,
+                297.2701721191406
+            ]
+        },
+        {
+            "name": "Visual",
+            "hierarchyPath": "17_WheelService/LiftFrame/Fit/Visual",
+            "modelId": "mesh_0208.x",
+            "modelFile": "Models/mesh_0208.x",
+            "meshName": "Mesh_0",
+            "position": [
+                99.4514389038086,
+                2.4506096839904785,
+                337.5011291503906
+            ],
+            "rotation": [
+                -0.5,
+                0.5,
+                0.5,
+                0.5
+            ],
+            "scale": [
+                261.19354248046875,
+                262.0985107421875,
+                257.5690612792969
+            ]
+        },
+        {
+            "name": "Visual",
+            "hierarchyPath": "17_WheelService/MovingDeck/Fit/Visual",
+            "modelId": "mesh_0209.x",
+            "modelFile": "Models/mesh_0209.x",
+            "meshName": "Mesh_0",
+            "position": [
+                99.60101318359375,
+                0.8010962605476379,
+                337.50006103515625
+            ],
+            "rotation": [
+                -0.5,
+                0.5,
+                0.5,
+                0.5
+            ],
+            "scale": [
+                113.16857147216797,
+                112.4494400024414,
+                105.65855407714844
+            ]
         }
     ],
     "colliders": [
@@ -56797,6 +56981,4602 @@
             "hierarchyPath": "15_UpperCanal/UpperLines/EastRidge/Pier_5/Shoe",
             "type": "Mesh",
             "meshFile": "CollisionMeshes/collision_0667.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0668.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "13_Waterfront/Pier/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0669.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "10_CourtyardLanes/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0670.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0671.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "10_CourtyardLanes/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0672.txt"
+        },
+        {
+            "name": "VillageTrio",
+            "hierarchyPath": "03_HighAqueduct/VillageTrio",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0673.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "15_UpperCanal/Terraces/UpperLot_3/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0674.txt"
+        },
+        {
+            "name": "Collision",
+            "hierarchyPath": "15_UpperCanal/Walkways/Stair_-1_1_342/CanalStreetLamp/Collision",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0675.txt"
+        },
+        {
+            "name": "VillageTrio",
+            "hierarchyPath": "05_West_Level1/Lot_16/VillageTrio",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0676.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0677.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "06_East_Level2/Lot_60/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0678.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "05_West_Level1/Lot_18/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0679.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0680.txt"
+        },
+        {
+            "name": "Collision",
+            "hierarchyPath": "07_PathsAndBridges/Stair_-1_3_83/CanalStreetLamp/Collision",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0681.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "10_CourtyardLanes/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0682.txt"
+        },
+        {
+            "name": "TimberSeat",
+            "hierarchyPath": "08_Quays/CanalIronBench/TimberSeat",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0683.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "08_Quays/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0684.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "12_CoastalHills/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0685.txt"
+        },
+        {
+            "name": "Collision",
+            "hierarchyPath": "15_UpperCanal/Walkways/Stair_1_1_310/CanalStreetLamp/Collision",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0686.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "12_CoastalHills/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0687.txt"
+        },
+        {
+            "name": "Collision",
+            "hierarchyPath": "15_UpperCanal/Walkways/Stair_1_1_276/CanalStreetLamp/Collision",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0688.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "05_West_Level0/Lot_5/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0689.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "12_CoastalHills/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0690.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "15_UpperCanal/CitrusWalk/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0691.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "06_East_Level0/Lot_36/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0692.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0693.txt"
+        },
+        {
+            "name": "VillageTrio",
+            "hierarchyPath": "06_East_Level2/Lot_55/VillageTrio",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0694.txt"
+        },
+        {
+            "name": "VillageTrio",
+            "hierarchyPath": "01_Harbour/VillageTrio",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0695.txt"
+        },
+        {
+            "name": "TimberSeat",
+            "hierarchyPath": "08_Quays/CanalIronBench/TimberSeat",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0696.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0697.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "15_UpperCanal/Wharves/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0698.txt"
+        },
+        {
+            "name": "Collision",
+            "hierarchyPath": "15_UpperCanal/Walkways/Stair_-1_1_244/CanalStreetLamp/Collision",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0699.txt"
+        },
+        {
+            "name": "Collision",
+            "hierarchyPath": "07_PathsAndBridges/Stair_-1_2_134/CanalStreetLamp/Collision",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0700.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0701.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "12_CoastalHills/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0702.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "15_UpperCanal/CitrusWalk/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0703.txt"
+        },
+        {
+            "name": "LockTower",
+            "hierarchyPath": "09_Ramparts/LockTower",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0704.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "05_West_Level2/Lot_20/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0705.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "12_CoastalHills/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0706.txt"
+        },
+        {
+            "name": "ClayTrough",
+            "hierarchyPath": "13_Waterfront/CitrusLanding/CanalFlowerTrough/ClayTrough",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0707.txt"
+        },
+        {
+            "name": "HarbourBench",
+            "hierarchyPath": "15_UpperCanal/Wharves/HarbourBench",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0708.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "12_CoastalHills/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0709.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0710.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "02_PendulumSquare/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0711.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "12_CoastalHills/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0712.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0713.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "12_CoastalHills/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0714.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "08_Quays/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0715.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "12_CoastalHills/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0716.txt"
+        },
+        {
+            "name": "CanalQuayPennant",
+            "hierarchyPath": "02_PendulumSquare/CanalQuayPennant",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0717.txt"
+        },
+        {
+            "name": "LockTower",
+            "hierarchyPath": "09_Ramparts/LockTower",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0718.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "12_CoastalHills/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0719.txt"
+        },
+        {
+            "name": "Collision",
+            "hierarchyPath": "13_Waterfront/PendulumWalk/CanalStreetLamp/Collision",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0720.txt"
+        },
+        {
+            "name": "StoneSocket",
+            "hierarchyPath": "15_UpperCanal/Wharves/CanalQuayPennant/StoneSocket",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0721.txt"
+        },
+        {
+            "name": "CanalQuayPennant",
+            "hierarchyPath": "15_UpperCanal/Wharves/CanalQuayPennant",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0722.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "15_UpperCanal/Terraces/UpperLot_31/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0723.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "12_CoastalHills/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0724.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "15_UpperCanal/CitrusWalk/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0725.txt"
+        },
+        {
+            "name": "Collision",
+            "hierarchyPath": "15_UpperCanal/Wharves/CanalStreetLamp/Collision",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0726.txt"
+        },
+        {
+            "name": "HarbourBench",
+            "hierarchyPath": "13_Waterfront/OrangeGroveShops/HarbourBench",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0727.txt"
+        },
+        {
+            "name": "Collision",
+            "hierarchyPath": "08_Quays/CanalStreetLamp/Collision",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0728.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0729.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "15_UpperCanal/CitrusWalk/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0730.txt"
+        },
+        {
+            "name": "Collision",
+            "hierarchyPath": "15_UpperCanal/Walkways/Stair_-1_1_244/CanalStreetLamp/Collision",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0731.txt"
+        },
+        {
+            "name": "Collision",
+            "hierarchyPath": "07_PathsAndBridges/Stair_-1_3_158/CanalStreetLamp/Collision",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0732.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "13_Waterfront/CitrusLanding/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0733.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "15_UpperCanal/Terraces/UpperLot_6/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0734.txt"
+        },
+        {
+            "name": "Collision",
+            "hierarchyPath": "15_UpperCanal/Wharves/CanalStreetLamp/Collision",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0735.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "15_UpperCanal/CitrusWalk/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0736.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "12_CoastalHills/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0737.txt"
+        },
+        {
+            "name": "HarbourBench",
+            "hierarchyPath": "15_UpperCanal/Wharves/HarbourBench",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0738.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "15_UpperCanal/Terraces/UpperLot_16/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0739.txt"
+        },
+        {
+            "name": "VillageTrio",
+            "hierarchyPath": "10_CourtyardLanes/LaneHouse_85/VillageTrio",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0740.txt"
+        },
+        {
+            "name": "Collision",
+            "hierarchyPath": "15_UpperCanal/Walkways/Stair_-1_1_276/CanalStreetLamp/Collision",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0741.txt"
+        },
+        {
+            "name": "ClayTrough",
+            "hierarchyPath": "13_Waterfront/PendulumWalk/CanalFlowerTrough/ClayTrough",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0742.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "12_CoastalHills/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0743.txt"
+        },
+        {
+            "name": "Collision",
+            "hierarchyPath": "15_UpperCanal/Wharves/CanalStreetLamp/Collision",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0744.txt"
+        },
+        {
+            "name": "Collision",
+            "hierarchyPath": "07_PathsAndBridges/Stair_-1_1_158/CanalStreetLamp/Collision",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0745.txt"
+        },
+        {
+            "name": "Collision",
+            "hierarchyPath": "15_UpperCanal/Walkways/Stair_-1_2_276/CanalStreetLamp/Collision",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0746.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "15_UpperCanal/Terraces/UpperLot_49/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0747.txt"
+        },
+        {
+            "name": "Collision",
+            "hierarchyPath": "07_PathsAndBridges/Stair_1_3_94/CanalStreetLamp/Collision",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0748.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "15_UpperCanal/Terraces/UpperLot_29/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0749.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "15_UpperCanal/CitrusWalk/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0750.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0751.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "10_CourtyardLanes/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0752.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0753.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "15_UpperCanal/CitrusWalk/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0754.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "10_CourtyardLanes/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0755.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0756.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "05_West_Level1/Lot_15/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0757.txt"
+        },
+        {
+            "name": "HarbourBench",
+            "hierarchyPath": "15_UpperCanal/Wharves/HarbourBench",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0758.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "15_UpperCanal/Terraces/UpperLot_39/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0759.txt"
+        },
+        {
+            "name": "CanalQuayPennant",
+            "hierarchyPath": "02_PendulumSquare/CanalQuayPennant",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0760.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "15_UpperCanal/CitrusWalk/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0761.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "12_CoastalHills/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0762.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "15_UpperCanal/CitrusWalk/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0763.txt"
+        },
+        {
+            "name": "Collision",
+            "hierarchyPath": "08_Quays/CanalStreetLamp/Collision",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0764.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "15_UpperCanal/Wharves/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0765.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0766.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "15_UpperCanal/Terraces/UpperLot_43/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0767.txt"
+        },
+        {
+            "name": "Collision",
+            "hierarchyPath": "07_PathsAndBridges/Stair_-1_3_134/CanalStreetLamp/Collision",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0768.txt"
+        },
+        {
+            "name": "Collision",
+            "hierarchyPath": "15_UpperCanal/Walkways/Stair_1_2_276/CanalStreetLamp/Collision",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0769.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "15_UpperCanal/Wharves/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0770.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "15_UpperCanal/Terraces/UpperLot_19/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0771.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0772.txt"
+        },
+        {
+            "name": "ClayTrough",
+            "hierarchyPath": "13_Waterfront/OrangeGroveShops/CanalFlowerTrough/ClayTrough",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0773.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "15_UpperCanal/Terraces/UpperLot_8/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0774.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "15_UpperCanal/CitrusWalk/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0775.txt"
+        },
+        {
+            "name": "Collision",
+            "hierarchyPath": "07_PathsAndBridges/Stair_1_2_44/CanalStreetLamp/Collision",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0776.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "10_CourtyardLanes/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0777.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "15_UpperCanal/CitrusWalk/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0778.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0779.txt"
+        },
+        {
+            "name": "StoneSocket",
+            "hierarchyPath": "08_Quays/CanalQuayPennant/StoneSocket",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0780.txt"
+        },
+        {
+            "name": "CanalQuayPennant",
+            "hierarchyPath": "08_Quays/CanalQuayPennant",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0781.txt"
+        },
+        {
+            "name": "Collision",
+            "hierarchyPath": "13_Waterfront/Pier/CanalStreetLamp/Collision",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0782.txt"
+        },
+        {
+            "name": "FruitStand",
+            "hierarchyPath": "13_Waterfront/OrangeGroveShops/FruitStand",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0783.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0784.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "15_UpperCanal/CitrusWalk/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0785.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0786.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0787.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "15_UpperCanal/Wharves/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0788.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "15_UpperCanal/CitrusWalk/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0789.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0790.txt"
+        },
+        {
+            "name": "Collision",
+            "hierarchyPath": "08_Quays/CanalStreetLamp/Collision",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0791.txt"
+        },
+        {
+            "name": "Collision",
+            "hierarchyPath": "15_UpperCanal/Wharves/CanalStreetLamp/Collision",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0792.txt"
+        },
+        {
+            "name": "TimberSeat",
+            "hierarchyPath": "08_Quays/CanalIronBench/TimberSeat",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0793.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0794.txt"
+        },
+        {
+            "name": "Collision",
+            "hierarchyPath": "07_PathsAndBridges/Stair_-1_2_158/CanalStreetLamp/Collision",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0795.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "15_UpperCanal/CitrusWalk/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0796.txt"
+        },
+        {
+            "name": "VillageTrio",
+            "hierarchyPath": "05_West_Level2/Lot_24/VillageTrio",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0797.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "15_UpperCanal/CitrusWalk/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0798.txt"
+        },
+        {
+            "name": "TimberSeat",
+            "hierarchyPath": "08_Quays/CanalIronBench/TimberSeat",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0799.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0800.txt"
+        },
+        {
+            "name": "StoneSocket",
+            "hierarchyPath": "15_UpperCanal/Wharves/CanalQuayPennant/StoneSocket",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0801.txt"
+        },
+        {
+            "name": "CanalQuayPennant",
+            "hierarchyPath": "15_UpperCanal/Wharves/CanalQuayPennant",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0802.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0803.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "04_OrangeMarket/Arcade6/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0804.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "05_West_Level0/RearLot_8/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0805.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "10_CourtyardLanes/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0806.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "12_CoastalHills/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0807.txt"
+        },
+        {
+            "name": "Collision",
+            "hierarchyPath": "07_PathsAndBridges/Stair_-1_3_70/CanalStreetLamp/Collision",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0808.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "15_UpperCanal/CitrusWalk/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0809.txt"
+        },
+        {
+            "name": "StoneSocket",
+            "hierarchyPath": "08_Quays/CanalQuayPennant/StoneSocket",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0810.txt"
+        },
+        {
+            "name": "CanalQuayPennant",
+            "hierarchyPath": "08_Quays/CanalQuayPennant",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0811.txt"
+        },
+        {
+            "name": "VillageTrio",
+            "hierarchyPath": "10_CourtyardLanes/LaneHouse_110/VillageTrio",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0812.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "10_CourtyardLanes/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0813.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "15_UpperCanal/Terraces/UpperLot_30/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0814.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "15_UpperCanal/Terraces/UpperLot_42/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0815.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "04_OrangeMarket/Arcade14/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0816.txt"
+        },
+        {
+            "name": "StoneSocket",
+            "hierarchyPath": "08_Quays/CanalQuayPennant/StoneSocket",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0817.txt"
+        },
+        {
+            "name": "CanalQuayPennant",
+            "hierarchyPath": "08_Quays/CanalQuayPennant",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0818.txt"
+        },
+        {
+            "name": "ClayTrough",
+            "hierarchyPath": "15_UpperCanal/Wharves/CanalFlowerTrough/ClayTrough",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0819.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "15_UpperCanal/Terraces/UpperLot_10/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0820.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "15_UpperCanal/Terraces/UpperLot_13/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0821.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "15_UpperCanal/CitrusWalk/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0822.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "15_UpperCanal/Terraces/UpperLot_34/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0823.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "06_East_Level0/Lot_33/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0824.txt"
+        },
+        {
+            "name": "Collision",
+            "hierarchyPath": "15_UpperCanal/Walkways/Stair_1_1_276/CanalStreetLamp/Collision",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0825.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0826.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "15_UpperCanal/CitrusWalk/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0827.txt"
+        },
+        {
+            "name": "Collision",
+            "hierarchyPath": "07_PathsAndBridges/Stair_1_2_94/CanalStreetLamp/Collision",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0828.txt"
+        },
+        {
+            "name": "Collision",
+            "hierarchyPath": "07_PathsAndBridges/Stair_-1_1_83/CanalStreetLamp/Collision",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0829.txt"
+        },
+        {
+            "name": "Collision",
+            "hierarchyPath": "07_PathsAndBridges/Stair_-1_3_134/CanalStreetLamp/Collision",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0830.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0831.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0832.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0833.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0834.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0835.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "15_UpperCanal/CitrusWalk/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0836.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "15_UpperCanal/Terraces/UpperLot_21/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0837.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "15_UpperCanal/CitrusWalk/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0838.txt"
+        },
+        {
+            "name": "Collision",
+            "hierarchyPath": "15_UpperCanal/Walkways/Stair_-1_1_375/CanalStreetLamp/Collision",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0839.txt"
+        },
+        {
+            "name": "Collision",
+            "hierarchyPath": "07_PathsAndBridges/Stair_1_3_94/CanalStreetLamp/Collision",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0840.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "15_UpperCanal/Terraces/UpperLot_53/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0841.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0842.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0843.txt"
+        },
+        {
+            "name": "HarbourBench",
+            "hierarchyPath": "15_UpperCanal/Wharves/HarbourBench",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0844.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "15_UpperCanal/CitrusWalk/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0845.txt"
+        },
+        {
+            "name": "Collision",
+            "hierarchyPath": "15_UpperCanal/Walkways/Stair_-1_1_276/CanalStreetLamp/Collision",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0846.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "06_East_Level2/Lot_57/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0847.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "02_PendulumSquare/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0848.txt"
+        },
+        {
+            "name": "ClayTrough",
+            "hierarchyPath": "13_Waterfront/PendulumWalk/CanalFlowerTrough/ClayTrough",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0849.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "15_UpperCanal/CitrusWalk/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0850.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0851.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0852.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "15_UpperCanal/CitrusWalk/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0853.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0854.txt"
+        },
+        {
+            "name": "Collision",
+            "hierarchyPath": "07_PathsAndBridges/Stair_1_2_154/CanalStreetLamp/Collision",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0855.txt"
+        },
+        {
+            "name": "TimberSeat",
+            "hierarchyPath": "08_Quays/CanalIronBench/TimberSeat",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0856.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "05_West_Level2/Lot_21/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0857.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0858.txt"
+        },
+        {
+            "name": "Collision",
+            "hierarchyPath": "07_PathsAndBridges/Stair_1_2_154/CanalStreetLamp/Collision",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0859.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "15_UpperCanal/CitrusWalk/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0860.txt"
+        },
+        {
+            "name": "Collision",
+            "hierarchyPath": "01_Harbour/WoodenCrate/Collision",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0861.txt"
+        },
+        {
+            "name": "HarbourBench",
+            "hierarchyPath": "15_UpperCanal/Wharves/HarbourBench",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0862.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0863.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0864.txt"
+        },
+        {
+            "name": "StoneSocket",
+            "hierarchyPath": "13_Waterfront/PendulumWalk/CanalQuayPennant/StoneSocket",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0865.txt"
+        },
+        {
+            "name": "CanalQuayPennant",
+            "hierarchyPath": "13_Waterfront/PendulumWalk/CanalQuayPennant",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0866.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "12_CoastalHills/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0867.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "10_CourtyardLanes/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0868.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "10_CourtyardLanes/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0869.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "15_UpperCanal/Wharves/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0870.txt"
+        },
+        {
+            "name": "StoneSocket",
+            "hierarchyPath": "08_Quays/CanalQuayPennant/StoneSocket",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0871.txt"
+        },
+        {
+            "name": "CanalQuayPennant",
+            "hierarchyPath": "08_Quays/CanalQuayPennant",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0872.txt"
+        },
+        {
+            "name": "ClayTrough",
+            "hierarchyPath": "13_Waterfront/PendulumWalk/CanalFlowerTrough/ClayTrough",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0873.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "15_UpperCanal/CitrusWalk/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0874.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "15_UpperCanal/Wharves/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0875.txt"
+        },
+        {
+            "name": "Collision",
+            "hierarchyPath": "07_PathsAndBridges/Stair_1_1_44/CanalStreetLamp/Collision",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0876.txt"
+        },
+        {
+            "name": "ClayTrough",
+            "hierarchyPath": "13_Waterfront/Pier/CanalFlowerTrough/ClayTrough",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0877.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0878.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "12_CoastalHills/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0879.txt"
+        },
+        {
+            "name": "VillageTrio",
+            "hierarchyPath": "15_UpperCanal/Terraces/UpperLot_49/VillageTrio",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0880.txt"
+        },
+        {
+            "name": "Cistern",
+            "hierarchyPath": "03_HighAqueduct/Cistern",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0881.txt"
+        },
+        {
+            "name": "VillageTrio",
+            "hierarchyPath": "15_UpperCanal/Terraces/UpperLot_16/VillageTrio",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0882.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0883.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "12_CoastalHills/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0884.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0885.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0886.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "10_CourtyardLanes/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0887.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "15_UpperCanal/Terraces/UpperLot_25/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0888.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "15_UpperCanal/Terraces/UpperLot_18/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0889.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "05_West_Level0/RearLot_6/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0890.txt"
+        },
+        {
+            "name": "ClayTrough",
+            "hierarchyPath": "13_Waterfront/OrangeGroveShops/CanalFlowerTrough/ClayTrough",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0891.txt"
+        },
+        {
+            "name": "Collision",
+            "hierarchyPath": "07_PathsAndBridges/Stair_1_1_94/CanalStreetLamp/Collision",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0892.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0893.txt"
+        },
+        {
+            "name": "StoneSocket",
+            "hierarchyPath": "15_UpperCanal/Wharves/CanalQuayPennant/StoneSocket",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0894.txt"
+        },
+        {
+            "name": "CanalQuayPennant",
+            "hierarchyPath": "15_UpperCanal/Wharves/CanalQuayPennant",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0895.txt"
+        },
+        {
+            "name": "FruitStand",
+            "hierarchyPath": "13_Waterfront/CitrusLanding/FruitStand",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0896.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "12_CoastalHills/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0897.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0898.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0899.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "15_UpperCanal/CitrusWalk/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0900.txt"
+        },
+        {
+            "name": "TimberSeat",
+            "hierarchyPath": "08_Quays/CanalIronBench/TimberSeat",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0901.txt"
+        },
+        {
+            "name": "HarbourBench",
+            "hierarchyPath": "15_UpperCanal/Wharves/HarbourBench",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0902.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0903.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0904.txt"
+        },
+        {
+            "name": "HarbourBench",
+            "hierarchyPath": "15_UpperCanal/Wharves/HarbourBench",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0905.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0906.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "15_UpperCanal/Terraces/UpperLot_44/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0907.txt"
+        },
+        {
+            "name": "Collision",
+            "hierarchyPath": "15_UpperCanal/Walkways/Stair_1_1_375/CanalStreetLamp/Collision",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0908.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0909.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "15_UpperCanal/Wharves/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0910.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0911.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0912.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "15_UpperCanal/Terraces/UpperLot_20/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0913.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "15_UpperCanal/Wharves/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0914.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "12_CoastalHills/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0915.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "15_UpperCanal/CitrusWalk/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0916.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0917.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "05_West_Level2/Lot_25/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0918.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0919.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0920.txt"
+        },
+        {
+            "name": "VillageTrio",
+            "hierarchyPath": "05_West_Level0/Lot_7/VillageTrio",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0921.txt"
+        },
+        {
+            "name": "Collision",
+            "hierarchyPath": "07_PathsAndBridges/Stair_1_3_120/CanalStreetLamp/Collision",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0922.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "15_UpperCanal/Terraces/UpperLot_22/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0923.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0924.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0925.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "15_UpperCanal/LemonSquare/Stall11/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0926.txt"
+        },
+        {
+            "name": "Collision",
+            "hierarchyPath": "07_PathsAndBridges/Stair_-1_3_158/CanalStreetLamp/Collision",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0927.txt"
+        },
+        {
+            "name": "Collision",
+            "hierarchyPath": "15_UpperCanal/Walkways/Stair_-1_1_310/CanalStreetLamp/Collision",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0928.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "12_CoastalHills/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0929.txt"
+        },
+        {
+            "name": "Collision",
+            "hierarchyPath": "07_PathsAndBridges/Stair_-1_2_158/CanalStreetLamp/Collision",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0930.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0931.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0932.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "12_CoastalHills/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0933.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "15_UpperCanal/CitrusWalk/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0934.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "15_UpperCanal/CitrusWalk/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0935.txt"
+        },
+        {
+            "name": "Collision",
+            "hierarchyPath": "07_PathsAndBridges/Stair_-1_1_158/CanalStreetLamp/Collision",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0936.txt"
+        },
+        {
+            "name": "LockTower",
+            "hierarchyPath": "09_Ramparts/LockTower",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0937.txt"
+        },
+        {
+            "name": "FruitStand",
+            "hierarchyPath": "15_UpperCanal/LemonSquare/Stall10/FruitStand",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0938.txt"
+        },
+        {
+            "name": "Collision",
+            "hierarchyPath": "07_PathsAndBridges/Stair_1_2_120/CanalStreetLamp/Collision",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0939.txt"
+        },
+        {
+            "name": "Collision",
+            "hierarchyPath": "15_UpperCanal/Walkways/Stair_1_1_342/CanalStreetLamp/Collision",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0940.txt"
+        },
+        {
+            "name": "Collision",
+            "hierarchyPath": "07_PathsAndBridges/Stair_1_1_44/CanalStreetLamp/Collision",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0941.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0942.txt"
+        },
+        {
+            "name": "Collision",
+            "hierarchyPath": "07_PathsAndBridges/Stair_-1_1_134/CanalStreetLamp/Collision",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0943.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0944.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0945.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "12_CoastalHills/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0946.txt"
+        },
+        {
+            "name": "VillageTrio",
+            "hierarchyPath": "10_CourtyardLanes/LaneHouse_112/VillageTrio",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0947.txt"
+        },
+        {
+            "name": "ClayTrough",
+            "hierarchyPath": "13_Waterfront/PendulumWalk/CanalFlowerTrough/ClayTrough",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0948.txt"
+        },
+        {
+            "name": "ClayTrough",
+            "hierarchyPath": "13_Waterfront/PendulumWalk/CanalFlowerTrough/ClayTrough",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0949.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "15_UpperCanal/CitrusWalk/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0950.txt"
+        },
+        {
+            "name": "Collision",
+            "hierarchyPath": "15_UpperCanal/Walkways/Stair_-1_2_310/CanalStreetLamp/Collision",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0951.txt"
+        },
+        {
+            "name": "FruitStand",
+            "hierarchyPath": "15_UpperCanal/LemonSquare/Stall8/FruitStand",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0952.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "06_East_Level1/Lot_50/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0953.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "10_CourtyardLanes/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0954.txt"
+        },
+        {
+            "name": "Collision",
+            "hierarchyPath": "07_PathsAndBridges/Stair_1_3_154/CanalStreetLamp/Collision",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0955.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0956.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "05_West_Level2/Lot_24/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0957.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "12_CoastalHills/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0958.txt"
+        },
+        {
+            "name": "VillageTrio",
+            "hierarchyPath": "05_West_Level1/Lot_17/VillageTrio",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0959.txt"
+        },
+        {
+            "name": "VillageTrio",
+            "hierarchyPath": "15_UpperCanal/Terraces/UpperLot_30/VillageTrio",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0960.txt"
+        },
+        {
+            "name": "VillageTrio",
+            "hierarchyPath": "15_UpperCanal/Terraces/UpperLot_51/VillageTrio",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0961.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "15_UpperCanal/CitrusWalk/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0962.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "10_CourtyardLanes/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0963.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0964.txt"
+        },
+        {
+            "name": "StoneSocket",
+            "hierarchyPath": "08_Quays/CanalQuayPennant/StoneSocket",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0965.txt"
+        },
+        {
+            "name": "CanalQuayPennant",
+            "hierarchyPath": "08_Quays/CanalQuayPennant",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0966.txt"
+        },
+        {
+            "name": "Collision",
+            "hierarchyPath": "15_UpperCanal/Walkways/Stair_1_1_375/CanalStreetLamp/Collision",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0967.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "12_CoastalHills/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0968.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "12_CoastalHills/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0969.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0970.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0971.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0972.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0973.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0974.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "08_Quays/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0975.txt"
+        },
+        {
+            "name": "Collision",
+            "hierarchyPath": "07_PathsAndBridges/Stair_-1_3_70/CanalStreetLamp/Collision",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0976.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "12_CoastalHills/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0977.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "15_UpperCanal/Terraces/UpperLot_24/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0978.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "10_CourtyardLanes/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0979.txt"
+        },
+        {
+            "name": "Collision",
+            "hierarchyPath": "15_UpperCanal/Wharves/CanalStreetLamp/Collision",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0980.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "06_East_Level0/Lot_30/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0981.txt"
+        },
+        {
+            "name": "Collision",
+            "hierarchyPath": "08_Quays/CanalStreetLamp/Collision",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0982.txt"
+        },
+        {
+            "name": "StoneSocket",
+            "hierarchyPath": "08_Quays/CanalQuayPennant/StoneSocket",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0983.txt"
+        },
+        {
+            "name": "CanalQuayPennant",
+            "hierarchyPath": "08_Quays/CanalQuayPennant",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0984.txt"
+        },
+        {
+            "name": "FruitStand",
+            "hierarchyPath": "15_UpperCanal/LemonSquare/Stall2/FruitStand",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0985.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "15_UpperCanal/LemonSquare/Stall7/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0986.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "15_UpperCanal/Terraces/UpperLot_17/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0987.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "12_CoastalHills/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0988.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "15_UpperCanal/CitrusWalk/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0989.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "15_UpperCanal/CitrusWalk/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0990.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0991.txt"
+        },
+        {
+            "name": "Collision",
+            "hierarchyPath": "15_UpperCanal/Walkways/Stair_1_2_276/CanalStreetLamp/Collision",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0992.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "15_UpperCanal/Wharves/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0993.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0994.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "06_East_Level0/Lot_40/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0995.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "12_CoastalHills/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0996.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "12_CoastalHills/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0997.txt"
+        },
+        {
+            "name": "Collision",
+            "hierarchyPath": "15_UpperCanal/Walkways/Stair_1_1_244/CanalStreetLamp/Collision",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0998.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "12_CoastalHills/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_0999.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1000.txt"
+        },
+        {
+            "name": "Collision",
+            "hierarchyPath": "15_UpperCanal/Walkways/Stair_1_2_310/CanalStreetLamp/Collision",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1001.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "10_CourtyardLanes/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1002.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "15_UpperCanal/Terraces/UpperLot_7/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1003.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "10_CourtyardLanes/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1004.txt"
+        },
+        {
+            "name": "ClayTrough",
+            "hierarchyPath": "13_Waterfront/Pier/CanalFlowerTrough/ClayTrough",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1005.txt"
+        },
+        {
+            "name": "Collision",
+            "hierarchyPath": "07_PathsAndBridges/Stair_-1_2_83/CanalStreetLamp/Collision",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1006.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1007.txt"
+        },
+        {
+            "name": "TimberSeat",
+            "hierarchyPath": "08_Quays/CanalIronBench/TimberSeat",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1008.txt"
+        },
+        {
+            "name": "VillageTrio",
+            "hierarchyPath": "10_CourtyardLanes/LaneHouse_82/VillageTrio",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1009.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "15_UpperCanal/Terraces/UpperLot_33/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1010.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "10_CourtyardLanes/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1011.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "10_CourtyardLanes/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1012.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "15_UpperCanal/CitrusWalk/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1013.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "15_UpperCanal/CitrusWalk/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1014.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "12_CoastalHills/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1015.txt"
+        },
+        {
+            "name": "Collision",
+            "hierarchyPath": "13_Waterfront/PendulumWalk/CanalStreetLamp/Collision",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1016.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "15_UpperCanal/CitrusWalk/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1017.txt"
+        },
+        {
+            "name": "Collision",
+            "hierarchyPath": "15_UpperCanal/Walkways/Stair_1_1_310/CanalStreetLamp/Collision",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1018.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "15_UpperCanal/CitrusWalk/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1019.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1020.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1021.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "15_UpperCanal/CitrusWalk/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1022.txt"
+        },
+        {
+            "name": "Collision",
+            "hierarchyPath": "15_UpperCanal/Wharves/CanalStreetLamp/Collision",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1023.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "15_UpperCanal/CitrusWalk/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1024.txt"
+        },
+        {
+            "name": "Collision",
+            "hierarchyPath": "13_Waterfront/CitrusLanding/CanalStreetLamp/Collision",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1025.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1026.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "06_East_Level1/Lot_51/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1027.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1028.txt"
+        },
+        {
+            "name": "TimberSeat",
+            "hierarchyPath": "08_Quays/CanalIronBench/TimberSeat",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1029.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "15_UpperCanal/Terraces/UpperLot_41/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1030.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "10_CourtyardLanes/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1031.txt"
+        },
+        {
+            "name": "ClayTrough",
+            "hierarchyPath": "13_Waterfront/CitrusLanding/CanalFlowerTrough/ClayTrough",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1032.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1033.txt"
+        },
+        {
+            "name": "Collision",
+            "hierarchyPath": "07_PathsAndBridges/Stair_-1_2_83/CanalStreetLamp/Collision",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1034.txt"
+        },
+        {
+            "name": "VillageTrio",
+            "hierarchyPath": "10_CourtyardLanes/LaneHouse_109/VillageTrio",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1035.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "10_CourtyardLanes/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1036.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "12_CoastalHills/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1037.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "05_West_Level1/Lot_15/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1038.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "15_UpperCanal/Terraces/UpperLot_38/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1039.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1040.txt"
+        },
+        {
+            "name": "StoneSocket",
+            "hierarchyPath": "08_Quays/CanalQuayPennant/StoneSocket",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1041.txt"
+        },
+        {
+            "name": "CanalQuayPennant",
+            "hierarchyPath": "08_Quays/CanalQuayPennant",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1042.txt"
+        },
+        {
+            "name": "StoneSocket",
+            "hierarchyPath": "15_UpperCanal/Wharves/CanalQuayPennant/StoneSocket",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1043.txt"
+        },
+        {
+            "name": "CanalQuayPennant",
+            "hierarchyPath": "15_UpperCanal/Wharves/CanalQuayPennant",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1044.txt"
+        },
+        {
+            "name": "ClayTrough",
+            "hierarchyPath": "15_UpperCanal/Wharves/CanalFlowerTrough/ClayTrough",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1045.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1046.txt"
+        },
+        {
+            "name": "Collision",
+            "hierarchyPath": "15_UpperCanal/Walkways/Stair_1_2_342/CanalStreetLamp/Collision",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1047.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "15_UpperCanal/Terraces/UpperLot_23/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1048.txt"
+        },
+        {
+            "name": "Collision",
+            "hierarchyPath": "15_UpperCanal/Wharves/CanalStreetLamp/Collision",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1049.txt"
+        },
+        {
+            "name": "StoneSocket",
+            "hierarchyPath": "15_UpperCanal/Wharves/CanalQuayPennant/StoneSocket",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1050.txt"
+        },
+        {
+            "name": "CanalQuayPennant",
+            "hierarchyPath": "15_UpperCanal/Wharves/CanalQuayPennant",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1051.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1052.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "08_Quays/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1053.txt"
+        },
+        {
+            "name": "VillageTrio",
+            "hierarchyPath": "10_CourtyardLanes/LaneHouse_73/VillageTrio",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1054.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "06_East_Level0/Lot_42/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1055.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "15_UpperCanal/CitrusWalk/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1056.txt"
+        },
+        {
+            "name": "Collision",
+            "hierarchyPath": "01_Harbour/WoodenCrate/Collision",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1057.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1058.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "12_CoastalHills/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1059.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "10_CourtyardLanes/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1060.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "08_Quays/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1061.txt"
+        },
+        {
+            "name": "ClayTrough",
+            "hierarchyPath": "15_UpperCanal/Wharves/CanalFlowerTrough/ClayTrough",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1062.txt"
+        },
+        {
+            "name": "Collision",
+            "hierarchyPath": "15_UpperCanal/Walkways/Stair_1_2_310/CanalStreetLamp/Collision",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1063.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1064.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "15_UpperCanal/CitrusWalk/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1065.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1066.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "10_CourtyardLanes/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1067.txt"
+        },
+        {
+            "name": "Collision",
+            "hierarchyPath": "07_PathsAndBridges/Stair_1_1_94/CanalStreetLamp/Collision",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1068.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "15_UpperCanal/CitrusWalk/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1069.txt"
+        },
+        {
+            "name": "Collision",
+            "hierarchyPath": "07_PathsAndBridges/Stair_1_2_94/CanalStreetLamp/Collision",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1070.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "08_Quays/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1071.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1072.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1073.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1074.txt"
+        },
+        {
+            "name": "VillageTrio",
+            "hierarchyPath": "05_West_Level0/Lot_1/VillageTrio",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1075.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "12_CoastalHills/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1076.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1077.txt"
+        },
+        {
+            "name": "Collision",
+            "hierarchyPath": "15_UpperCanal/Walkways/Stair_-1_1_310/CanalStreetLamp/Collision",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1078.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "12_CoastalHills/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1079.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1080.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "15_UpperCanal/CitrusWalk/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1081.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1082.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1083.txt"
+        },
+        {
+            "name": "Collision",
+            "hierarchyPath": "07_PathsAndBridges/Stair_1_2_44/CanalStreetLamp/Collision",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1084.txt"
+        },
+        {
+            "name": "VillageTrio",
+            "hierarchyPath": "06_East_Level1/Lot_54/VillageTrio",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1085.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1086.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "15_UpperCanal/CitrusWalk/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1087.txt"
+        },
+        {
+            "name": "Collision",
+            "hierarchyPath": "15_UpperCanal/Walkways/Stair_-1_1_375/CanalStreetLamp/Collision",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1088.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "08_Quays/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1089.txt"
+        },
+        {
+            "name": "Collision",
+            "hierarchyPath": "08_Quays/CanalStreetLamp/Collision",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1090.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "15_UpperCanal/CitrusWalk/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1091.txt"
+        },
+        {
+            "name": "ClayTrough",
+            "hierarchyPath": "13_Waterfront/PendulumWalk/CanalFlowerTrough/ClayTrough",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1092.txt"
+        },
+        {
+            "name": "Collision",
+            "hierarchyPath": "07_PathsAndBridges/Stair_-1_1_70/CanalStreetLamp/Collision",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1093.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "15_UpperCanal/Terraces/UpperLot_35/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1094.txt"
+        },
+        {
+            "name": "VillageTrio",
+            "hierarchyPath": "15_UpperCanal/Terraces/UpperLot_40/VillageTrio",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1095.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "06_East_Level0/RearLot_39/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1096.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1097.txt"
+        },
+        {
+            "name": "FruitStand",
+            "hierarchyPath": "15_UpperCanal/LemonSquare/Stall4/FruitStand",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1098.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "04_OrangeMarket/Arcade10/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1099.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "12_CoastalHills/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1100.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "15_UpperCanal/Terraces/UpperLot_1/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1101.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "15_UpperCanal/Terraces/UpperLot_52/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1102.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "10_CourtyardLanes/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1103.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "15_UpperCanal/Terraces/UpperLot_26/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1104.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1105.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "10_CourtyardLanes/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1106.txt"
+        },
+        {
+            "name": "Collision",
+            "hierarchyPath": "07_PathsAndBridges/Stair_1_1_154/CanalStreetLamp/Collision",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1107.txt"
+        },
+        {
+            "name": "Collision",
+            "hierarchyPath": "07_PathsAndBridges/Stair_1_3_120/CanalStreetLamp/Collision",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1108.txt"
+        },
+        {
+            "name": "TimberSeat",
+            "hierarchyPath": "08_Quays/CanalIronBench/TimberSeat",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1109.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1110.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "15_UpperCanal/Terraces/UpperLot_2/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1111.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "15_UpperCanal/CitrusWalk/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1112.txt"
+        },
+        {
+            "name": "ClayTrough",
+            "hierarchyPath": "15_UpperCanal/Wharves/CanalFlowerTrough/ClayTrough",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1113.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1114.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "15_UpperCanal/Terraces/UpperLot_37/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1115.txt"
+        },
+        {
+            "name": "HarbourBench",
+            "hierarchyPath": "15_UpperCanal/Wharves/HarbourBench",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1116.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "08_Quays/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1117.txt"
+        },
+        {
+            "name": "StoneSocket",
+            "hierarchyPath": "15_UpperCanal/Wharves/CanalQuayPennant/StoneSocket",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1118.txt"
+        },
+        {
+            "name": "CanalQuayPennant",
+            "hierarchyPath": "15_UpperCanal/Wharves/CanalQuayPennant",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1119.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1120.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "15_UpperCanal/Terraces/UpperLot_36/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1121.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "12_CoastalHills/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1122.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "12_CoastalHills/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1123.txt"
+        },
+        {
+            "name": "Collision",
+            "hierarchyPath": "07_PathsAndBridges/Stair_-1_2_134/CanalStreetLamp/Collision",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1124.txt"
+        },
+        {
+            "name": "Collision",
+            "hierarchyPath": "07_PathsAndBridges/Stair_-1_1_70/CanalStreetLamp/Collision",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1125.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "12_CoastalHills/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1126.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1127.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "12_CoastalHills/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1128.txt"
+        },
+        {
+            "name": "ClayTrough",
+            "hierarchyPath": "13_Waterfront/PendulumWalk/CanalFlowerTrough/ClayTrough",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1129.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "15_UpperCanal/Terraces/UpperLot_4/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1130.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "15_UpperCanal/CitrusWalk/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1131.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "13_Waterfront/OrangeGroveShops/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1132.txt"
+        },
+        {
+            "name": "StoneSocket",
+            "hierarchyPath": "08_Quays/CanalQuayPennant/StoneSocket",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1133.txt"
+        },
+        {
+            "name": "CanalQuayPennant",
+            "hierarchyPath": "08_Quays/CanalQuayPennant",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1134.txt"
+        },
+        {
+            "name": "VillageTrio",
+            "hierarchyPath": "15_UpperCanal/Terraces/UpperLot_35/VillageTrio",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1135.txt"
+        },
+        {
+            "name": "Collision",
+            "hierarchyPath": "15_UpperCanal/Wharves/CanalStreetLamp/Collision",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1136.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "04_OrangeMarket/Arcade2/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1137.txt"
+        },
+        {
+            "name": "VillageTrio",
+            "hierarchyPath": "15_UpperCanal/Terraces/UpperLot_32/VillageTrio",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1138.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1139.txt"
+        },
+        {
+            "name": "Collision",
+            "hierarchyPath": "15_UpperCanal/Walkways/Stair_1_1_342/CanalStreetLamp/Collision",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1140.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "12_CoastalHills/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1141.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "12_CoastalHills/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1142.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1143.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "15_UpperCanal/Terraces/UpperLot_50/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1144.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "05_West_Level0/RearLot_4/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1145.txt"
+        },
+        {
+            "name": "Collision",
+            "hierarchyPath": "08_Quays/CanalStreetLamp/Collision",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1146.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "12_CoastalHills/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1147.txt"
+        },
+        {
+            "name": "Collision",
+            "hierarchyPath": "07_PathsAndBridges/Stair_-1_3_83/CanalStreetLamp/Collision",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1148.txt"
+        },
+        {
+            "name": "ClayTrough",
+            "hierarchyPath": "15_UpperCanal/Wharves/CanalFlowerTrough/ClayTrough",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1149.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "10_CourtyardLanes/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1150.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "10_CourtyardLanes/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1151.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "15_UpperCanal/Terraces/UpperLot_55/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1152.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "10_CourtyardLanes/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1153.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1154.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "06_East_Level1/Lot_45/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1155.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "15_UpperCanal/CitrusWalk/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1156.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "10_CourtyardLanes/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1157.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "15_UpperCanal/CitrusWalk/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1158.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "12_CoastalHills/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1159.txt"
+        },
+        {
+            "name": "StoneSocket",
+            "hierarchyPath": "08_Quays/CanalQuayPennant/StoneSocket",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1160.txt"
+        },
+        {
+            "name": "CanalQuayPennant",
+            "hierarchyPath": "08_Quays/CanalQuayPennant",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1161.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "06_East_Level1/Lot_45/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1162.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "12_CoastalHills/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1163.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1164.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "05_West_Level3/Lot_27/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1165.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1166.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "08_Quays/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1167.txt"
+        },
+        {
+            "name": "VillageTrio",
+            "hierarchyPath": "06_East_Level1/Lot_45/VillageTrio",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1168.txt"
+        },
+        {
+            "name": "LockTower",
+            "hierarchyPath": "09_Ramparts/LockTower",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1169.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "05_West_Level1/Lot_12/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1170.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "10_CourtyardLanes/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1171.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "05_West_Level1/Lot_9/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1172.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1173.txt"
+        },
+        {
+            "name": "VillageTrio",
+            "hierarchyPath": "06_East_Level2/Lot_57/VillageTrio",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1174.txt"
+        },
+        {
+            "name": "HarbourBench",
+            "hierarchyPath": "15_UpperCanal/Wharves/HarbourBench",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1175.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "12_CoastalHills/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1176.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "10_CourtyardLanes/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1177.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1178.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1179.txt"
+        },
+        {
+            "name": "TimberSeat",
+            "hierarchyPath": "08_Quays/CanalIronBench/TimberSeat",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1180.txt"
+        },
+        {
+            "name": "ClayTrough",
+            "hierarchyPath": "15_UpperCanal/Wharves/CanalFlowerTrough/ClayTrough",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1181.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "12_CoastalHills/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1182.txt"
+        },
+        {
+            "name": "Collision",
+            "hierarchyPath": "07_PathsAndBridges/Stair_-1_1_134/CanalStreetLamp/Collision",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1183.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1184.txt"
+        },
+        {
+            "name": "Collision",
+            "hierarchyPath": "07_PathsAndBridges/Stair_1_1_154/CanalStreetLamp/Collision",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1185.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "08_Quays/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1186.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1187.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "15_UpperCanal/Terraces/UpperLot_14/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1188.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "15_UpperCanal/Terraces/UpperLot_51/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1189.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "10_CourtyardLanes/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1190.txt"
+        },
+        {
+            "name": "Collision",
+            "hierarchyPath": "15_UpperCanal/Walkways/Stair_-1_2_276/CanalStreetLamp/Collision",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1191.txt"
+        },
+        {
+            "name": "TimberSeat",
+            "hierarchyPath": "08_Quays/CanalIronBench/TimberSeat",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1192.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1193.txt"
+        },
+        {
+            "name": "StoneSocket",
+            "hierarchyPath": "08_Quays/CanalQuayPennant/StoneSocket",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1194.txt"
+        },
+        {
+            "name": "CanalQuayPennant",
+            "hierarchyPath": "08_Quays/CanalQuayPennant",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1195.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "12_CoastalHills/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1196.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "10_CourtyardLanes/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1197.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1198.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "08_Quays/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1199.txt"
+        },
+        {
+            "name": "ClayTrough",
+            "hierarchyPath": "13_Waterfront/OrangeGroveShops/CanalFlowerTrough/ClayTrough",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1200.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "10_CourtyardLanes/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1201.txt"
+        },
+        {
+            "name": "Cistern",
+            "hierarchyPath": "03_HighAqueduct/Cistern",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1202.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "15_UpperCanal/Terraces/UpperLot_28/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1203.txt"
+        },
+        {
+            "name": "CanalQuayPennant",
+            "hierarchyPath": "01_Harbour/CanalQuayPennant",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1204.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "12_CoastalHills/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1205.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "15_UpperCanal/CitrusWalk/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1206.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1207.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "12_CoastalHills/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1208.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "15_UpperCanal/Terraces/UpperLot_12/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1209.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "13_Waterfront/OrangeGroveShops/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1210.txt"
+        },
+        {
+            "name": "Collision",
+            "hierarchyPath": "07_PathsAndBridges/Stair_1_3_154/CanalStreetLamp/Collision",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1211.txt"
+        },
+        {
+            "name": "ClayTrough",
+            "hierarchyPath": "15_UpperCanal/Wharves/CanalFlowerTrough/ClayTrough",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1212.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1213.txt"
+        },
+        {
+            "name": "VillageTrio",
+            "hierarchyPath": "05_West_Level2/Lot_23/VillageTrio",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1214.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "08_Quays/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1215.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "10_CourtyardLanes/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1216.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "10_CourtyardLanes/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1217.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "15_UpperCanal/CitrusWalk/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1218.txt"
+        },
+        {
+            "name": "Collision",
+            "hierarchyPath": "15_UpperCanal/Walkways/Stair_-1_2_342/CanalStreetLamp/Collision",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1219.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "06_East_Level1/Lot_54/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1220.txt"
+        },
+        {
+            "name": "VillageTrio",
+            "hierarchyPath": "15_UpperCanal/Terraces/UpperLot_38/VillageTrio",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1221.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "15_UpperCanal/CitrusWalk/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1222.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "15_UpperCanal/Terraces/UpperLot_48/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1223.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1224.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "13_Waterfront/OrangeGroveShops/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1225.txt"
+        },
+        {
+            "name": "StoneSocket",
+            "hierarchyPath": "15_UpperCanal/Wharves/CanalQuayPennant/StoneSocket",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1226.txt"
+        },
+        {
+            "name": "CanalQuayPennant",
+            "hierarchyPath": "15_UpperCanal/Wharves/CanalQuayPennant",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1227.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1228.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1229.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "15_UpperCanal/LemonSquare/Stall5/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1230.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "15_UpperCanal/CitrusWalk/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1231.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1232.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "15_UpperCanal/CitrusWalk/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1233.txt"
+        },
+        {
+            "name": "Collision",
+            "hierarchyPath": "01_Harbour/WoodenCrate/Collision",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1234.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "08_Quays/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1235.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "15_UpperCanal/CitrusWalk/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1236.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "15_UpperCanal/LemonSquare/Stall1/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1237.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "15_UpperCanal/Terraces/UpperLot_27/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1238.txt"
+        },
+        {
+            "name": "Collision",
+            "hierarchyPath": "01_Harbour/WoodenCrate/Collision",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1239.txt"
+        },
+        {
+            "name": "Collision",
+            "hierarchyPath": "07_PathsAndBridges/Stair_1_2_120/CanalStreetLamp/Collision",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1240.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1241.txt"
+        },
+        {
+            "name": "LockTower",
+            "hierarchyPath": "09_Ramparts/LockTower",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1242.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "12_CoastalHills/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1243.txt"
+        },
+        {
+            "name": "StoneSocket",
+            "hierarchyPath": "08_Quays/CanalQuayPennant/StoneSocket",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1244.txt"
+        },
+        {
+            "name": "CanalQuayPennant",
+            "hierarchyPath": "08_Quays/CanalQuayPennant",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1245.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "15_UpperCanal/Terraces/UpperLot_5/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1246.txt"
+        },
+        {
+            "name": "Collision",
+            "hierarchyPath": "15_UpperCanal/Walkways/Stair_1_2_342/CanalStreetLamp/Collision",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1247.txt"
+        },
+        {
+            "name": "VillageTrio",
+            "hierarchyPath": "05_West_Level2/Lot_26/VillageTrio",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1248.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "10_CourtyardLanes/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1249.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1250.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "15_UpperCanal/CitrusWalk/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1251.txt"
+        },
+        {
+            "name": "Collision",
+            "hierarchyPath": "15_UpperCanal/Walkways/Stair_1_1_244/CanalStreetLamp/Collision",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1252.txt"
+        },
+        {
+            "name": "StoneSocket",
+            "hierarchyPath": "08_Quays/CanalQuayPennant/StoneSocket",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1253.txt"
+        },
+        {
+            "name": "CanalQuayPennant",
+            "hierarchyPath": "08_Quays/CanalQuayPennant",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1254.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "10_CourtyardLanes/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1255.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "12_CoastalHills/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1256.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "05_West_Level1/Lot_10/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1257.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1258.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "12_CoastalHills/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1259.txt"
+        },
+        {
+            "name": "StoneSocket",
+            "hierarchyPath": "15_UpperCanal/Wharves/CanalQuayPennant/StoneSocket",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1260.txt"
+        },
+        {
+            "name": "CanalQuayPennant",
+            "hierarchyPath": "15_UpperCanal/Wharves/CanalQuayPennant",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1261.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "15_UpperCanal/Terraces/UpperLot_47/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1262.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "15_UpperCanal/Terraces/UpperLot_11/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1263.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1264.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1265.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "12_CoastalHills/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1266.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "01_Harbour/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1267.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "15_UpperCanal/Terraces/UpperLot_40/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1268.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "12_CoastalHills/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1269.txt"
+        },
+        {
+            "name": "ClayTrough",
+            "hierarchyPath": "15_UpperCanal/Wharves/CanalFlowerTrough/ClayTrough",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1270.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "06_East_Level0/RearLot_35/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1271.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "05_West_Level0/Lot_3/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1272.txt"
+        },
+        {
+            "name": "Collision",
+            "hierarchyPath": "08_Quays/CanalStreetLamp/Collision",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1273.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1274.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1275.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1276.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "06_East_Level1/Lot_48/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1277.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "15_UpperCanal/Terraces/UpperLot_32/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1278.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "12_CoastalHills/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1279.txt"
+        },
+        {
+            "name": "VillageTrio",
+            "hierarchyPath": "15_UpperCanal/Terraces/UpperLot_34/VillageTrio",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1280.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "08_Quays/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1281.txt"
+        },
+        {
+            "name": "Collision",
+            "hierarchyPath": "15_UpperCanal/Walkways/Stair_-1_1_342/CanalStreetLamp/Collision",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1282.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1283.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "12_CoastalHills/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1284.txt"
+        },
+        {
+            "name": "Collision",
+            "hierarchyPath": "07_PathsAndBridges/Stair_1_1_120/CanalStreetLamp/Collision",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1285.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1286.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "12_CoastalHills/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1287.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "15_UpperCanal/Terraces/UpperLot_9/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1288.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "10_CourtyardLanes/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1289.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1290.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "15_UpperCanal/CitrusWalk/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1291.txt"
+        },
+        {
+            "name": "Collision",
+            "hierarchyPath": "15_UpperCanal/Walkways/Stair_-1_2_342/CanalStreetLamp/Collision",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1292.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1293.txt"
+        },
+        {
+            "name": "Collision",
+            "hierarchyPath": "07_PathsAndBridges/Stair_-1_1_83/CanalStreetLamp/Collision",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1294.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "06_East_Level0/RearLot_37/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1295.txt"
+        },
+        {
+            "name": "LockTower",
+            "hierarchyPath": "09_Ramparts/LockTower",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1296.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1297.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1298.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "15_UpperCanal/Terraces/UpperLot_46/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1299.txt"
+        },
+        {
+            "name": "Collision",
+            "hierarchyPath": "07_PathsAndBridges/Stair_-1_2_70/CanalStreetLamp/Collision",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1300.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1301.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "15_UpperCanal/CitrusWalk/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1302.txt"
+        },
+        {
+            "name": "Collision",
+            "hierarchyPath": "15_UpperCanal/Wharves/CanalStreetLamp/Collision",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1303.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1304.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1305.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "10_CourtyardLanes/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1306.txt"
+        },
+        {
+            "name": "Collision",
+            "hierarchyPath": "15_UpperCanal/Wharves/CanalStreetLamp/Collision",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1307.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1308.txt"
+        },
+        {
+            "name": "ClayTrough",
+            "hierarchyPath": "15_UpperCanal/Wharves/CanalFlowerTrough/ClayTrough",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1309.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "15_UpperCanal/Terraces/UpperLot_15/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1310.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "12_CoastalHills/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1311.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1312.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "10_CourtyardLanes/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1313.txt"
+        },
+        {
+            "name": "Collision",
+            "hierarchyPath": "07_PathsAndBridges/Stair_-1_2_70/CanalStreetLamp/Collision",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1314.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "15_UpperCanal/Terraces/UpperLot_45/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1315.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1316.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "10_CourtyardLanes/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1317.txt"
+        },
+        {
+            "name": "Collision",
+            "hierarchyPath": "15_UpperCanal/Walkways/Stair_-1_2_310/CanalStreetLamp/Collision",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1318.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1319.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "06_East_Level2/Lot_60/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1320.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "06_East_Level2/Lot_55/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1321.txt"
+        },
+        {
+            "name": "FruitStand",
+            "hierarchyPath": "13_Waterfront/OrangeGroveShops/FruitStand",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1322.txt"
+        },
+        {
+            "name": "VillageTrio",
+            "hierarchyPath": "03_HighAqueduct/VillageTrio",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1323.txt"
+        },
+        {
+            "name": "Collision",
+            "hierarchyPath": "08_Quays/CanalStreetLamp/Collision",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1324.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "15_UpperCanal/Terraces/UpperLot_54/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1325.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1326.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "12_CoastalHills/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1327.txt"
+        },
+        {
+            "name": "Collision",
+            "hierarchyPath": "13_Waterfront/PendulumWalk/CanalStreetLamp/Collision",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1328.txt"
+        },
+        {
+            "name": "ClayTrough",
+            "hierarchyPath": "13_Waterfront/OrangeGroveShops/CanalFlowerTrough/ClayTrough",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1329.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "12_CoastalHills/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1330.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "12_CoastalHills/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1331.txt"
+        },
+        {
+            "name": "Collision",
+            "hierarchyPath": "07_PathsAndBridges/Stair_1_1_120/CanalStreetLamp/Collision",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1332.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "15_UpperCanal/CitrusWalk/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1333.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "06_East_Level0/Lot_30/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1334.txt"
+        },
+        {
+            "name": "OrangeTree",
+            "hierarchyPath": "15_UpperCanal/CitrusWalk/OrangeTree",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1335.txt"
+        },
+        {
+            "name": "CypressBed",
+            "hierarchyPath": "15_UpperCanal/CitrusWalk/CypressBed",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1336.txt"
+        },
+        {
+            "name": "Mast",
+            "hierarchyPath": "14_AerialRoutes/WestDocks/Pier_0/Mast",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1337.txt"
+        },
+        {
+            "name": "Mast",
+            "hierarchyPath": "14_AerialRoutes/NorthGate/Pier_1/Mast",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1338.txt"
+        },
+        {
+            "name": "Mast",
+            "hierarchyPath": "15_UpperCanal/UpperLines/Square/Pier_2/Mast",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1339.txt"
+        },
+        {
+            "name": "Mast",
+            "hierarchyPath": "14_AerialRoutes/MillRun/Pier_6/Mast",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1340.txt"
+        },
+        {
+            "name": "Mast",
+            "hierarchyPath": "14_AerialRoutes/MillRun/Pier_4/Mast",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1341.txt"
+        },
+        {
+            "name": "Mast",
+            "hierarchyPath": "14_AerialRoutes/MillRun/Pier_2/Mast",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1342.txt"
+        },
+        {
+            "name": "Mast",
+            "hierarchyPath": "15_UpperCanal/UpperLines/Waterworks/Pier_0/Mast",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1343.txt"
+        },
+        {
+            "name": "Mast",
+            "hierarchyPath": "14_AerialRoutes/EastShops/Pier_5/Mast",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1344.txt"
+        },
+        {
+            "name": "Mast",
+            "hierarchyPath": "14_AerialRoutes/MarketCrossing/Pier_6/Mast",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1345.txt"
+        },
+        {
+            "name": "Mast",
+            "hierarchyPath": "14_AerialRoutes/NorthGate/Pier_2/Mast",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1346.txt"
+        },
+        {
+            "name": "Mast",
+            "hierarchyPath": "14_AerialRoutes/HillExpress/Pier_8/Mast",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1347.txt"
+        },
+        {
+            "name": "Mast",
+            "hierarchyPath": "14_AerialRoutes/EastShops/Pier_2/Mast",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1348.txt"
+        },
+        {
+            "name": "Mast",
+            "hierarchyPath": "14_AerialRoutes/HillExpress/Pier_4/Mast",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1349.txt"
+        },
+        {
+            "name": "Mast",
+            "hierarchyPath": "14_AerialRoutes/WestDocks/Pier_3/Mast",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1350.txt"
+        },
+        {
+            "name": "Mast",
+            "hierarchyPath": "11_MomentumRail/Mast",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1351.txt"
+        },
+        {
+            "name": "Mast",
+            "hierarchyPath": "14_AerialRoutes/HillExpress/Pier_6/Mast",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1352.txt"
+        },
+        {
+            "name": "Mast",
+            "hierarchyPath": "15_UpperCanal/UpperLines/Square/Pier_4/Mast",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1353.txt"
+        },
+        {
+            "name": "Mast",
+            "hierarchyPath": "14_AerialRoutes/NorthGate/Pier_6/Mast",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1354.txt"
+        },
+        {
+            "name": "Mast",
+            "hierarchyPath": "15_UpperCanal/UpperLines/Customs/Pier_1/Mast",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1355.txt"
+        },
+        {
+            "name": "Mast",
+            "hierarchyPath": "15_UpperCanal/UpperLines/Waterworks/Pier_5/Mast",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1356.txt"
+        },
+        {
+            "name": "Mast",
+            "hierarchyPath": "14_AerialRoutes/MarketCrossing/Pier_2/Mast",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1357.txt"
+        },
+        {
+            "name": "Mast",
+            "hierarchyPath": "11_MomentumRail/Mast",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1358.txt"
+        },
+        {
+            "name": "Mast",
+            "hierarchyPath": "14_AerialRoutes/MillRun/Pier_7/Mast",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1359.txt"
+        },
+        {
+            "name": "Mast",
+            "hierarchyPath": "15_UpperCanal/UpperLines/Waterworks/Pier_1/Mast",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1360.txt"
+        },
+        {
+            "name": "Mast",
+            "hierarchyPath": "14_AerialRoutes/Orchard/Pier_2/Mast",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1361.txt"
+        },
+        {
+            "name": "Mast",
+            "hierarchyPath": "15_UpperCanal/UpperLines/Waterworks/Pier_6/Mast",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1362.txt"
+        },
+        {
+            "name": "Mast",
+            "hierarchyPath": "14_AerialRoutes/Orchard/Pier_4/Mast",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1363.txt"
+        },
+        {
+            "name": "Mast",
+            "hierarchyPath": "14_AerialRoutes/MillRun/Pier_1/Mast",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1364.txt"
+        },
+        {
+            "name": "Mast",
+            "hierarchyPath": "14_AerialRoutes/MillRun/Pier_5/Mast",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1365.txt"
+        },
+        {
+            "name": "Mast",
+            "hierarchyPath": "15_UpperCanal/UpperLines/Square/Pier_0/Mast",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1366.txt"
+        },
+        {
+            "name": "Mast",
+            "hierarchyPath": "14_AerialRoutes/HillExpress/Pier_1/Mast",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1367.txt"
+        },
+        {
+            "name": "Mast",
+            "hierarchyPath": "15_UpperCanal/UpperLines/Customs/Pier_3/Mast",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1368.txt"
+        },
+        {
+            "name": "Mast",
+            "hierarchyPath": "15_UpperCanal/UpperLines/Square/Pier_1/Mast",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1369.txt"
+        },
+        {
+            "name": "Mast",
+            "hierarchyPath": "15_UpperCanal/UpperLines/EastRidge/Pier_1/Mast",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1370.txt"
+        },
+        {
+            "name": "Mast",
+            "hierarchyPath": "15_UpperCanal/UpperLines/Square/Pier_3/Mast",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1371.txt"
+        },
+        {
+            "name": "Mast",
+            "hierarchyPath": "15_UpperCanal/UpperLines/EastRidge/Pier_5/Mast",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1372.txt"
+        },
+        {
+            "name": "Mast",
+            "hierarchyPath": "14_AerialRoutes/WestDocks/Pier_4/Mast",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1373.txt"
+        },
+        {
+            "name": "Mast",
+            "hierarchyPath": "15_UpperCanal/UpperLines/Waterworks/Pier_4/Mast",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1374.txt"
+        },
+        {
+            "name": "Mast",
+            "hierarchyPath": "11_MomentumRail/Mast",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1375.txt"
+        },
+        {
+            "name": "Mast",
+            "hierarchyPath": "15_UpperCanal/UpperLines/Customs/Pier_0/Mast",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1376.txt"
+        },
+        {
+            "name": "Mast",
+            "hierarchyPath": "14_AerialRoutes/NorthGate/Pier_4/Mast",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1377.txt"
+        },
+        {
+            "name": "Mast",
+            "hierarchyPath": "14_AerialRoutes/Orchard/Pier_6/Mast",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1378.txt"
+        },
+        {
+            "name": "Mast",
+            "hierarchyPath": "14_AerialRoutes/MillRun/Pier_0/Mast",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1379.txt"
+        },
+        {
+            "name": "Mast",
+            "hierarchyPath": "14_AerialRoutes/EastShops/Pier_0/Mast",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1380.txt"
+        },
+        {
+            "name": "Mast",
+            "hierarchyPath": "15_UpperCanal/UpperLines/EastRidge/Pier_2/Mast",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1381.txt"
+        },
+        {
+            "name": "Mast",
+            "hierarchyPath": "15_UpperCanal/UpperLines/EastRidge/Pier_0/Mast",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1382.txt"
+        },
+        {
+            "name": "Mast",
+            "hierarchyPath": "14_AerialRoutes/HillExpress/Pier_3/Mast",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1383.txt"
+        },
+        {
+            "name": "Mast",
+            "hierarchyPath": "14_AerialRoutes/WestDocks/Pier_2/Mast",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1384.txt"
+        },
+        {
+            "name": "Mast",
+            "hierarchyPath": "14_AerialRoutes/Orchard/Pier_3/Mast",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1385.txt"
+        },
+        {
+            "name": "Mast",
+            "hierarchyPath": "14_AerialRoutes/EastShops/Pier_1/Mast",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1386.txt"
+        },
+        {
+            "name": "Mast",
+            "hierarchyPath": "14_AerialRoutes/HillExpress/Pier_0/Mast",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1387.txt"
+        },
+        {
+            "name": "Mast",
+            "hierarchyPath": "14_AerialRoutes/Orchard/Pier_5/Mast",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1388.txt"
+        },
+        {
+            "name": "Mast",
+            "hierarchyPath": "15_UpperCanal/UpperLines/EastRidge/Pier_3/Mast",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1389.txt"
+        },
+        {
+            "name": "Mast",
+            "hierarchyPath": "14_AerialRoutes/EastShops/Pier_6/Mast",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1390.txt"
+        },
+        {
+            "name": "Mast",
+            "hierarchyPath": "15_UpperCanal/UpperLines/Customs/Pier_5/Mast",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1391.txt"
+        },
+        {
+            "name": "Mast",
+            "hierarchyPath": "15_UpperCanal/UpperLines/Customs/Pier_6/Mast",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1392.txt"
+        },
+        {
+            "name": "Mast",
+            "hierarchyPath": "14_AerialRoutes/HillExpress/Pier_2/Mast",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1393.txt"
+        },
+        {
+            "name": "Mast",
+            "hierarchyPath": "15_UpperCanal/UpperLines/Customs/Pier_2/Mast",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1394.txt"
+        },
+        {
+            "name": "Mast",
+            "hierarchyPath": "14_AerialRoutes/WestDocks/Pier_5/Mast",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1395.txt"
+        },
+        {
+            "name": "Mast",
+            "hierarchyPath": "15_UpperCanal/UpperLines/Waterworks/Pier_2/Mast",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1396.txt"
+        },
+        {
+            "name": "Mast",
+            "hierarchyPath": "15_UpperCanal/UpperLines/Square/Pier_6/Mast",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1397.txt"
+        },
+        {
+            "name": "Mast",
+            "hierarchyPath": "14_AerialRoutes/Orchard/Pier_1/Mast",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1398.txt"
+        },
+        {
+            "name": "Mast",
+            "hierarchyPath": "14_AerialRoutes/Orchard/Pier_0/Mast",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1399.txt"
+        },
+        {
+            "name": "Mast",
+            "hierarchyPath": "14_AerialRoutes/NorthGate/Pier_5/Mast",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1400.txt"
+        },
+        {
+            "name": "Mast",
+            "hierarchyPath": "14_AerialRoutes/MarketCrossing/Pier_5/Mast",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1401.txt"
+        },
+        {
+            "name": "Mast",
+            "hierarchyPath": "14_AerialRoutes/HillExpress/Pier_5/Mast",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1402.txt"
+        },
+        {
+            "name": "Mast",
+            "hierarchyPath": "14_AerialRoutes/EastShops/Pier_3/Mast",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1403.txt"
+        },
+        {
+            "name": "Mast",
+            "hierarchyPath": "14_AerialRoutes/MarketCrossing/Pier_1/Mast",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1404.txt"
+        },
+        {
+            "name": "Mast",
+            "hierarchyPath": "11_MomentumRail/Mast",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1405.txt"
+        },
+        {
+            "name": "Mast",
+            "hierarchyPath": "15_UpperCanal/UpperLines/EastRidge/Pier_4/Mast",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1406.txt"
+        },
+        {
+            "name": "Mast",
+            "hierarchyPath": "14_AerialRoutes/NorthGate/Pier_0/Mast",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1407.txt"
+        },
+        {
+            "name": "Mast",
+            "hierarchyPath": "14_AerialRoutes/MarketCrossing/Pier_0/Mast",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1408.txt"
+        },
+        {
+            "name": "Mast",
+            "hierarchyPath": "14_AerialRoutes/WestDocks/Pier_6/Mast",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1409.txt"
+        },
+        {
+            "name": "Mast",
+            "hierarchyPath": "14_AerialRoutes/EastShops/Pier_4/Mast",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1410.txt"
+        },
+        {
+            "name": "Mast",
+            "hierarchyPath": "14_AerialRoutes/MarketCrossing/Pier_3/Mast",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1411.txt"
+        },
+        {
+            "name": "Mast",
+            "hierarchyPath": "14_AerialRoutes/WestDocks/Pier_1/Mast",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1412.txt"
+        },
+        {
+            "name": "BoxSurface",
+            "hierarchyPath": "16_Workshop/WorkshopHall/Roof/BoxSurface",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1413.txt"
+        },
+        {
+            "name": "BoxSurface",
+            "hierarchyPath": "16_Workshop/WorkshopHall/Roof/BoxSurface",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1414.txt"
+        },
+        {
+            "name": "BoxSurface",
+            "hierarchyPath": "16_Workshop/WorkshopHall/BoxSurface",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1415.txt"
+        },
+        {
+            "name": "BoxSurface",
+            "hierarchyPath": "16_Workshop/WorkshopHall/BoxSurface",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1416.txt"
+        },
+        {
+            "name": "BoxSurface",
+            "hierarchyPath": "16_Workshop/WorkshopHall/BoxSurface",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1417.txt"
+        },
+        {
+            "name": "BoxSurface",
+            "hierarchyPath": "16_Workshop/WorkshopHall/BoxSurface",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1418.txt"
+        },
+        {
+            "name": "BoxSurface",
+            "hierarchyPath": "16_Workshop/WorkshopHall/BoxSurface",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1419.txt"
+        },
+        {
+            "name": "BoxSurface",
+            "hierarchyPath": "16_Workshop/Shutter/BoxSurface",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1420.txt"
+        },
+        {
+            "name": "BoxSurface",
+            "hierarchyPath": "16_Workshop/ShutterControl/BoxSurface",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1421.txt"
+        },
+        {
+            "name": "BoxSurface",
+            "hierarchyPath": "16_Workshop/Workbench/BoxSurface",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1422.txt"
+        },
+        {
+            "name": "BoxSurface",
+            "hierarchyPath": "17_WheelService/InspectionDeck/Landing/BoxSurface",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1423.txt"
+        },
+        {
+            "name": "BoxSurface",
+            "hierarchyPath": "17_WheelService/InspectionDeck/Rail/BoxSurface",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1424.txt"
+        },
+        {
+            "name": "BoxSurface",
+            "hierarchyPath": "17_WheelService/InspectionDeck/Leg/BoxSurface",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1425.txt"
+        },
+        {
+            "name": "BoxSurface",
+            "hierarchyPath": "17_WheelService/InspectionDeck/Leg/BoxSurface",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1426.txt"
+        },
+        {
+            "name": "BoxSurface",
+            "hierarchyPath": "17_WheelService/InspectionDeck/Rail/BoxSurface",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1427.txt"
+        },
+        {
+            "name": "BoxSurface",
+            "hierarchyPath": "17_WheelService/InspectionDeck/Leg/BoxSurface",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1428.txt"
+        },
+        {
+            "name": "BoxSurface",
+            "hierarchyPath": "17_WheelService/InspectionDeck/Leg/BoxSurface",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1429.txt"
+        },
+        {
+            "name": "BoxSurface",
+            "hierarchyPath": "17_WheelService/LiftFrame/Base/BoxSurface",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1430.txt"
+        },
+        {
+            "name": "BoxSurface",
+            "hierarchyPath": "17_WheelService/LiftFrame/Guide/BoxSurface",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1431.txt"
+        },
+        {
+            "name": "BoxSurface",
+            "hierarchyPath": "17_WheelService/LiftFrame/Guide/BoxSurface",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1432.txt"
+        },
+        {
+            "name": "BoxSurface",
+            "hierarchyPath": "17_WheelService/LiftFrame/Beam/BoxSurface",
+            "type": "Mesh",
+            "meshFile": "CollisionMeshes/collision_1433.txt"
         }
     ],
     "pendulums": [

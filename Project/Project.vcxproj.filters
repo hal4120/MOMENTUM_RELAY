@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
     <ClCompile Include="Src\Application\Application.cpp" />
@@ -43,6 +43,7 @@
     <ClCompile Include="Src\Manager\Camera\CameraEvent\WaitCameraEvent\WaitCameraEvent.cpp" />
     <ClCompile Include="Src\Manager\Shader\ShaderResourceManager.cpp" />
     <ClCompile Include="Src\Object\Common\Shader\ShaderBase.cpp" />
+    <ClCompile Include="Src\Object\Common\Shader\EffectShaderBase.cpp" />
     <ClCompile Include="Src\Object\Common\Shader\TestShader.cpp" />
     <ClCompile Include="Src\Object\Player\State\PlayerIdleState.cpp" />
     <ClCompile Include="Src\Object\Player\State\PlayerJumpState.cpp" />
@@ -51,14 +52,12 @@
     <ClCompile Include="Src\Object\Player\Player.cpp" />
     <ClCompile Include="Src\Object\Common\Shader\DefaultShader.cpp" />
     <ClCompile Include="Src\Object\Common\Shader\RimLightShader.cpp" />
-    <ClCompile Include="Src\Object\Common\Shader\WaterShader.cpp" />
     <ClCompile Include="Src\Scene\Common\PostEffect\PostEffectBase.cpp" />
     <ClCompile Include="Src\Scene\Common\PostEffect\GrayScalePostEffect\GrayScalePostEffect.cpp" />
     <ClCompile Include="Src\Scene\Common\PostEffect\CRTPostEffect\CRTPostEffect.cpp" />
     <ClCompile Include="Src\Scene\Common\PostEffect\FocusLinesPostEffect\FocusLinesPostEffect.cpp" />
     <ClCompile Include="Src\Common\Quaternion.cpp" />
     <ClCompile Include="Src\Object\Player\State\PlayerAttackState.cpp" />
-    <ClCompile Include="Src\Scene\Common\PostEffect\UnderWaterPostEffect\UnderWaterPostEffect.cpp" />
     <ClCompile Include="Src\Object\CameraCollOperator\CameraPointCollOperator.cpp" />
     <ClCompile Include="Src\Object\CameraCollOperator\CameraLineCollOperator.cpp" />
     <ClCompile Include="Src\Object\Common\SkyBox\SkyBox.cpp" />
@@ -75,8 +74,10 @@
     <ClCompile Include="Src\Manager\Collision\ContactSolver.cpp" />
     <ClCompile Include="Src\Object\Common\MotionController\GroundMotionController.cpp" />
     <ClCompile Include="Src\Object\Maps\CityMap.cpp" />
+    <ClCompile Include="Src\Object\Maps\MarketDrives.cpp" />
     <ClCompile Include="Src\Object\Maps\CanalActor.cpp" />
     <ClCompile Include="Src\Scene\Game\GameScene.cpp" />
+    <ClCompile Include="Src\Scene\Game\MarketRelay.cpp" />
     <ClCompile Include="Src\Object\Maps\CityCollisionActor.cpp" />
     <ClCompile Include="Src\Object\TestObject\TestBoxObject.cpp" />
     <ClCompile Include="Src\Object\TestObject\TestObject.cpp" />
@@ -158,6 +159,7 @@
     <ClInclude Include="Src\Manager\Camera\DisplayRemote\DisplayRemoteCamera.h" />
     <ClInclude Include="Src\Manager\Camera\MultifuncCamera\MultifuncCamera.h" />
     <ClInclude Include="Src\Manager\Camera\CameraEvent\CameraEventBase.h" />
+    <ClInclude Include="Src\Manager\Camera\CameraEvent\KomaWakeCameraEvent.h" />
     <ClInclude Include="Src\Manager\Camera\CameraEvent\MomentumFocusCameraEvent.h" />
     <ClInclude Include="Src\Manager\Camera\CameraEvent\MoveCameraEvent\MoveCameraEvent.h" />
     <ClInclude Include="Src\Manager\Camera\CameraEvent\StartCameraEvent\StartCameraEvent.h" />
@@ -169,6 +171,7 @@
     <ClInclude Include="Src\Manager\TimeScale\TimeScale.h" />
     <ClInclude Include="Src\Object\Common\ActorBase\ActorDrawTypeDefine.h" />
     <ClInclude Include="Src\Object\Common\Shader\ShaderBase.h" />
+    <ClInclude Include="Src\Object\Common\Shader\EffectShaderBase.h" />
     <ClInclude Include="Src\Object\Common\Shader\TestShader.h" />
     <ClInclude Include="Src\Object\Player\State\PlayerIdleState.h" />
     <ClInclude Include="Src\Object\Player\State\PlayerJumpState.h" />
@@ -177,7 +180,6 @@
     <ClInclude Include="Src\Object\Player\Player.h" />
     <ClInclude Include="Src\Object\Common\Shader\DefaultShader.h" />
     <ClInclude Include="Src\Object\Common\Shader\RimLightShader.h" />
-    <ClInclude Include="Src\Object\Common\Shader\WaterShader.h" />
     <ClInclude Include="Src\Scene\Common\PostEffect\PostEffectBase.h" />
     <ClInclude Include="Src\Scene\Common\PostEffect\GrayScalePostEffect\GrayScalePostEffect.h" />
     <ClInclude Include="Src\Scene\Common\PostEffect\CRTPostEffect\CRTPostEffect.h" />
@@ -185,7 +187,6 @@
     <ClInclude Include="Src\Common\Quaternion.h" />
     <ClInclude Include="Src\Object\Common\DebugObject\IceBoxDebugObject.h" />
     <ClInclude Include="Src\Object\Player\State\PlayerAttackState.h" />
-    <ClInclude Include="Src\Scene\Common\PostEffect\UnderWaterPostEffect\UnderWaterPostEffect.h" />
     <ClInclude Include="Src\Object\CameraCollOperator\CameraPointCollOperator.h" />
     <ClInclude Include="Src\Object\CameraCollOperator\CameraLineCollOperator.h" />
     <ClInclude Include="Src\Object\Common\SkyBox\SkyBox.h" />
@@ -245,23 +246,17 @@
     <None Include="Src\Shader\Common\Vertex\VertexInputType.hlsli" />
     <None Include="Src\Shader\Common\Vertex\VertexShader3DHeader.hlsli" />
     <None Include="Src\Shader\Common\VertexToPixelHeader.hlsli" />
-    <None Include="Src\Shader\Depth\DepthVSBody.hlsli" />
     <None Include="Src\Shader\PostEffect\PostEffectHeader.hlsli" />
     <None Include="Src\Shader\RimLight\RimLightVSBody.hlsli" />
-    <None Include="Src\Shader\Shadow\ShadowVSBody.hlsli" />
-    <None Include="Src\Shader\Shadow\ShadowVSOutput.hlsli" />
     <None Include="Src\Shader\Default\DefaultVSBody.hlsli" />
+    <None Include="Src\Shader\Common\Daylight.hlsli" />
+    <None Include="Src\Shader\Common\Lighting.hlsli" />
+    <None Include="Src\Shader\Common\Shadow.hlsli" />
+    <None Include="Src\Shader\Common\Fog.hlsli" />
     <None Include="Src\Shader\GoalField\GoalFieldVSBody.hlsli" />
     <None Include="Src\Shader\Common\GoalFieldVarying.hlsli" />
   </ItemGroup>
   <ItemGroup>
-    <FxCompile Include="Src\Shader\Depth\DepthPS.hlsl" />
-    <FxCompile Include="Src\Shader\Depth\DepthVS_1Frame.hlsl" />
-    <FxCompile Include="Src\Shader\Depth\DepthVS_4Frame.hlsl" />
-    <FxCompile Include="Src\Shader\Depth\DepthVS_8Frame.hlsl" />
-    <FxCompile Include="Src\Shader\Depth\DepthVS_NMap1Frame.hlsl" />
-    <FxCompile Include="Src\Shader\Depth\DepthVS_NMap4Frame.hlsl" />
-    <FxCompile Include="Src\Shader\Depth\DepthVS_NMap8Frame.hlsl" />
     <FxCompile Include="Src\Shader\PostEffect\Bloom\BrightPassPS.hlsl" />
     <FxCompile Include="Src\Shader\PostEffect\Bloom\CompositePS.hlsl" />
     <FxCompile Include="Src\Shader\PostEffect\Bloom\GaussianBlurHPS.hlsl" />
@@ -287,24 +282,19 @@
     <FxCompile Include="Src\Shader\RimLight\RimLightVS_NMap1Frame.hlsl" />
     <FxCompile Include="Src\Shader\RimLight\RimLightVS_NMap4Frame.hlsl" />
     <FxCompile Include="Src\Shader\RimLight\RimLightVS_NMap8Frame.hlsl" />
-    <FxCompile Include="Src\Shader\Shadow\ShadowPS.hlsl" />
-    <FxCompile Include="Src\Shader\Shadow\ShadowVS_1Frame.hlsl" />
-    <FxCompile Include="Src\Shader\Shadow\ShadowVS_4Frame.hlsl" />
-    <FxCompile Include="Src\Shader\Shadow\ShadowVS_8Frame.hlsl" />
-    <FxCompile Include="Src\Shader\Shadow\ShadowVS_NMap1Frame.hlsl" />
-    <FxCompile Include="Src\Shader\Shadow\ShadowVS_NMap4Frame.hlsl" />
-    <FxCompile Include="Src\Shader\Shadow\ShadowVS_NMap8Frame.hlsl" />
-    <FxCompile Include="Src\Shader\Water\WaterPS.hlsl" />
-    <FxCompile Include="Src\Shader\Water\WaterVS.hlsl" />
     <FxCompile Include="Src\Shader\Default\DefaultPS.hlsl" />
     <FxCompile Include="Src\Shader\Default\PlayerFocusPS.hlsl" />
+    <FxCompile Include="Src\Shader\PostEffect\SSAOPS.hlsl" />
+    <FxCompile Include="Src\Shader\Water\WaterPS.hlsl" />
+    <FxCompile Include="Src\Shader\Shadow\SunDepthPS.hlsl" />
+    <FxCompile Include="Src\Shader\Depth\CameraDepthPS.hlsl" />
+    <FxCompile Include="Src\Shader\PostEffect\SceneFinishPS.hlsl" />
     <FxCompile Include="Src\Shader\Default\DefaultVS_1Frame.hlsl" />
     <FxCompile Include="Src\Shader\Default\DefaultVS_4Frame.hlsl" />
     <FxCompile Include="Src\Shader\Default\DefaultVS_8Frame.hlsl" />
     <FxCompile Include="Src\Shader\Default\DefaultVS_NMap1Frame.hlsl" />
     <FxCompile Include="Src\Shader\Default\DefaultVS_NMap4Frame.hlsl" />
     <FxCompile Include="Src\Shader\Default\DefaultVS_NMap8Frame.hlsl" />
-    <FxCompile Include="Src\Shader\PostEffect\UnderWaterPS.hlsl" />
     <FxCompile Include="Src\Shader\SkyBox\SkyBoxVS.hlsl" />
     <FxCompile Include="Src\Shader\SkyBox\SkyBoxPS.hlsl" />
     <FxCompile Include="Src\Shader\PostEffect\MenacingPS.hlsl" />

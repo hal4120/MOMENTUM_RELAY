@@ -149,6 +149,8 @@ void AnimationController::Update(void)
 
 void AnimationController::Release(void)
 {
+    // Both clips can still be attached when the scene ends mid-blend.
+    if (isDetach == -1 && prevAnim.attachNo >= 0) MV1DetachAnim(modelId, prevAnim.attachNo);
 	MV1DetachAnim(modelId, playAnim.attachNo);
 
 	//ロードした外部FBXのモデルのメモリを解放する

@@ -1,33 +1,22 @@
 #pragma once
 #include "../PostEffectBase.h"
 
-// GameStartCameraEvent の待機中だけ表示する文字演出。
-class GoalDirectionPostEffect : public PostEffectBase
+struct GoalDirectionParameters
+{
+    float time, intensity, flashSpeed, padding;
+};
+static_assert(sizeof(GoalDirectionParameters) == 16);
+
+// ゴール案内
+class GoalDirectionPostEffect : public ParameterPostEffect<GoalDirectionParameters>
 {
 public:
     GoalDirectionPostEffect();
-    ~GoalDirectionPostEffect() override = default;
-
-    void Init(void) override;
-    void Update(void) override;
-    void Release(void) override;
-    bool IsFinished(void) const override { return finished; }
-    void Finish(void) { finished = true; }
-
-protected:
-
-    void ApplyParameter(void) override;
-    void ResetParameter(void) override;
+    void Update() override;
+    bool IsFinished() const override { return finished; }
+    void Finish() { finished = true; }
 
 private:
-
-    struct ConstBuffer { float time; float intensity; float flashSpeed; float padding; };
-
-    ConstBuffer constBufferData;
-
-    int constBufferHandle;
-
-    int textTextureHandle;
-
-    bool finished;
+    void OnInit() override { finished = false; parameters.time = 0.0f; }
+    bool finished = false;
 };

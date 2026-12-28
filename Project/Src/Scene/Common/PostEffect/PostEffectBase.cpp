@@ -1,111 +1,84 @@
 #include "PostEffectBase.h"
+#include "../../../Manager/Shader/ShaderResourceManager.h"
+#include <cstring>
 
+PostEffectBase::PostEffectBase(PIXEL_SHADER_TYPE type, const char* image, int bytes)
+    : type(type), imagePath(image), byteSize(bytes) {}
 
-PostEffectBase::PostEffectBase() :
-	pixelShaderHandle(-1)
+PostEffectBase::~PostEffectBase()
 {
+    Release();
 }
 
-// ポストエフェクトを適用
-void PostEffectBase::Apply(int srcScreenHandle, int dstScreenHandle)
+bool PostEffectBase::Init()
 {
-	// 描画先をポストエフェクト用Screenへ変更
-	SetDrawScreen(dstScreenHandle);
+    if (shader >= 0) return true;
+    auto& manager = ShaderResourceManager::GetIns();
+    manager.CreatePixelShader(type);
+    shader = manager.GetPixelShader(type);
+    if (shader < 0) return false;
 
-	// 画面をクリア
-	ClearDrawScreen();
-
-	// 入力画像をPixelShaderへ設定
-	SetUseTextureToShader(0, srcScreenHandle);
-
-	// PixelShaderを設定
-	SetUsePixelShader(pixelShaderHandle);
-
-	// 派生PostEffect固有の設定
-	ApplyParameter();
-
-	// 画面全体へ描画
-	DrawFullScreenPolygon();
-
-	// 設定を解除
-	ResetParameter();
-
-	SetUsePixelShader(-1);
-
-	SetUseTextureToShader(0, -1);
+    if (byteSize) buffer = CreateShaderConstantBuffer(byteSize);
+    if (!imagePath.empty()) image = LoadGraph(imagePath.c_str());
+    if ((byteSize && buffer < 0) || (!imagePath.empty() && image < 0)) {
+        Release();
+        return false;
+    }
+    OnInit();
+    return true;
 }
 
-// 画面全体を覆う板ポリゴンを描画
-void PostEffectBase::DrawFullScreenPolygon(void)
+void PostEffectBase::Release()
 {
-	// 描画領域のサイズを取得
-	int width = 0;
-	int height = 0;
+    if (buffer >= 0) DeleteShaderConstantBuffer(buffer);
+    if (image >= 0) DeleteGraph(image);
+    buffer = image = shader = -1;
+}
 
-	GetDrawScreenSize(&width, &height);
+bool PostEffectBase::Apply(int src, int dst)
+{
+    if (shader < 0 || src < 0 || dst < 0 || src == dst) return false;
+    if (buffer >= 0) {
+        void* target = GetBufferShaderConstantBuffer(buffer);
+        const void* data = ParameterData();
+        if (!target || !data) return false;
+        std::memcpy(target, data, byteSize);
+        if (UpdateShaderConstantBuffer(buffer) < 0) return false;
+    }
 
-	// 頂点
-	VERTEX2DSHADER vertex[4]{};
+    if (SetDrawScreen(dst) < 0) return false;
+    // t0 は直前の画面、t1 は文字などの補助画像。途中で失敗しても設定を解除する。
+    const bool drawn = ClearDrawScreen() >= 0
+        && SetUseTextureToShader(0, src) >= 0
+        && SetUseTextureToShader(1, image) >= 0
+        && SetUsePixelShader(shader) >= 0
+        && (buffer < 0 || SetShaderConstantBuffer(buffer, DX_SHADERTYPE_PIXEL, 0) >= 0)
+        && DrawFullScreenPolygon();
 
-	// 左上
-	vertex[0].pos.x = 0.0f;
-	vertex[0].pos.y = 0.0f;
-	vertex[0].pos.z = 0.0f;
+    if (buffer >= 0) SetShaderConstantBuffer(-1, DX_SHADERTYPE_PIXEL, 0);
+    SetUsePixelShader(-1);
+    SetUseTextureToShader(1, -1);
+    SetUseTextureToShader(0, -1);
+    return drawn;
+}
 
-	vertex[0].rhw = 1.0f;
+bool PostEffectBase::DrawFullScreenPolygon()
+{
+    int width = 0, height = 0;
+    GetDrawScreenSize(&width, &height);
+    if (width <= 0 || height <= 0) return false;
 
-	vertex[0].dif = GetColorU8(255, 255, 255, 255);
-
-	vertex[0].u = 0.0f;
-	vertex[0].v = 0.0f;
-
-
-	// 右上
-	vertex[1].pos.x = static_cast<float>(width);
-	vertex[1].pos.y = 0.0f;
-	vertex[1].pos.z = 0.0f;
-
-	vertex[1].rhw = 1.0f;
-
-	vertex[1].dif = GetColorU8(255, 255, 255, 255);
-
-	vertex[1].u = 1.0f;
-	vertex[1].v = 0.0f;
-
-
-	// 左下
-	vertex[2].pos.x = 0.0f;
-	vertex[2].pos.y = static_cast<float>(height);
-	vertex[2].pos.z = 0.0f;
-
-	vertex[2].rhw = 1.0f;
-
-	vertex[2].dif = GetColorU8(255, 255, 255, 255);
-
-	vertex[2].u = 0.0f;
-	vertex[2].v = 1.0f;
-
-
-	// 右下
-	vertex[3].pos.x = static_cast<float>(width);
-	vertex[3].pos.y = static_cast<float>(height);
-	vertex[3].pos.z = 0.0f;
-
-	vertex[3].rhw = 1.0f;
-
-	vertex[3].dif = GetColorU8(255, 255, 255, 255);
-
-	vertex[3].u = 1.0f;
-	vertex[3].v = 1.0f;
-
-
-	// インデックス
-	unsigned short index[6]
-	{
-		0, 1, 2,
-		1, 3, 2
-	};
-
-	// 全画面描画
-	DrawPolygonIndexed2DToShader(vertex, 4, index, 2);
+    // 左上、右上、左下、右下の順に画面と同じ大きさの板を作る。
+    VERTEX2DSHADER vertices[4]{};
+    for (int i = 0; i < 4; ++i) {
+        auto& v = vertices[i];
+        v.u = static_cast<float>(i % 2);
+        v.v = static_cast<float>(i / 2);
+        v.pos.x = v.u * width;
+        v.pos.y = v.v * height;
+        v.rhw = 1.0f;
+        v.dif = GetColorU8(255, 255, 255, 255);
+    }
+    const unsigned short indices[] = {0, 1, 2, 1, 3, 2};
+    return DrawPolygonIndexed2DToShader(vertices, 4, indices, 2) >= 0;
 }

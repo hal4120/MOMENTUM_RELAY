@@ -22,6 +22,9 @@ public:
 
 	// 現在の勢いを返し、奪取元の物理更新を停止する。
 	virtual Vector3 VelSteal(void);
+    virtual float UpwardBoostLimit() const { return 32.f; }
+    virtual bool InspectionTarget(const Vector3&) const { return false; }
+    virtual bool CanReceiveMomentum() const { return true; }
 	// 勢いを受け取り、停止していた物理更新を再開する。
 	virtual void VelGive(const Vector3& vel);
 	// 選択されたときにリムライトを表示する。

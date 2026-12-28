@@ -33,7 +33,7 @@ void MomentumArrowEffect::DrawArrow(const Vector3& origin, const Vector3& arrowD
     direction = arrowDirection;
     length = arrowLength;
 
-    // Draw the soft halo first, then place the nearly opaque body over it.
+    // 先に発光部を描き、その上に矢印の本体を重ねる。
     radiusScale = 1.45f;
     arrowShader->SetParameters(strength, seconds, motionCycle, true);
     ActorBase::Draw();
@@ -49,7 +49,7 @@ void MomentumArrowEffect::SubDraw()
         float position;
         float radius;
     };
-    // Circular sections from the flared tail to the point of the arrow.
+    // 矢印の尾から先端までの各断面の位置と半径。
     constexpr Ring profile[] = {
         {0.00f, 0.20f},
         {0.15f, 0.16f},
@@ -98,15 +98,5 @@ void MomentumArrowEffect::SubDraw()
         }
     }
 
-    int previousBlend, previousBlendParameter;
-    GetDrawBlendMode(&previousBlend, &previousBlendParameter);
-    const int previousCulling = GetUseBackCulling();
-    SetDrawBlendMode(DX_BLENDMODE_PMA_ALPHA, 255);
-    SetUseBackCulling(DX_CULLING_NONE);
-    SetUseZBuffer3D(true);
-    SetWriteZBuffer3D(false);
-    DrawPolygonIndexed3DToShader(vertices, ringCount * verticesPerRing, indices, triangleCount);
-    SetWriteZBuffer3D(true);
-    SetUseBackCulling(previousCulling);
-    SetDrawBlendMode(previousBlend, previousBlendParameter);
+    DrawEffectMesh(Blend::Alpha, vertices, ringCount * verticesPerRing, indices, triangleCount);
 }

@@ -31,6 +31,7 @@ public:
 	void Update(void)override;
 
 private:
+    bool justLaunched = false;
 
 #pragma region ó‚¯æ‚éQÆ•Ï”EŠÖ”
 

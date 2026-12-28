@@ -1148,6 +1148,10 @@ bool CollisionManager::CapsuleToCapsule(CapsuleCollider* a, CapsuleCollider* b, 
 	// ü•ª“à‚É clamp
 	s = std::clamp(s, 0.0f, 1.0f);
 	t = std::clamp(t, 0.0f, 1.0f);
+    // Parallel standing capsules can have different heights. Reproject the
+    // clamped endpoint so side contacts do not push the shorter body down.
+    if (denom < 1e-6f && aLen > 1e-6f)
+        s = std::clamp((ab*t-aw)/aLen,0.f,1.f);
 
 	pa = aStartPos + u * s;  // Aü•ªã‚ÌÅ‹ß“_
 	pb = bStartPos + v * t;  // Bü•ªã‚ÌÅ‹ß“_

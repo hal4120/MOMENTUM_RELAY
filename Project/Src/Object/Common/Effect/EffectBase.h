@@ -1,4 +1,5 @@
 ﻿#pragma once
+#include "../../../pch.h"
 
 #include "../ActorBase/ActorBase.h"
 
@@ -46,6 +47,12 @@ public:
     // 設定された寿命を取得する。
     // 戻り値: 寿命（秒）。0.0fは無期限。
     float GetDurationSeconds(void) const { return durationSeconds; }
+
+protected:
+    // 乗算済みアルファを出力する３Ｄエフェクト用。画像は省略できる。
+    enum class Blend { Alpha, Additive };
+    static void DrawEffectMesh(Blend blend, const VERTEX3DSHADER* vertices, int vertexCount,
+        const unsigned short* indices, int triangleCount, int texture = -1);
 
 private:
     // ActorBaseの中間基底クラス用フックを使い、派生先のSubInit/SubUpdateを残す。

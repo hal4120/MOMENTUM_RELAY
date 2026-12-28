@@ -9,6 +9,9 @@
 // 入力のないステートも含めて、毎フレーム水平速度を減衰させる。
 void GroundMotionController::Update(float timeScale)
 {
+    const bool steering = steeringThisFrame;
+    steeringThisFrame = false;
+    wallNormal = Vector3(0.0f);
     if (!physicsBody || physicsBody->IsFrozen() || timeScale <= 0.0f) return;
     if (physicsBody->GetMode() != PhysicsBody::MotionMode::Character) return;
 
@@ -17,7 +20,12 @@ void GroundMotionController::Update(float timeScale)
     if (speed <= 0.0f) return;
 
     // 接地情報は前回の衝突判定結果。Y方向の速度は変更しない。
-    const float drag = (IsGrounded() ? groundDrag : airDrag) * timeScale;
+    // 高速時は着地した瞬間に通常の地上減速を掛けない。入力を離すと滑走して止まる。
+    float resistance = IsGrounded() ? groundDrag : airDrag;
+    if (speed > momentumThreshold) {
+        resistance = IsGrounded() && !steering ? momentumReleaseDeceleration : 0.04f;
+    }
+    const float drag = resistance * timeScale;
     const float remaining = speed - drag;
     const float ratio = remaining > 0.0f ? remaining / speed : 0.0f;
 
@@ -61,40 +69,23 @@ void GroundMotionController::ApplyInput(const Vector3& inputDirection, float tim
     const float speed = horizontal.Length();
 
     // 高速移動中か判定
-    const bool highSpeed = speed > momentumThreshold;
-
-    // 高速移動中は方向修正倍率を適用
-    const float steering =
-        highSpeed ? momentumSteering : 1.0f;
-
-    const bool grounded = IsGrounded();
-
-    // 接地状態に応じた加速度を計算
-    const float accel =
-        (grounded ? groundAcceleration : airAcceleration)
-        * steering * timeScale;
-
-    // 高速移動中の場合
-    if (highSpeed)
+    const float accel = (IsGrounded() ? groundAcceleration : airAcceleration) * timeScale;
+    if (speed > momentumThreshold)
     {
-        // 入力がある場合のみ弱い加速度を加算
-        if (input.Length() > 0.0001f)
-        {
-            horizontal += input * accel;
-        }
-        else if (grounded && momentumReleaseDeceleration > 0.0f)
-        {
-            // 勢いはすぐに消さず、接地中だけ一定量ずつ減速する。
-            // 空中では従来どおり慣性を保持する。
-            const float deceleration = momentumReleaseDeceleration * timeScale;
-            const float remaining = speed - deceleration;
-            horizontal *= remaining > 0.0f ? remaining / speed : 0.0f;
-        }
+        // 衝突解決で壁に垂直な速度は消える。次の入力で再び壁へ向かわないようにする。
+        const float inward = input.Dot(wallNormal);
+        if (inward < 0.0f) input -= wallNormal * inward;
+        steeringThisFrame = input.LengthSq() > 0.0001f;
+        const Vector3 forward = horizontal / speed;
+        const float along = forward.Dot(input);
+        // 横入力では速度の大きさを保ったまま旋回。逆入力のときだけ強く制動する。
+        const Vector3 lateral = input - forward * along;
+        const float turn = momentumSteering * (IsGrounded() ? 1.0f : 0.72f) * timeScale;
+        const float brake = (std::max)(0.0f, -along - 0.2f) * accel * 1.5f;
+        horizontal = (forward + lateral * turn).Normalized() * (std::max)(0.0f, speed - brake);
     }
-    // 通常移動中の場合
     else
     {
-        // 入力方向から目標速度を計算
         const Vector3 target = input * moveSpeed;
 
         // 現在速度から目標速度への差を計算
@@ -141,7 +132,14 @@ void GroundMotionController::ApplyRollingImpulse(const Vector3& impulse)
     physicsBody->AddVelocity(Vector3(impulse.x, lift, impulse.z) * timeScale);
 }
 
-// 接地中ならジャンプ速度を設定
+// 上昇・落下の速さに左右されず、水平速度で滑走を判定する。
+bool GroundMotionController::HasMomentum() const
+{
+    if (!physicsBody) return false;
+    const auto& v = physicsBody->GetVelocity();
+    return v.x * v.x + v.z * v.z > momentumThreshold * momentumThreshold;
+}
+
 bool GroundMotionController::TryJump()
 {
     if (!physicsBody) return false;
@@ -153,7 +151,7 @@ bool GroundMotionController::TryJump()
     Vector3 v = body.GetVelocity();
 
     // 上方向の速度をジャンプ速度に変更
-    v.y = jumpSpeed;
+    v.y = (std::max)(v.y, jumpSpeed);
 
     // 更新した速度を設定
     body.SetVelocity(v);

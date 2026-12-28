@@ -35,6 +35,7 @@ public:
 		this->targetPos = targetPos;
 	}
 
+	void SnapBehind(float yaw);
 	void SetStageCollision(CollisionManager* manager) { stageCollision = manager; }
 
 private:

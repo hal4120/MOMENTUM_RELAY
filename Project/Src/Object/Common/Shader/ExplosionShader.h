@@ -1,10 +1,27 @@
 ﻿#pragma once
 
-#include "ShaderBase.h"
+#include "EffectShaderBase.h"
+
+// ピクセルシェーダーのb4へ渡すデータ。
+// DxLibの標準3D描画用定数バッファと重ならないスロットを使う。
+struct ExplosionParameters
+{
+    float elapsedSeconds;
+    float durationSeconds;
+    float intensity;
+    float seed;
+
+    // HLSLのfloat3 + floatと同じ配置。定数バッファは16バイト単位で揃える。
+    float colorR;
+    float colorG;
+    float colorB;
+    float padding;
+};
+static_assert(sizeof(ExplosionParameters) == 32);
 
 // 時間・色・明るさを受け取り、爆発の見た目を制御するシェーダー。
 // GPUシェーダー本体はShaderResourceManagerから取得する。
-class ExplosionShader : public ShaderBase
+class ExplosionShader : public EffectShader<ExplosionParameters>
 {
 public:
 
@@ -22,20 +39,6 @@ public:
         float seed,
         unsigned int color = 0x7509ff
     );
-    // 自身の定数バッファを解放して破棄する。
-    ~ExplosionShader() override;
-
-    ExplosionShader(const ExplosionShader&) = delete;
-    ExplosionShader& operator=(const ExplosionShader&) = delete;
-
-    // 共有VS/PSを取得し、爆発ごとの定数バッファとアクター共通処理を初期化する。
-    void Init(void) override;
-    // 時間・色・明るさをGPUへ反映し、爆発のVS/PSとPSのb4を適用する。
-    void Apply(void) override;
-    // 爆発用の定数バッファとシェーダーを解除する。
-    void ResetApply(void) override;
-    // 個別定数バッファとアクター所有リソースを解放する。共有VS/PSは削除しない。
-    void Release(void) override;
     // 次の描画に使う経過時間を設定する。
     // seconds: 開始または再起動からの経過時間（秒）。通常はEffectBaseの値を渡す。
     void SetElapsedSeconds(float seconds) { parameters.elapsedSeconds = seconds; }
@@ -43,25 +46,4 @@ public:
     // 0xRRGGBBをGPU用の0～1のRGBへ変換して保持する。
     // rgb: 0xRRGGBB形式の色。例: 0xff8020は橙、0x00aaffは青。上位8ビットは使用しない。
     void SetColor(unsigned int rgb);
-
-private:
-    // ピクセルシェーダーのb4へ渡すデータ。
-    // DxLibの標準3D描画用定数バッファと重ならないスロットを使う。
-    struct Parameters
-    {
-        float elapsedSeconds;
-        float durationSeconds;
-        float intensity;
-        float seed;
-
-        // HLSLのfloat3 + floatと同じ配置。定数バッファは16バイト単位で揃える。
-        float colorR;
-        float colorG;
-        float colorB;
-        float padding;
-    };
-    static_assert(sizeof(Parameters) == 32);
-
-    Parameters parameters;
-    int constantBufferHandle;
 };

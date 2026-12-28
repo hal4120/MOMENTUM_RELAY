@@ -1,39 +1,23 @@
 #pragma once
-
 #include "../PostEffectBase.h"
 
-class DamageFlashPostEffect : public PostEffectBase
+struct DamageFlashParameters
+{
+    float intensity, edgeStrength, padding[2];
+};
+static_assert(sizeof(DamageFlashParameters) == 16);
+
+// 被ダメージ時の閃光
+class DamageFlashPostEffect : public ParameterPostEffect<DamageFlashParameters>
 {
 public:
-    /// <summary>
-    /// 繝繝｡繝ｼ繧ｸ
-    /// </summary>
-    /// <param name="intensity">譛螟ｧ蠑ｷ蠎ｦ</param>
-    /// <param name="edgeStrength">逕ｻ髱｢遶ｯ縺ｮ蠑ｷ隱ｿ</param>
-    /// <param name="duration">遘呈焚</param>
     DamageFlashPostEffect(float intensity, float edgeStrength, float duration = 60.0f);
-
-    void Init(void) override;
-    void Update(void) override;
-    void Release(void) override;
-    bool IsFinished(void) const override;
-
-protected:
-    void ApplyParameter(void) override;
-    void ResetParameter(void) override;
+    void Update() override;
+    bool IsFinished() const override { return elapsedTime >= duration; }
 
 private:
-    struct ConstBuffer
-    {
-        float intensity;
-        float edgeStrength;
-        float padding[2];
-    };
-
-    ConstBuffer constBufferData;
-    int constBufferHandle;
-
+    // 既存の呼び出しに合わせ、寿命はゲーム内のフレーム数で指定する。
     float initialIntensity;
     float duration;
-    float elapsedTime;
+    float elapsedTime = 0.0f;
 };

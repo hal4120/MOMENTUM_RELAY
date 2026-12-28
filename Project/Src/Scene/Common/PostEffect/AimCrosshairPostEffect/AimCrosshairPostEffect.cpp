@@ -1,9 +1,6 @@
-﻿#include "AimCrosshairPostEffect.h"
-#include "../../../../Manager/Shader/ShaderResourceManager.h"
+#include "AimCrosshairPostEffect.h"
 
-void AimCrosshairPostEffect::Init(void)
+AimCrosshairPostEffect::AimCrosshairPostEffect()
+    : PostEffectBase(PIXEL_SHADER_TYPE::AimCrosshair)
 {
-    auto& shaders = ShaderResourceManager::GetIns();
-    shaders.CreatePixelShader(PIXEL_SHADER_TYPE::AimCrosshair);
-    pixelShaderHandle = shaders.GetPixelShader(PIXEL_SHADER_TYPE::AimCrosshair);
 }
