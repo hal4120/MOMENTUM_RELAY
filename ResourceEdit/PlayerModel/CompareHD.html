@@ -1,0 +1,7 @@
+<!doctype html><meta charset=utf-8><title>MOMENTUM RELAY | 画質比較</title>
+<style>body{background:#0b191e;color:white;font:16px system-ui;margin:2%}main{position:relative;aspect-ratio:16/9;max-width:1920px}img{width:100%;position:absolute}input{width:100%;accent-color:#ffc360}button{padding:8px;margin:4px}i{position:absolute;height:100%;width:2px;background:#ffc360}</style>
+<b>MOMENTUM RELAY　画質比較</b>　<button onclick="show('068')">手元</button><button onclick="show('135')">顔とコマ</button><button onclick="show('342')">チュートリアル</button>
+<div style="max-width:1920px"><span style="float:right">1920 × 1080</span>1440 × 810
+<main><img id="hd"><img id="old"><i id="bar"></i></main>
+<input aria-label="比較位置" id="slide" type="range" oninput="move()"></div>
+<script>function show(n){hd.src='Work/Comparison/FullHD'+n+'.jpg';old.src='Work/Comparison/Opening'+n+'.jpg'}function move(){old.style.clipPath='inset(0 '+(100-slide.value)+'% 0 0)';bar.style.left=slide.value+'%'}show('068');move()</script>

@@ -1,0 +1,8 @@
+主人公 100,000三角形版（2026/12/27）
+
+PlayerModel.blend に14アクションを収録。60fps、身長1.90。アクションエディターで切替可能。ボーンはビューポートのオーバーレイをオンにして表示。
+左右各15本の指ボーン。Ponytail、Ribbon、LeftStrap、RightStrap は各アクションに揺れを記録。実行時の物理演算や衝突判定はなし。
+テクスチャは支給の2048角。Blenderは法線マップあり、ゲーム用の本体FBX/MV1は旧版に合わせて法線マップ接続を外した。
+FBXは単位をFBX側に適用（FBX_SCALE_ALL）、末端ボーン追加なし。本体はレストポーズ、各動作はアーマチュアのみ。MV1はアニメーションキーと位置の16bit圧縮を無効にした。走行の座標異常を避けるため再変換時も確認すること。
+2026/12/27 Project/Data/Model/Player に本体、Base.png、使用中の9モーションを反映。旧ゲーム用は ResourceEdit/PlayerModel/Work/GameBackup に保存。Totta はキック用で、別途 Animation/Totta.blend から書き出した。CanalBendMotionCheck.mp4 は移動とジャンプのゲーム内確認用。
+

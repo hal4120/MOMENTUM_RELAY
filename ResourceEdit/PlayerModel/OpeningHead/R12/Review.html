@@ -1,0 +1,30 @@
+<!DOCTYPE html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>R12　主人公の髪と装備</title>
+<style>
+*{box-sizing:border-box}body{background:#18242b;color:#f6efe5;font:15px system-ui;margin:auto;padding:5vh 4vw;max-width:1220px}
+header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #485962;padding-bottom:18px;letter-spacing:.12em;color:#f7cb86}
+main{display:grid;grid-template-columns:1.65fr 1fr;align-items:center;gap:4vw;margin-top:26px}
+img{width:100%;aspect-ratio:1;border-radius:14px;touch-action:none;cursor:ew-resize;display:block}h1{font-size:26px;letter-spacing:.08em}h2{font-size:14px;color:#ecc78c;margin:22px 0 6px}p{font-size:13px;color:#b7c6cf;line-height:1.8}
+button{cursor:pointer;font:inherit;border:0;padding:10px 14px;border-radius:8px;margin:3px;background:#2b3c46;color:#fff}button[aria-pressed=true]{background:#f5cb87;color:#152129}button:hover{outline:1px solid #ffd8a2}input{width:100%;accent-color:#f2c57c}#label{margin:14px 0;font-size:16px}@media(max-width:760px){main{display:block}body{padding-top:18px}h1{font-size:20px}}
+</style>
+<header><b>MOMENTUM RELAY</b><span>R12</span></header>
+<main><section><img id="pic" draggable="false" alt="主人公モデル" src="Front.png"><div id="label"></div><input aria-label="見る角度" id="angle" type="range" min="0" max="23" value="0"></section>
+<section><h1>髪とフライトキャップ</h1>
+<h2>回転表示</h2><div id="modes"></div><p>画像を左右にドラッグするか、スライダーで角度を変更できます。頭部は15度刻み、レンズの接写は5方向です。</p>
+<h2>ディテールと比較</h2><div id="detail"></div>
+<h2>表情</h2><div id="faces"></div>
+<p>Blender では Mechanic12.blend で編集、Acting12.blend で表情を再生できます。コレクション 05 は髪、06 は帽子、07 はゴーグル、08 はリボンと結び髪です。スタジオ照明の映り込みは Cycles のレンダーで確認できます。</p>
+</section></main>
+<script>
+const $=id=>document.getElementById(id), pic=$('pic'),r=$('angle')
+let mode='Gear',idx=0,drag,start
+function show(src,title,key){pic.src=src+'.png';$('label').textContent=title;document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',key===b.value))}
+const labels={Gear:'装備あり',Locks:'帽子なし',Lens:'レンズ'}
+function spin(i){const lens=mode==='Lens';r.max=lens?4:23;idx=lens?Math.min(4,Math.max(0,i)):((i%24)+24)%24;r.value=idx;show(mode+idx,labels[mode]+'　'+(lens?['左斜め','左寄り','正面','右寄り','右斜め'][idx]:idx*15+'°'),mode)}
+for(const [id,items] of Object.entries({modes:labels,detail:{Glass:'ゴーグル接写',Front:'R12 正面','../R11/Front':'R11 正面',Angle:'斜め',Rear:'後ろ'},faces:{Happy:'笑顔',Wink:'ウインク',Sad:'困り顔',Oh:'驚き'}})){
+for(const [key,name] of Object.entries(items)){let b=document.createElement('button');b.textContent=name;b.value=key;$(id).append(b);b.onclick=()=>{if(id==='modes'){let i=key==='Lens'?2:mode==='Lens'?0:idx;mode=key;spin(i)}else{mode=key==='Glass'?'Lens':'Gear';spin(mode==='Lens'?3:0);show(key,name,key)}}}}
+r.oninput=()=>spin(+r.value)
+pic.onpointerdown=e=>{pic.setPointerCapture(e.pointerId);drag=e.clientX;start=idx}
+pic.onpointermove=e=>{if(pic.hasPointerCapture(e.pointerId))spin(start+Math.round((drag-e.clientX)*(mode==='Lens'?6:12)/pic.clientWidth))}
+show('Front','R12 正面','Front')
+</script></html>

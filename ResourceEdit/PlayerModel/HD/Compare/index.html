@@ -1,0 +1,25 @@
+<!doctype html><html lang="ja"><meta charset=utf-8><title>コマの目覚め ｜ モデル比較</title>
+<style>
+body{background:#09191e;color:#edece2;font:16px system-ui;margin:2vh auto;width:96vw;max-width:1920px}header,footer,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0}b{color:#ffc355;margin-right:auto}button{font:inherit;color:inherit;background:#1b343b;border:1px solid #416067;border-radius:6px;padding:6px 14px;cursor:pointer}button:hover,.on{color:#13282b;background:#ffc355}main{position:relative;aspect-ratio:16/9;overflow:hidden;background:black;cursor:ew-resize;touch-action:none;user-select:none}section,video,img{pointer-events:none;width:100%;height:100%;position:absolute;inset:0}i{position:absolute;top:0;bottom:0;width:2px;background:#ffcb60;pointer-events:none}span{position:absolute;top:2%;padding:4px 10px;border-radius:5px;background:#0b222ae6}input{accent-color:#ffc355;flex:1}small{color:#acbcc0}#stage{max-width:min(100%,137vh);margin:auto}
+</style><div id="stage"><header><b>MOMENTUM RELAY　/　コマの目覚め</b> 1920 × 1080　24 fps</header>
+<nav id="nav"><button>動画</button><button>左手</button><button>指先</button><button>弾いた直後</button><button>表情</button><button>上半身</button><button>引き</button></nav>
+<main id="view"><section id="layer"><video src="../Opening.mp4" muted playsinline></video><video src="base.mp4" playsinline></video><img hidden><img hidden></section><i id="divider"></i><span style="left:1%">12.8万</span><span style="right:1%">192万</span></main>
+<footer><button id="go">▶ 再生</button><input type="range" id="time" min="0" max="342" value="68" aria-label="再生位置"><output id="stamp"></output><button id="zoom">拡大 ×2</button></footer>
+<footer>12.8万<input id="split" type="range" value="50" aria-label="境界の位置">192万</footer>
+<small>画面をドラッグして比較。拡大時はダブルクリックで中心を変更できます。静止画はゲームから直接保存したPNGです。</small></div>
+<script>
+const $=id=>document.getElementById(id),[h,b]=document.querySelectorAll('video'),[hi,bi]=document.images,frames=[0,49,68,78,135,188,315],tabs=[...$('nav').children];let z=1,x=50,y=50,mode=0;
+function paint(){let p=+$('split').value;$('divider').style.left=p+'%';$('layer').style.transformOrigin=x+'% '+y+'%';$('layer').style.transform='scale('+z+')';for(let a of [b,bi])a.style.clipPath='inset(0 '+(100-x-(p-x)/z)+'% 0 0)'}
+function pos(e){let r=$('view').getBoundingClientRect();return [(e.clientX-r.left)*100/r.width,(e.clientY-r.top)*100/r.height]}
+$('view').onpointerdown=e=>{$('view').setPointerCapture(e.pointerId);$('view').onpointermove(e)}
+$('view').onpointermove=e=>{if(e.buttons){$('split').value=pos(e)[0];paint()}}
+$('view').ondblclick=e=>{let [u,v]=pos(e);x+=(u-x)/z;y+=(v-y)/z;paint()}
+$('split').oninput=paint;$('zoom').onclick=()=>{z=z===1?2:1;$('zoom').textContent=z===1?'拡大 ×2':'全体表示';paint()}
+function stop(){b.pause();h.pause();$('go').textContent='▶ 再生'}
+function mark(f){$('time').value=f;$('stamp').value=(f/24).toFixed(2)+' 秒'}
+function select(i,f=frames[i]){stop();mode=i;tabs.forEach((t,j)=>t.classList.toggle('on',i===j));hi.hidden=bi.hidden=!i;b.hidden=h.hidden=!!i;if(i){let name=String(f).padStart(3,'0')+'.png';bi.src='base'+name;hi.src='final'+name;x=[50,40,43,43,55,50,50][i];y=[50,75,35,24,40,50,50][i]}else b.currentTime=h.currentTime=f/24;mark(f);paint()}
+tabs.forEach((t,i)=>t.onclick=()=>select(i));$('time').oninput=e=>select(0,+e.target.value)
+$('go').onclick=()=>{if(!b.paused)return stop();if(mode||b.ended)select(0);h.currentTime=b.currentTime;h.play();b.play();$('go').textContent='Ⅱ 停止'}
+b.onended=stop;function tick(){if(!b.paused){mark(Math.round(b.currentTime*24));if(Math.abs(h.currentTime-b.currentTime)>.04)h.currentTime=b.currentTime}requestAnimationFrame(tick)}select(4);tick()
+</script></html>
+
