@@ -77,6 +77,7 @@
     <ClCompile Include="Src\Object\Maps\MarketDrives.cpp" />
     <ClCompile Include="Src\Object\Maps\CanalActor.cpp" />
     <ClCompile Include="Src\Scene\Game\GameScene.cpp" />
+    <ClCompile Include="Src\Scene\Game\CommuteLessonScene.cpp" />
     <ClCompile Include="Src\Scene\Game\MarketRelay.cpp" />
     <ClCompile Include="Src\Object\Maps\CityCollisionActor.cpp" />
     <ClCompile Include="Src\Object\TestObject\TestBoxObject.cpp" />
@@ -206,6 +207,7 @@
     <ClInclude Include="Src\Object\Maps\CityMap.h" />
     <ClInclude Include="Src\Object\Maps\CanalActor.h" />
     <ClInclude Include="Src\Scene\Game\GameScene.h" />
+    <ClInclude Include="Src\Scene\Game\CommuteLessonScene.h" />
     <ClInclude Include="Src\Object\Maps\CityCollisionActor.h" />
     <ClInclude Include="Src\Object\TestObject\TestBoxObject.h" />
     <ClInclude Include="Src\Object\TestObject\TestObject.h" />

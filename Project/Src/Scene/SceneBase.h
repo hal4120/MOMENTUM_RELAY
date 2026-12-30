@@ -140,6 +140,9 @@ protected:
 
 #pragma endregion
 
+    // 下のシーンにUIだけを重ね、3D用スクリーンを確保しない。
+    virtual bool IsUiOverlay() const { return false; }
+
 	// 当たり判定管理クラスを使用するかどうか
 	virtual bool UseCollisionManager(void)const { return true; }
 

@@ -43,6 +43,8 @@ void SceneBase::Load(void)
 	if (state != STATE::Created) { throw std::logic_error("SceneBase::Load()が不正な状態で呼ばれました"); }
 
 	// 派生先の読み込み（前）
+    // UI専用のスタックシーンは下の描画結果に直接重ねる。
+    if (IsUiOverlay()) { state=STATE::Loaded; return; }
 	SubPreLoad();
 
 	// 画面揺れを適用するため、一度このスクリーンへ3D描画をまとめる
@@ -124,7 +126,13 @@ void SceneBase::Update(void)
 
 void SceneBase::Draw(void)
 {
-	if (state != STATE::Initialized || mainScreen < 0) { return; }
+    if (state != STATE::Initialized) return;
+    if (IsUiOverlay()) {
+        SetDrawScreen(DX_SCREEN_BACK);
+        SubUiDraw();
+        return;
+    }
+    if (mainScreen < 0) return;
 
 #pragma region 画面揺れ用スクリーンへ描画
 
