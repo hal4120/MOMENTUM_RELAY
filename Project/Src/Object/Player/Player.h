@@ -6,9 +6,21 @@ class MomentumActorBase;
 
 class Player : public CharacterBase
 {
+    friend class GameScene;
+    bool recordingLesson=false;
     const Vector3 spawnPosition;
+    bool overRiver=false, swimming=false, waterLaunch=false;
+    float riverY=0, swimTime=0, entrySpeed=0;
+    bool UpdateSwimming();
+    bool UsesLandMotion() const override { return !swimming && !waterLaunch; }
     int wakeModel = -1, wakeFace = -1; // GameScene Ç™èäóLÇ∑ÇÈê⁄é ópÉÇÉfÉã
 public:
+    bool Swimming() const { return swimming; }
+    bool WaterLaunch() const { return waterLaunch; }
+    float EntrySpeed() const { return entrySpeed; }
+    int SwimStroke() const { return GetAnimePlayType()-static_cast<int>(ANIME_TYPE::Max)-2; }
+    float StrokeFrame() const { return GetAnimeStep(); }
+    void SetRiver(bool inside,float height) { overRiver=inside; riverY=height; }
     void WakePose(float time);
     void GreetingPose(float time);
     void FaceDuringEvent(float yaw) { trans.SetRotation(Quaternion::FromRotationY(yaw)); }
@@ -192,6 +204,7 @@ private:
 	void SubUpdate(void)override;
 	void SubRelease(void)override;
 
+	void UpdateFocusTarget();
 	void UpdateMomentumInput();
 	bool CanTargetMomentum(const MomentumActorBase* actor) const;
 	MomentumActorBase* FindQuickMomentumTarget(unsigned long long now);

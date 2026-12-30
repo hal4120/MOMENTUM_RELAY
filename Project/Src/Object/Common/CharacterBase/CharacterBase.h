@@ -54,6 +54,7 @@ private:
 	void BaseRelease(void) override final;
 
 protected:
+    virtual bool UsesLandMotion() const { return true; }
 
 #pragma region ステート管理関数
 

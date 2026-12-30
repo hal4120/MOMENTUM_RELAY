@@ -112,7 +112,7 @@ void PlayerMoveState::AlwaysUpdate(void)
 	}
 }
 
-Vector3 PlayerMoveState::InputVec(void) const
+Vector3 PlayerMoveState::InputVec()
 {
 	// •Ô‹p—pˆê•Ï”
 	Vector3 vec = Vector3();

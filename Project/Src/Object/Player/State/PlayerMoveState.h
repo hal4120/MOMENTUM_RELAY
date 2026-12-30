@@ -73,5 +73,6 @@ private:
 	bool isTired;
 
 	// ˆÚ“®•ûŒü“ü—ÍŽæ“¾
-	Vector3 InputVec(void)const;
+	public:
+    static Vector3 InputVec();
 };

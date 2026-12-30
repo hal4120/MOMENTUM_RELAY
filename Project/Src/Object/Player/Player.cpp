@@ -210,6 +210,10 @@ void Player::Load(void)
 
 	AddAnimation(static_cast<int>(ANIME_TYPE::Max)+1,1.f,false,
         "Data/Model/Player/Animation/GrocerGreeting.mv1");
+    const int swim=static_cast<int>(ANIME_TYPE::Max)+2;
+    AddAnimation(swim,1.f,true,"Data/Model/Player/Animation/TreadWater.mv1");
+    AddAnimation(swim+1,1.f,true,"Data/Model/Player/Animation/DogPaddle.mv1");
+    AddAnimation(swim+2,1.f,true,"Data/Model/Player/Animation/FrontCrawl.mv1");
     SetPositionCorrectionFrame("Hips");
 #pragma endregion
 
@@ -424,6 +428,67 @@ void Player::WakePose(float time)
     SetAnimeStep(time*60.f);
 }
 
+bool Player::UpdateSwimming()
+{
+    waterLaunch=false;
+    entrySpeed=0;
+    auto* body=GetPhysicsBody();
+    auto v=body->GetVelocity();
+    const float above=trans.pos.y-riverY;
+    if (!overRiver || isFirstCameraEvent || (isGround && above>0.f) || above>62.f) {
+        if (swimming) AnimePlay(ANIME_TYPE::Idle);
+        swimming=false;
+        return false;
+    }
+    if (!swimming) {
+        if (above>18.f || v.y>0.f) return false;
+        if (adjusting) stealVelocity=originalMomentum;
+        EndBend();
+        EndMomentumAim();
+        SetMomentumTarget(nullptr);
+        momentumPressPending=showNextMarker=false;
+        ChangeState(STATE::Idle);
+        swimming=true;
+        airborneFrames=swimTime=0;
+        // 着水時だけ落下速度を減衰させ、少し沈んでから浮き上がる。
+        entrySpeed=std::abs(v.y);
+        v.y=std::clamp(v.y*.36f,-13.f,0.f);
+        v.x*=.55f;
+        v.z*=.55f;
+    }
+    const float dt=TimeScale::Get();
+    swimTime+=dt/60.f;
+    auto dir=PlayerMoveState::InputVec();
+    const bool moving=dir.LengthSq()>.0025f;
+    const bool crawl=moving && Input::GetIns().GetInfo(KEY_TYPE::PlayerDash).now;
+    if (moving) {
+        dir.TransMatOwn(MGetRotY(CurrentCamera::Get().GetRotation().GetYaw()));
+        trans.SetRotation(Quaternion::Slerp(trans.rotation,Quaternion::FromRotationY(atan2f(dir.x,dir.z)),
+            1.f-expf(-.20f*dt)));
+    }
+    const float speed=crawl ? 8.5f : moving ? 4.2f : 0.f;
+    const float response=1.f-expf(-(moving ? .12f : .17f)*dt);
+    v.x+=(dir.x*speed-v.x)*response;
+    v.z+=(dir.z*speed-v.z)*response;
+    if (Input::GetIns().GetInfo(KEY_TYPE::PlayerJump).down && above>=-50.f && dt>0) {
+        // 岸の天端まで体を持ち上げる。陸のジャンプ開始処理との二重適用を防ぐ。
+        swimming=false;
+        waterLaunch=true;
+        v.y=27.f;
+        body->SetVelocity(v);
+        AnimePlay(ANIME_TYPE::JumpLoop);
+        return true;
+    }
+    AnimePlay(static_cast<int>(ANIME_TYPE::Max)+2+(crawl ? 2 : moving ? 1 : 0));
+    // 胸の高さとクロール時の肩の高さを基準に浮力と水の抵抗を加える。
+    const float target=(crawl ? -4.f : -29.f)+2.2f*sinf(swimTime*3.1f);
+    v.y+=(target-above)*.045f*dt;
+    v.y*=expf(-.31f*dt);
+    v.y-=body->GetGravityPerFrame()*dt;
+    body->SetVelocity(v);
+    return true;
+}
+
 void Player::SubUpdate(void)
 {
     groundActor = nullptr;
@@ -434,7 +499,8 @@ void Player::SubUpdate(void)
 		if (!CurrentCamera::Get().IsEvent()) { isFirstCameraEvent = false; }
 	}
 
-	if (!isFirstCameraEvent) { UpdateMomentumInput(); }
+	if (UpdateSwimming()) return;
+    if (!isFirstCameraEvent && !recordingLesson) { UpdateMomentumInput(); }
     // Ignore short gaps on uneven ground. Stay airborne through the apex.
     airborneFrames = isGround ? 0.0f : airborneFrames + TimeScale::Get();
     if (GetState() == static_cast<int>(STATE::Jump) &&
@@ -460,7 +526,7 @@ bool Player::CanTargetMomentum(const MomentumActorBase* actor) const
 	if (!actor) { return false; }
 
 	const PhysicsBody* body = actor->GetPhysicsBody();
-	return body && (IsSteal() ? actor->CanReceiveMomentum() : (!body->IsFrozen() && body->GetVelocity() != 0.0f));
+	return body && (IsSteal() ? actor->CanReceiveMomentum() : (!body->IsFrozen() && body->GetVelocity() != 0.0f && actor->CanTakeMomentum()));
 }
 
 MomentumActorBase* Player::FindQuickMomentumTarget(unsigned long long now)
@@ -692,6 +758,7 @@ bool Player::TransferMomentum(bool toSelf)
 		auto* body = GetPhysicsBody();
 		++relayUses;
         ++workLog.boosted;
+        stealSource->OnSelfBoost();
         if (GetState() == static_cast<int>(STATE::Idle) || GetState() == static_cast<int>(STATE::Move) ||
             GetAnimePlayType() == static_cast<int>(ANIME_TYPE::JumpLoop) ||
             GetAnimePlayType() == static_cast<int>(ANIME_TYPE::MomentumBoost)) {
@@ -819,6 +886,20 @@ void Player::EndBend()
     CurrentCamera::Get().EndEvent();
 }
 
+void Player::UpdateFocusTarget()
+{
+	quickVisibleAt = 0;
+	const auto& camera = CurrentCamera::Get();
+	const auto* scene = SceneManager::GetIns().GetScene();
+	constexpr float focusRange = 3000.0f;
+	const RaycastHit hit = scene->GetCollisionManager()->Raycast(
+		camera.GetPos(), camera.GetRotation().Rotate(Vector3::Zonly(1.0f)), focusRange);
+	// 照準に最初に当たったアクターが勢い操作に対応しているかを確認する。
+	auto* aimed = hit.IsHit() ? dynamic_cast<MomentumActorBase*>(hit.collider->GetActor()) : nullptr;
+
+	SetMomentumTarget(CanTargetMomentum(aimed) ? aimed : nullptr);
+}
+
 void Player::UpdateMomentumInput()
 {
 	const auto interact = Input::GetIns().GetInfo(KEY_TYPE::PlayerMomentumSteal);
@@ -838,16 +919,7 @@ void Player::UpdateMomentumInput()
 		SetMomentumTarget(FindQuickMomentumTarget(now));
 	}
 	else {
-		quickVisibleAt = 0;
-		const auto& camera = CurrentCamera::Get();
-		const auto* scene = SceneManager::GetIns().GetScene();
-		constexpr float focusRange = 3000.0f;
-		const RaycastHit hit = scene->GetCollisionManager()->Raycast(
-			camera.GetPos(), camera.GetRotation().Rotate(Vector3::Zonly(1.0f)), focusRange);
-		// 照準に最初に当たったアクターが勢い操作に対応しているかを確認する。
-		auto* aimed = hit.IsHit() ? dynamic_cast<MomentumActorBase*>(hit.collider->GetActor()) : nullptr;
-
-		SetMomentumTarget(CanTargetMomentum(aimed) ? aimed : nullptr);
+		UpdateFocusTarget();
 	}
 
 	if (interact.down && !CurrentCamera::Get().IsEvent()) {
@@ -890,6 +962,7 @@ void Player::ResetRelay(const Vector3& start, float yaw, bool resetUses)
     intake = discharge = thrust = MomentumPulse{};
     momentumPressPending = showNextMarker = false;
     groundActor = nullptr;
+    swimming=waterLaunch=false;
     if (resetUses) relayUses = 0;
     GetPhysicsBody()->GiveVelocity(Vector3(0.0f));
     AnimePlay(ANIME_TYPE::Idle);

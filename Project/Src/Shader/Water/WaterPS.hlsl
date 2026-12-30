@@ -6,6 +6,13 @@
 Texture2D<float4> opaqueScene : register(t9);
 Texture2D<float> viewDepth : register(t10);
 
+// 各波は発生した水面に残し、泳者の移動には追従させない。
+cbuffer SwimWaves : register(b6)
+{
+    float4 area; // 中心XZ、水面Y、波の数
+    float4 rings[16]; // 発生位置XZ、経過秒、強さ
+};
+
 float2 ScreenUV(float4 q) { return q.xy/q.w*float2(.5,-.5)+.5; }
 
 float3 WaterSurface(PS_INPUT i, float3 v, float visibility)
@@ -14,6 +21,25 @@ float3 WaterSurface(PS_INPUT i, float3 v, float visibility)
     float t = water.x;
     float2 waves = float2(sin(dot(m,float2(3.5,1.8))+t*1.6)+.48*sin(m.y*8-t*2),
                           cos(dot(m,float2(1.1,-4.2))+t*1.25)+.55*cos(m.x*6+t));
+    float foam=0;
+    float2 offset=i.worldPos.xz-area.xy;
+    [branch] if (area.w>0 && abs(i.worldPos.y-area.z)<2 && dot(offset,offset)<640000) {
+        float noise=sin(m.x*42+t*4)*cos(m.y*37-t*3);
+        [loop] for(int k=0;k<(int)area.w;k++) {
+            float4 ring=rings[k];
+            float2 delta=i.worldPos.xz-ring.xy;
+            float age=ring.z, power=ring.w;
+            float radius=9+age*(88+power*42);
+            float d=length(delta);
+            float x=(d-radius+noise*1.6+waves.x*1.5)/(4+age*4);
+            float fade=power*saturate(1-age/1.45);
+            float crest=saturate(1-abs(x));
+            float inner=saturate(1-abs(x+2.3));
+            foam+=fade*(crest*crest+.34*inner)*(.66+.31*noise);
+            foam+=saturate(power-.64)*saturate(1-age*2.4)*saturate(1-d/82)*(.72+.48*noise);
+            waves+=delta/max(1,d)*fade*(crest-inner)*2.8;
+        }
+    }
     float3 n = normalize(float3(waves.x*.018,1,waves.y*.022));
     float2 size = water.yz;
     float2 uv = i.svPos.xy/size;
@@ -60,7 +86,8 @@ float3 WaterSurface(PS_INPUT i, float3 v, float visibility)
     }
     float fresnel = .14+.61*pow(1-saturate(dot(n,v)),4);
     float glint = pow(saturate(dot(ray,toSun)),180)*visibility;
-    return lerp(body,reflection,fresnel)+float3(.65,.55,.38)*glint;
+    float3 surface=lerp(body,reflection,fresnel)+float3(.65,.55,.38)*glint;
+    return lerp(surface,float3(.82,.98,1)*(.78+.22*visibility),saturate(foam));
 }
 
 float4 main(PS_INPUT i) : SV_TARGET

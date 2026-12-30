@@ -11,6 +11,9 @@ cbuffer Finish : register(b5)
     float gradeEnabled;
     float exposure;
     float saturation;
+    float immersion;
+    float waterTime;
+    float2 padding;
 };
 
 float3 Read(float2 uv)
@@ -64,6 +67,11 @@ float4 main(float4 pos : SV_POSITION) : SV_TARGET
         c += (Read(uv+d*3.230769)+Read(uv-d*3.230769))*.070270;
         return float4(c,1);
     }
+    if (immersion > 0) {
+        float2 phase = uv.yx*float2(25,18) + waterTime*float2(1.7,-1.3);
+        float2 ripple = sin(phase + .65*sin(phase.yx*1.6)) + .32*sin(phase*2.7);
+        uv = saturate(uv + immersion*ripple*float2(.003,.004));
+    }
     float3 c = Read(uv);
     if (fxaaEnabled > 0) c = Fxaa(uv,c);
     if (bloomAmount > 0)
@@ -76,6 +84,10 @@ float4 main(float4 pos : SV_POSITION) : SV_TARGET
         float l = Luma(c);
         c = lerp(l.xxx,c,saturation);
         c += lerp(float3(-.008,.003,.017),float3(.014,.005,-.008),l)*4*l*(1-l);
+    }
+    if (immersion > 0) {
+        float3 blue = c*float3(.39,.77,.91) + float3(.012,.115,.21)*(1.1-.45*uv.y);
+        c = lerp(c,blue,immersion);
     }
     return float4(saturate(c),1);
 }

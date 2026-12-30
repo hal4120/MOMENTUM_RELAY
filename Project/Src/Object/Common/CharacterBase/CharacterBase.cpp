@@ -38,14 +38,14 @@ CharacterBase::CharacterBase(const std::string& parameterPath):
 void CharacterBase::BaseUpdate(void)
 {
 	// ステートの更新
-	if (!stateMap.empty()) {
+	if (UsesLandMotion() && !stateMap.empty()) {
 		stateMap.at(state)->OtherStateConditionsUpdate();
 		stateMap.at(state)->Update();
 		for (std::pair<const int, CharacterStateBase*>& s : stateMap) { s.second->AlwaysUpdate(); }
 	}
 
 	// ステートによる入力反映後、PhysicsBody::Stepの前に共通減速を適用する。
-	if (motionController != nullptr) {
+	if (UsesLandMotion() && motionController != nullptr) {
 		motionController->Update(TimeScale::Get());
 	}
 
