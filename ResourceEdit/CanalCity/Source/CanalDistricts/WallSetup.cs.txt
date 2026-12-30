@@ -1,0 +1,315 @@
+using UnityEngine;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using System;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using System.Collections.Generic;
+
+// CanalBend の作業コピー専用。MarketRelay の床と判定をプレハブ化する。
+public static partial class WallSetup {
+ const string D="Assets/Buildings/CanalCity/CanalWorks/QuayShops/",S="Assets/Maps/CanalBend.unity";
+ static Material[] mats;
+ class Pavement {
+  readonly List<Vector3> verts=new();
+  readonly List<Vector2> uv=new();
+  readonly List<int>[] faces=Enumerable.Range(0,mats.Length).Select(i=>new List<int>()).ToArray();
+  readonly GameObject go;
+  readonly string name;
+  public Pavement(string n){name="BridgeMarket"+n;go=new GameObject(name);}
+  public void Face(int m,params Vector3[] p){
+   int start=verts.Count;
+   foreach(var v in p){verts.Add(v);uv.Add(new Vector2(v.x/3.68f,v.z/2.56f));}
+   for(int j=2;j<p.Length;j++)faces[m].AddRange(new[]{start,start+j-1,start+j});
+  }
+  public void Collision(float x,float y,float z,float w,float h,float l){
+   var b=go.AddComponent<BoxCollider>();b.center=new Vector3(x,y,z);b.size=new Vector3(w,h,l);}
+  // 上面を時計回りに並べ、目地の縁に面取りを付ける。
+  public void Slab(int m,float top,float bottom,Vector2[] p,float bevel=.012f){
+   var center=p.Aggregate(Vector2.zero,(a,b)=>a+b)/p.Length;
+   Vector3 At(Vector2 v,float y)=>new Vector3(v.x,y,v.y);
+   Vector3 Rim(Vector2 a)=>At(Vector2.MoveTowards(a,center,bevel),top);
+   Face(m,p.Select(Rim).ToArray());
+   for(int i=0;i<p.Length;i++){
+    var a=p[i];var b=p[(i+1)%p.Length];var low=top-bevel*.7f;
+    if(bevel>0)Face(4,Rim(b),Rim(a),At(a,low),At(b,low));
+    Face(3,At(b,low),At(a,low),At(a,bottom),At(b,bottom));
+   }
+  }
+  public void Rect(int m,float x,float z,float w,float l,float top,float bottom,float bevel=.012f){
+   float a=x-w/2,b=x+w/2,c=z-l/2,d=z+l/2;
+   Slab(m,top,bottom,new Vector2[]{new(a,c),new(a,d),new(b,d),new(b,c)},bevel);}
+  // 段鼻に足を取られないよう、踊り場の前後をそれぞれ一枚の傾斜面にする。
+  public void Ramp(float x,float y,float rise,float z){
+   var t=new GameObject("Flight").transform;t.SetParent(go.transform,false);
+   t.rotation=Quaternion.Euler(0,0,Mathf.Atan2(rise,6.48f)*Mathf.Rad2Deg);
+   t.position=new Vector3(x+3.24f,y+rise*.5f,z)-t.up*.135f;
+   var size=new Vector2(6.48f,rise).magnitude;
+   t.gameObject.AddComponent<BoxCollider>().size=new Vector3(size,.27f,1.85f);
+   foreach(int sign in new[]{-1,1}){
+    var box=t.gameObject.AddComponent<BoxCollider>();
+    box.size=new Vector3(size+.05f,.87f,.115f);
+    box.center=new Vector3(.25f,.505f,sign*.85f);}
+  }
+  public void FlightBox(Vector3 a,Vector3 b){
+   if(a.y>b.y)(a,b)=(b,a);
+   var t=new GameObject("RoofFlight").transform;t.SetParent(go.transform,false);
+   var delta=b-a;
+   t.rotation=Quaternion.LookRotation(delta);
+   t.position=(a+b)/2-t.up*.12f;
+   t.gameObject.AddComponent<BoxCollider>().size=new Vector3(1.8f,.24f,delta.magnitude);
+   foreach(int s in new[]{-1,1}){
+    var box=t.gameObject.AddComponent<BoxCollider>();
+    box.size=new Vector3(.11f,.92f,delta.magnitude-.51f);
+    box.center=new Vector3(s*.82f,.49f,.33f);}
+  }
+  public void Guard(Vector3 a,Vector3 b){
+   var t=new GameObject("Rail").transform;t.SetParent(go.transform,false);
+   t.position=(a+b)/2+Vector3.up*.44f;t.rotation=Quaternion.LookRotation(b-a);
+   t.gameObject.AddComponent<BoxCollider>().size=new Vector3(.13f,.88f,(b-a).magnitude+.01f);
+  }
+  public void Wedge(float l,float r,float z,float a,float b,float h){
+   var L=new Vector3(l,a,z-.86f);var R=new Vector3(r,b,z-.86f);
+   var A=new Vector3(l,h,z-.86f);var B=new Vector3(r,h,z-.86f);
+   var d=Vector3.forward*1.72f;
+   Face(3,L,R,R+d,L+d);Face(2,L,A,B,R);Face(2,R+d,B+d,A+d,L+d);
+   foreach(int s in new[]{-1,1}){
+    var u=Vector3.forward*(s*.89f+.86f);
+    var rise=Vector3.up*Mathf.Min(.24f,h-Mathf.Max(a,b));
+    if(s<0)Face(1,L+u,L+u+rise,R+u+rise,R+u);else Face(1,R+u,R+u+rise,L+u+rise,L+u);
+   }
+  }
+  public void Localize(Vector3 pivot){
+   for(int i=0;i<verts.Count;i++)verts[i]-=pivot;
+   foreach(var box in go.GetComponents<BoxCollider>())box.center-=pivot;
+   foreach(Transform t in go.transform)t.localPosition-=pivot;
+  }
+  public void Build(Transform root,Vector3 pos,float yaw){
+   Localize(pos);var mesh=new Mesh{name=name};
+   mesh.SetVertices(verts);mesh.SetUVs(0,uv);var used=Enumerable.Range(0,faces.Length).Where(i=>faces[i].Count>0).ToArray();var mats=used.Select(i=>WallSetup.mats[i]).ToArray();mesh.subMeshCount=used.Length;
+   for(int i=0;i<used.Length;i++)mesh.SetTriangles(faces[used[i]],i);
+   mesh.RecalculateNormals();mesh.RecalculateBounds();
+   var saved=AssetDatabase.LoadAssetAtPath<Mesh>(D+"Models/"+name+".asset");
+   if(saved){EditorUtility.CopySerialized(mesh,saved);UnityEngine.Object.DestroyImmediate(mesh);mesh=saved;EditorUtility.SetDirty(mesh);}
+   else AssetDatabase.CreateAsset(mesh,D+"Models/"+name+".asset");
+   go.AddComponent<MeshFilter>().sharedMesh=mesh;
+   go.AddComponent<MeshRenderer>().sharedMaterials=mats;
+   var part=go.AddComponent<RelayPart>();part.modelFile="Models/"+name+".x";
+   var warnings=new List<string>();
+   typeof(CityMapExporter).GetMethod("WriteX",BindingFlags.Static|BindingFlags.NonPublic).Invoke(null,new object[]{Path.Combine("Models",name+".x"),mesh,mats,warnings,true});
+   if(warnings.Count>0)throw new Exception(string.Join(",",warnings));
+   if(name=="BridgeMarketRampartWalk" && root.Find(name)){
+    // 元の子の識別子を維持し、出入口の手すり判定のみ取り除く。
+    string path=D+"Prefabs/"+name+".prefab";
+    var obj=PrefabUtility.LoadPrefabContents(path);
+    foreach(var child in obj.GetComponentsInChildren<BoxCollider>()){
+     if(child.transform==obj.transform)continue;
+     var v=child.transform.localPosition+pos;
+     if(towers.Any(c=>v.z>c.y+3 && v.z<c.y+5) && v.x<X(Mathf.RoundToInt(v.z)))UnityEngine.Object.DestroyImmediate(child.gameObject);
+    }
+    PrefabUtility.SaveAsPrefabAsset(obj,path);PrefabUtility.UnloadPrefabContents(obj);
+    UnityEngine.Object.DestroyImmediate(go);return;
+   }
+   var pf=PrefabUtility.SaveAsPrefabAsset(go,D+"Prefabs/"+name+".prefab");UnityEngine.Object.DestroyImmediate(go);
+   var t=((GameObject)PrefabUtility.InstantiatePrefab(pf,root)).transform;
+   t.SetPositionAndRotation(pos,Quaternion.Euler(0,yaw,0));PrefabUtility.RecordPrefabInstancePropertyModifications(t);
+  }
+ }
+ // 橋から階段までの敷石。通路の判定は既存の地面を使う。
+  // 階段上の住宅街の敷石。通路の判定は既存の地面を使う。
+  // 擁壁の既存メッシュから運河側の縁を抽出する。
+  // 擁壁の既存メッシュから運河側の縁を抽出する。
+  const float H=16.34f;
+ static readonly Vector2[] towers={new(217.8324f,290),new(217.8324f,310),new(213.5994f,330),new(204.4598f,350)};
+ // 胸壁の内側をたどり、塔の前では円弧に沿って街側へ張り出す。
+ public static float X(float z){
+  float x=218.32f-.00548f*(z-300)*(z-300)-2.27f;
+  foreach(var t in towers)x=Mathf.Min(x,t.x-6.52f+.081f*(z-t.y)*(z-t.y));
+  if(z==324)x=209.48f;
+  if(z==325)x=208.58f;
+  if(z==326||z==327)x=207.92f;
+  if(z==328)x=207.48f;
+  return x;
+ }
+ static Vector3 V(Vector2 v,float y)=>new(v.x,y,v.y);
+ static void Beam(Pavement p,int m,Vector3 a,Vector3 b,float w,float h){
+  var s=Vector3.Cross(Vector3.up,b-a).normalized*w*.5f;
+  if(s.sqrMagnitude<.0000001f)s=Vector3.right*w*.5f;
+  var u=Vector3.Cross(b-a,s).normalized*h*.5f;
+  Vector3[] q={a-s-u,a+s-u,a+s+u,a-s+u};
+  var d=b-a;
+  p.Face(m,q.Reverse().ToArray());p.Face(m,q.Select(v=>v+d).ToArray());
+  for(int i=0;i<4;i++){var l=q[i];var r=q[(i+1)%4];p.Face(m,l,r,r+d,l+d);}
+ }
+ static void Rail(Pavement p,Vector3 a,Vector3 b){
+  Beam(p,5,a+Vector3.up*.84f,b+Vector3.up*.84f,.072f,.07f);
+  Beam(p,5,a+Vector3.up*.23f,b+Vector3.up*.23f,.044f,.048f);
+  int count=Mathf.CeilToInt(Vector3.Distance(a,b)/.28f);
+  for(int i=0;i<count;i++){
+   var v=Vector3.Lerp(a,b,(float)i/count);
+   Beam(p,5,v-Vector3.up*.05f,v+Vector3.up*.85f,.038f,.038f);}
+ }
+ static void Post(Pavement p,Vector3 v){
+  p.Rect(2,v.x,v.z,.29f,.29f,v.y+.18f,v.y-.06f);
+  p.Rect(1,v.x,v.z,.225f,.225f,v.y+.92f,v.y+.17f);
+  p.Rect(2,v.x,v.z,.32f,.32f,v.y+1,v.y+.91f,.021f);
+  if(v.y>16.33f&&Mathf.RoundToInt(v.z)%9==0&&v.x<X(v.z)){
+   var a=v+Vector3.up;
+   Beam(p,5,a,a+Vector3.up*.27f,.085f,.085f);
+   Beam(p,5,a+Vector3.up*.24f,a+Vector3.up*.30f,.27f,.27f);
+   Beam(p,7,a+Vector3.up*.30f,a+Vector3.up*.61f,.19f,.19f);
+   foreach(int x in new[]{-1,1})foreach(int z in new[]{-1,1}){
+    var u=a+new Vector3(x*.1f,.30f,z*.1f);
+    Beam(p,5,u,u+Vector3.up*.31f,.028f,.028f);}
+   Beam(p,5,a+Vector3.up*.61f,a+Vector3.up*.68f,.31f,.31f);
+   Beam(p,5,a+Vector3.up*.68f,a+Vector3.up*.76f,.21f,.21f);
+   Beam(p,7,a+Vector3.up*.76f,a+Vector3.up*.86f,.08f,.08f);
+  }
+ }
+ static void Walk(Transform root){
+  var p=new Pavement("RampartWalk");
+  for(int z=285;z<355;z++){
+   var a=new Vector2(X(z),z);var b=new Vector2(X(z+1),z+1);
+   var u=Vector2.right;
+   void Band(int m,float left,float right,float y,float bottom){
+    p.Slab(m,y,bottom,new[]{a+u*left,b+u*left,b+u*right,a+u*right},.004f);}
+   Band(0,-1.27f,1.25f,H,H-.35f);
+   Band(2,-1.28f,1.25f,H-.32f,H-.48f);
+   Band(z%3==0?1:2,-1.27f,-1.02f,H+.015f,H-.03f);
+   Band(z%3==0?1:2,1,1.25f,H+.015f,H-.03f);
+   float mid=(a.x+b.x)/2,delta=Mathf.Abs(a.x-b.x);
+   // 石段上端よりも街側へ判定が張り出さないようにする。
+   float w=2.52f+delta*.55f,left=mid-w*.5f;
+   if(z>=325&&z<328)left=Mathf.Max(left,Start(48));
+   float right=mid+w*.5f;
+   p.Collision((left+right)*.5f,H-.23f,z+.5f,right-left,.46f,1.005f);
+   foreach(int s in new[]{-1,1}){
+    if(s==-1&&((z>=325&&z<328)||towers.Any(t=>z>=t.y+3&&z<t.y+5)))continue;
+    var l=V(a+u*(1.14f*s),H);var r=V(b+u*(1.14f*s),H);
+    Rail(p,l,r);
+    if(z%3==0||z==285||z==328||z==325)Post(p,l);
+    if(z==354||s==-1&&z==324)Post(p,r);
+    p.Guard(l,r);
+   }
+   // 外壁にかかる石の持ち送りと斜材。
+   if(z%2==0){
+    float end=mid+3.64f;
+    foreach(var t in towers)if(Mathf.Abs(z+.5f-t.y)<6.6f)end=Mathf.Min(end,t.x-.3f);
+    p.Rect(2,mid+.53f,z+.5f,3.35f,.43f,H-.45f,H-.72f);
+    Beam(p,3,new Vector3(mid-.85f,H-.68f,z+.5f),new Vector3(end,H-2.88f,z+.5f),.29f,.32f);
+   }
+  }
+  foreach(int z in new[]{285,355}){
+   var v=new Vector3(X(z),H,z);
+   Rail(p,v-Vector3.right*1.14f,v+Vector3.right*1.14f);
+   p.Collision(v.x,H+.44f,z,2.45f,.88f,.14f);}
+  p.Build(root,new Vector3(210,H,320),0);
+ }
+ // 途中の踊り場を挟んだ二連の石段。城壁通りの上はアーチで跨ぐ。
+ public static float Start(int i)=>192.65f+i*.27f+(i>=24?1.04f:0);
+ public static float Rise(int i)=>8.1f+(H-8.1f)*i/48;
+ static void Stairs(Transform root){
+  var p=new Pavement("RampartStairs");
+  const float z=326.52f;
+  for(int i=0;i<48;i++){
+   float l=Start(i),r=l+.27f,h=Rise(i+1),x=l+.135f;
+   float bottom=i<31?8.085f:h-.58f;
+   p.Rect(i%4==0?2:1,x,z, .27f,1.86f,h,h-.185f,.009f);
+   p.Rect(2,x,z,.27f,1.77f,h-.17f,bottom,0);
+   if(i<31&&h-bottom>.48f)p.Collision(x,(h+bottom-.42f)*.5f,z,.27f,h-bottom-.42f,1.78f);
+   foreach(int s in new[]{-1,1}){
+    float side=z+s*.851f;
+    if(i%6==0)Post(p,new Vector3(x,h,side));
+
+   }
+  }
+  p.Ramp(Start(0),Rise(0),Rise(24)-Rise(0),z);
+  p.Ramp(Start(24),Rise(24),Rise(48)-Rise(24),z);
+  float land=Start(24)-.52f;
+  p.Rect(0,land,z,1.04f,1.84f,Rise(24),8.085f);
+  p.Collision(land,(Rise(24)+8.1f)/2,z,1.04f,Rise(24)-8.1f,1.84f);
+  foreach(float sign in new[]{-1,1}){
+   float side=z+sign*.851f;
+   var a=new Vector3(Start(0),8.2f,side);
+   var b=new Vector3(land-.52f,Rise(24)+.07f,side);
+   var c=b+Vector3.right*1.04f;
+   var d=new Vector3(Start(48),H+.07f,side);
+   Rail(p,a,b);Rail(p,b,c);Rail(p,c,d);Post(p,d);
+   p.Collision(land,Rise(24)+.4f,side,1.04f,.8f,.13f);
+  }
+  // 拱石を一つずつ積み、アーチ下の通りに高さを残す。
+  const float center=204.25f;
+  float intrados(float x)=>10.52f+Mathf.Sqrt(Mathf.Max(0,2.29f*2.29f-(x-center)*(x-center)));
+  for(int i=0;i<17;i++){
+   float l=Start(31+i),r=l+.27f,h=Rise(32+i)-.55f;
+   float a=Mathf.Min(h-.06f,intrados(l)),b=Mathf.Min(h-.06f,intrados(r));
+   p.Wedge(l,r,z,a,b,h);
+   p.Collision(l+.135f,(h+Mathf.Min(a,b))/2,z,.27f,h-Mathf.Min(a,b),1.70f);
+  }
+  p.Rect(2,206.32f,z,.64f,1.78f,11.96f,8.09f);
+  p.Collision(206.32f,10.03f,z,.64f,3.86f,1.78f);
+  p.Build(root,new Vector3(200,8.1f,z),0);
+ }
+ static void Signals(Transform root){
+  var p=new Pavement("WatchFlags");
+  for(int j=0;j<towers.Length;j++){
+   var c=V(towers[j],j==3?21.19f:21.43f);
+   Beam(p,5,c-Vector3.up*.3f,c+Vector3.up*5.38f,.12f,.12f);
+   Beam(p,7,c+Vector3.up*5.28f,c+Vector3.up*5.52f,.21f,.21f);
+   for(int i=0;i<12;i++){
+    Vector3 Pt(float k,float h)=>c+new Vector3(.22f*Mathf.Sin(.64f*k),5.12f-h-.017f*k,k*.244f);
+    void Cloth(int m,float top,float bottom){
+     var a=Pt(i,top);var b=Pt(i+1,top);var d=Pt(i,bottom);var e=Pt(i+1,bottom);
+     FaceBoth(m,a,b,e,d);}
+    Cloth(7,0,.09f);Cloth(i==3||i==4?7:6,.09f,1.28f);Cloth(7,1.28f,1.37f);
+    
+   }
+   // 街側に張り出した旗竿から、裾の尖った日輪旗を下げる。
+   var v=c+new Vector3(-5.06f,-.65f,0);
+   Beam(p,5,v-Vector3.forward*1.07f,v+Vector3.forward*1.07f,.085f,.085f);
+   foreach(int s in new[]{-1,1}){
+    var q=v+Vector3.forward*(s*.79f);
+    Beam(p,5,q,q+Vector3.right*1.27f,.072f,.072f);
+    Beam(p,7,q,q-Vector3.up*.31f,.14f,.14f);
+   }
+   Vector3 At(float z,float y,float off=0)=>v+new Vector3(-off,-y,z);
+   for(int i=-9;i<9;i++){
+    float z=i*.1f,t=z+.1f;float L(float a)=>2.97f-.73f*Mathf.Abs(a);
+    FaceBoth(i==-9||i==8?7:6,At(z,.19f),At(t,.19f),At(t,L(t)),At(z,L(z)));
+    FaceBoth(7,At(z,L(z)),At(t,L(t)),At(t,L(t)+.10f),At(z,L(z)+.10f));
+   }
+   Vector3 Ray(int i,float r)=>At(Mathf.Sin(i*Mathf.PI/8)*r,1.42f+Mathf.Cos(i*Mathf.PI/8)*r,.013f);
+   for(int i=0;i<16;i++){
+    var a=Ray(0,0);var b=Ray(i,i%2==0?.63f:.285f);var d=Ray(i+1,i%2==1?.63f:.285f);
+    p.Face(7,a,b,d);p.Face(7,a,d,b);}
+  }
+  void FaceBoth(int m,params Vector3[] v){p.Face(m,v);p.Face(m,v.Reverse().ToArray());}
+  p.Build(root,new Vector3(210,20,320),0);
+ }
+ public static void Lay(Transform root){
+  var list=Enumerable.Range(0,5).Select(i=>AssetDatabase.LoadAssetAtPath<Material>(D+"Materials/BridgeMarketStone"+i+".mat")).ToList();
+  list.Add(AssetDatabase.LoadAssetAtPath<Material>(D+"Materials/Promenade263D46.mat"));
+  foreach(string hex in new[]{"105586","F9BC45"}){
+   string path=D+"Materials/Watch"+hex+".mat";
+   var mat=AssetDatabase.LoadAssetAtPath<Material>(path);
+   if(!mat){
+    mat=new Material(list[1]);ColorUtility.TryParseHtmlString("#"+hex,out var color);
+    mat.SetColor("_BaseColor",color);mat.SetColor("_Color",color);
+    AssetDatabase.CreateAsset(mat,path);}
+   list.Add(mat);}
+  mats=list.ToArray();Walk(root);Stairs(root);Signals(root);
+ }
+ // 初回生成用。元のシーンを開いていない Unity 作業コピーでのみ実行。
+ public static void Run(){
+  var scene=EditorSceneManager.OpenScene(S);
+  var root=GameObject.Find("MarketRelay/WallPatrol").transform;
+  foreach(string key in new[]{"BridgeMarketRampartWalk","BridgeMarketRampartStairs","BridgeMarketWatchFlags"})
+   if(root.Find(key)||File.Exists(D+"Models/"+key+".asset")||File.Exists(D+"Prefabs/"+key+".prefab"))throw new Exception(key);
+  Directory.CreateDirectory("Models");
+  Lay(root);
+  AssetDatabase.SaveAssets();
+  EditorSceneManager.SaveScene(scene);
+ }
+}
+

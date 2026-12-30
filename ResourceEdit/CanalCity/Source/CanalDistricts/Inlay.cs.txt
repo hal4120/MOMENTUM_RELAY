@@ -1,0 +1,74 @@
+using UnityEngine;
+using UnityEditor;
+using System.Linq;
+using System.IO;
+using System.Globalization;
+using System.Collections.Generic;
+public static partial class WallSetup {
+ static float N(string text)=>float.Parse(text,CultureInfo.InvariantCulture);
+ // 地区ごとに床をまとめる。路地と踊り場は既存の地面判定のままにする。
+ public static void Inlay(Transform root){
+  var routes=File.ReadAllLines("paths.tsv").Select(s=>s.Split('\t')).ToList();
+  var sites=File.ReadAllLines("places.tsv").Select(s=>s.Split('\t')).ToList();
+  foreach(Transform group in root){
+   string area=group.name;
+   var art=new Pavement("StreetInlay"+area);
+   var used=new List<Bounds>();var pivot=Vector3.zero;
+   bool port=area.Contains("Port")||area.Contains("Harbour")||area.Contains("Lock")||area.Contains("Customs");
+   bool market=area.Contains("Market")||area.Contains("Orchard")||area.Contains("Garden");
+   int tint=port?19:market?13:area.Contains("Dyers")?18:3;
+   void Tile(int m,params Vector3[] pts){
+    if(Vector3.Cross(pts[1]-pts[0],pts[2]-pts[0]).y<0)System.Array.Reverse(pts);art.Face(m,pts);}
+   foreach(var row in routes.Where(v=>v[0]==area)){
+    int i=int.Parse(row[1]),z=int.Parse(row[2]),s=i>0?1:-1;
+    float y=N(row[3]),a=N(row[4]),b=N(row[5]),width=N(row[6]);
+    if(pivot==Vector3.zero)pivot=new Vector3(a,y,z);
+    Vector3 V(float x,float t,float h)=>new Vector3(Mathf.Lerp(a,b,t)+s*x,y+h,z+t);
+    void Strip(float l,float r,float lo,float hi,int m,float h)=>Tile(m,V(l,lo,h),V(l,hi,h),V(r,hi,h),V(r,lo,h));
+    Strip(.3f,.3f+width,0,1,0,.036f);
+    foreach(float x in new[]{.3f,width+.113f}){
+     Strip(x,x+.187f,.006f,.994f,z%4==0?2:1,.046f);
+     Strip(x+.072f,x+.112f,.006f,.994f,tint,.052f);}
+    if((z+3*i)%11==0){
+     float c=.3f+width/2;
+     Vector3 Pt(int k,float r,float h)=>V(c+r*Mathf.Cos(k*Mathf.PI/8),.5f+r*Mathf.Sin(k*Mathf.PI/8),h);
+     for(int k=0;k<16;k++){
+      Tile(k%2==0?1:tint,Pt(k,.37f,.044f),Pt(k+1,.37f,.044f),Pt(k+1,.46f,.044f),Pt(k,.46f,.044f));
+      Tile(k%2==0?tint:2,Pt(0,0,.046f),Pt(k,k%2==0?.33f:.16f,.046f),Pt(k+1,k%2==0?.16f:.33f,.046f));}}
+   }
+   foreach(var row in sites.Where(v=>v[0]==area)){
+    var name=row[1];var o=new Vector3(N(row[2]),N(row[3]),N(row[4]));
+    int id=int.Parse(row[7]);
+    bool home=id==68||id==70||id>=72&&id<=76&&id!=75;
+    bool shop=new[]{"NetMender","GardenHerbs","CitrusSeller","DyersStall","QuayFreight","Wheelwright"}.Contains(name);
+    bool arbor=name=="VineLoggia";
+    if(!home&&!shop&&!arbor&&name!="LionSpring")continue;
+    if(pivot==Vector3.zero)pivot=o;
+    var q=Quaternion.Euler(0,N(row[5]),0);
+    float depth=N(row[6])*(id==72?.216f:id==68||id==76?.247f:.395f);
+    Vector3 At(float x,float z,float h)=>o+q*new Vector3(x,h,z);
+    if(name=="LionSpring"){
+     Vector3 Pt(int k,float r,float h)=>At(Mathf.Cos(k*Mathf.PI/16)*r,Mathf.Sin(k*Mathf.PI/16)*r,h);
+     for(int k=0;k<32;k++){
+      Tile(0,Pt(k,1.89f,.04f),Pt(k+1,1.89f,.04f),Pt(k+1,2.94f,.04f),Pt(k,2.94f,.04f));
+      Tile(k%2==0?tint:1,Pt(k,2.67f,.052f),Pt(k+1,2.67f,.052f),Pt(k+1,2.92f,.052f),Pt(k,2.92f,.052f));}
+     continue;}
+    float l=arbor?-2.5f:home?depth-.12f:-.79f,r=arbor?2.5f:home?depth+2.21f:2.27f,w=arbor?1.87f:home?.94f:1.87f;
+    var bounds=new Bounds(At(0,l,0),Vector3.zero);bounds.Encapsulate(At(w,r,.1f));bounds.Encapsulate(At(-w,l,0));
+    if(used.Any(b=>b.Intersects(bounds)))continue;
+    used.Add(bounds);
+    void Quad(float x,float X,float z,float Z,int m,float h)=>Tile(m,At(x,z,h),At(x,Z,h),At(X,Z,h),At(X,z,h));
+    Quad(-w,w,l,r,0,.042f);
+    foreach(float x in new[]{-w,w-.14f}){
+     Quad(x,x+.14f,l,r,1,.056f);
+     Quad(x+.05f,x+.09f,l,r,tint,.061f);}
+    int count=home?5:9;
+    for(int k=0;k<count;k++){
+     float a=Mathf.Lerp(-w,w,(float)k/count),b=Mathf.Lerp(-w,w,(float)(k+1)/count);
+     Quad(a+.004f,b-.004f,r-.17f,r,k%2==0?2:1,.066f);}
+   }
+   if(pivot!=Vector3.zero)art.Build(group,pivot,0);
+  }
+  AssetDatabase.SaveAssets();
+ }
+}

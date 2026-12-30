@@ -1,0 +1,13 @@
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using System.IO;
+public static partial class Districts{
+ const string S="Assets/Maps/CanalBend.unity";
+ public static void Scan(){
+ EditorSceneManager.OpenScene(S);
+ using var f=new StreamWriter("bounds.tsv");
+ foreach(var r in Object.FindObjectsByType<MeshRenderer>(FindObjectsSortMode.None)){
+ var b=r.bounds;var t=r.transform;string n=t.name;
+ while(t.parent!=null){t=t.parent;n=t.name+"/"+n;}
+ f.WriteLine($"{n}\t{b.min.x:F2}\t{b.min.y:F2}\t{b.min.z:F2}\t{b.max.x:F2}\t{b.max.y:F2}\t{b.max.z:F2}");}
+ }}

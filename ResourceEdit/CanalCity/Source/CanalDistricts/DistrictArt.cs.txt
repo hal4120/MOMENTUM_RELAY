@@ -1,0 +1,254 @@
+using UnityEngine;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using System.Linq;
+using System.IO;
+using System.Collections.Generic;
+
+// WallSetup.cs と組み合わせて作業コピーで実行。区画名、位置、向きは生成後のシーンを正本とする。
+public static partial class WallSetup {
+ static Pavement art;
+ static Transform sample;
+ static System.Random random;
+ static float Rand(float a,float b)=>Mathf.Lerp(a,b,(float)random.NextDouble());
+ static void Block(int mat,float x,float y,float z,float w,float h,float d){
+  Beam(art,mat,new Vector3(x,y-h/2,z),new Vector3(x,y+h/2,z),w,d);}
+ static void Bar(int mat,float x,float y,float z,float X,float Y,float Z,float width){
+  Beam(art,mat,new Vector3(x,y,z),new Vector3(X,Y,Z),width,width);}
+ static void Lathe(int m,float x,float y,float z,float r,float R,float h,int n=10){
+  Vector3 Pt(int i,float a,float b)=>new Vector3(x+a*Mathf.Cos(2*Mathf.PI*i/n),y+b,z+a*Mathf.Sin(2*Mathf.PI*i/n));
+  for(int i=0;i<n;i++){
+   var a=Pt(i,r,0);var b=Pt(i+1,r,0);var c=Pt(i+1,R,h);var e=Pt(i,R,h);
+   art.Face(m,a,e,c,b);if(R>0)art.Face(m,Pt(0,0,h),c,e);}
+ }
+ static void Bud(int m,float x,float y,float z,float r){
+  var c=new Vector3(x,y,z);float a=Rand(0,6);
+  Vector3 V(int i)=>c+new Vector3(Mathf.Cos(a+1.5708f*i),0,Mathf.Sin(a+1.5708f*i))*r;
+  for(int i=0;i<4;i++){art.Face(m,c+Vector3.up*r,V(i+1),V(i));art.Face(m,c-Vector3.up*r,V(i),V(i+1));}}
+ static void Pot(float x,float y,float z,float s,int color){
+  Lathe(13,x,y,z,.135f*s,.22f*s,.32f*s);Lathe(14,x,y+.30f*s,z,.24f*s,.235f*s,.075f*s);
+  for(int i=0;i<16;i++){
+   float a=i*2.4f,b=x+Mathf.Cos(a)*s*.18f,c=z+Mathf.Sin(a)*s*.18f;
+   Bud(7+i%2,b,y+Rand(.4f,.54f)*s,c,.135f*s);
+   Bud(i%4==1?12:color,b,y+Rand(.54f,.7f)*s,c,.079f*s);}
+ }
+ static void StartArt(string n){art=new Pavement(n);random=new System.Random(275);}
+ static void Bake(){art.Build(sample,Vector3.zero,0);}
+ static void Crate(float x,float y,float z,float w,int color){
+  Block(15,x,y+.205f,z,w,.41f,.62f);
+  foreach(int s in new[]{-1,1}){
+   for(int i=0;i<3;i++)Block(16,x,y+.08f+i*.135f,z+s*.315f,w,.11f,.038f);
+   foreach(int side in new[]{-1,1})Block(16,x+side*(w/2-.032f),y+.21f,z+s*.334f,.066f,.44f,.068f);
+   if(color<0)Bar(16,x-.42f*w,y+.06f,z+s*.35f,x+.42f*w,y+.36f,z+s*.35f,.058f);}
+  if(color<0){Block(16,x,y+.426f,z,w,.039f,.62f);return;}
+  for(int i=0;i<5;i++)for(int k=0;k<3;k++)
+   Bud(color,x+w*(i-2)*.178f,y+Rand(.43f,.514f),z+(k-1)*.18f,.106f);
+ }
+ static void Canopy(int color,float w,float depth){
+  // 前縁は丸いスカラップ。中央は布の重みでわずかに下げる。
+  for(int i=0;i<11;i++){
+   float u=w/11,x=-w/2+i*u;
+   Vector3 Pt(float t,float f)=>new Vector3(x+u*t,2.99f-.41f*f-.14f*Mathf.Sin(Mathf.PI*f),depth*(f-.5f));
+   int m=i%2==0?color:12;
+   for(int k=0;k<5;k++){
+    float a=k*.2f,b=a+.2f;var q=new[]{Pt(0,a),Pt(0,b),Pt(1,b),Pt(1,a)};
+    art.Face(m,q);art.Face(m,q.Reverse().ToArray());}
+   for(int j=0;j<6;j++){
+    float a=j/6f,b=(j+1)/6f;
+    Vector3 End(float t)=>Pt(t,1)-Vector3.up*(.105f+u*.38f*Mathf.Sin(Mathf.PI*t));
+    var q=new[]{Pt(a,1),End(a),End(b),Pt(b,1)};
+    art.Face(m,q);art.Face(m,q.Reverse().ToArray());}
+  }
+  foreach(int sign in new[]{-1,1}){
+   float z=sign*(depth*.5f-.16f),h=sign>0?2.52f:2.89f;
+   Block(15,0,h,z,w-.16f,.105f,.12f);
+   foreach(int end in new[]{-1,1}){
+    float x=end*(w*.5f-.21f);Block(15,x,h/2,z,.11f,h,.11f);
+    Block(1,x,.16f,z,.225f,.32f,.225f);Block(11,x,h-.25f,z,.136f,.06f,.136f);
+    Bar(16,x,h-.52f,z,x-end*.49f,h,z,.073f);}}
+ }
+ static void Shop(int type){
+  StartArt(new[]{"CitrusSeller","DyersStall","NetMender","GardenHerbs"}[type]);
+  Canopy(new[]{17,18,19,20}[type],3.76f,2.48f);
+  Block(15,0,.395f,.31f,2.78f,.79f,.85f);
+  for(int k=0;k<12;k++)Block(k%3==0?15:16,(k-5.5f)*.225f,.408f,.747f,.214f,.72f,.03f);
+  Block(16,0,.811f,.31f,2.94f,.098f,.986f);
+  if(type==0){for(int i=-1;i<=1;i++)Crate(.906f*i,.86f,.34f,.85f,new[]{21,22,8}[i+1]);}
+  if(type==1){
+   for(int i=-2;i<=2;i++)for(int j=0;j<3;j++){
+    int m=new[]{18,19,11,12,9}[(i+2+j)%5];
+    Block(m,.51f*i,.934f+.133f*j,.34f,.474f,.132f,.71f);
+    Block(12,.51f*i,.935f+.133f*j,.703f,.062f,.106f,.015f);}
+   Bar(15,-1.6f,2.42f,-.87f,1.6f,2.42f,-.87f,.055f);
+   for(int i=-2;i<=2;i++)Block(i%2==0?18:12,i*.59f,1.786f,-.88f,.56f,1.27f,.032f);}
+  if(type==2){
+   Crate(-.87f,.86f,.32f,.84f,-1);
+   for(int i=0;i<9;i++){
+    float x=-.4f+i*.205f;
+    Bar(23,x,.96f,0,x+.1f,.96f,.53f,.139f);
+    Bud(5,x+.055f,1.016f,.493f,.023f);
+    art.Face(19,new Vector3(x,.966f,.06f),new Vector3(x+.1f,.974f,-.14f),new Vector3(x-.1f,.974f,-.14f));}
+   for(int i=0;i<=12;i++){
+    float x=i*.23f-1.38f;Bar(16,x,1.29f,-.97f,x,2.56f,-.97f,.015f);}
+   for(int j=0;j<8;j++)Bar(16,-1.38f,1.32f+j*.171f,-.97f,1.38f,1.32f+j*.171f,-.97f,.013f);}
+  if(type==3)for(int i=-2;i<=2;i++)Pot(.538f*i,.86f,.31f,i%2==0?1.22f:.83f,i%2==0?9:10);
+  Pot(-1.59f,0,1.24f,1.15f,type==0?11:9);
+  art.Collision(0,.67f,0,3.6f,1.34f,2.18f);art.Collision(0,2.68f,0,3.74f,.54f,2.45f);
+  art.Collision(-1.59f,.29f,1.24f,.5f,.58f,.49f);Bake();
+ }
+ static void Arbor(){
+  StartArt("VineLoggia");
+  // 葡萄棚と両脇の石ベンチ。中央は通り抜けられる。
+  foreach(int s in new[]{-1,1}){
+   float x=s*1.87f;
+   foreach(int t in new[]{-1,1}){
+    float z=t*1.51f;
+    Block(1,x,.245f,z,.52f,.49f,.52f);
+    Lathe(1,x,.49f,z,.195f,.166f,2.38f,12);
+    Block(2,x,2.8f,z,.46f,.2f,.46f);Block(1,x,2.96f,z,.58f,.16f,.58f);
+    Pot(x,0,z*1.39f,1.46f,s==1?9:10);
+    art.Collision(x,1.51f,z,.484f,3.02f,.56f);
+    art.Collision(x,.33f,z*1.39f,.61f,.66f,.64f);
+    Block(1,x*.9f,.196f,t*.68f,.41f,.39f,.28f);}
+   Block(1,x*.9f,.454f,0,.58f,.14f,2.09f);art.Collision(x*.9f,.263f,0,.58f,.526f,2.09f);
+   Block(15,x,3.08f,0,.216f,.19f,3.97f);}
+  for(int i=-5;i<=5;i++){
+   float z=i*.37f;Block(16,0,3.24f,z,4.54f,.155f,.136f);
+   for(int k=-5;k<=5;k++){
+    if(Mathf.Abs(k)<3&&random.Next(4)==0)continue;
+    float x=k*.42f;
+    Bud(random.Next(6,9),x,3.46f,z,Rand(.35f,.55f));
+    if(random.Next(4)==0)Bud(9,x,3.85f,z,.165f);
+    if(Mathf.Abs(k)==5){
+     for(int j=0;j<random.Next(2,6);j++){
+      Bud(7,x,3.29f-j*.21f,z,.27f);Bud(9,x+Mathf.Sign(k)*.18f,3.2f-j*.21f,z,.116f);}}}}
+  art.Collision(0,3.31f,0,4.56f,.5f,3.93f);Bake();
+ }
+ static void Cargo(bool mill){
+  StartArt(mill?"Wheelwright":"QuayFreight");
+  for(int k=-2;k<=2;k++)Block(15,0,.06f,k*.315f,3.1f,.12f,.30f);
+  if(mill){
+   for(int i=-1;i<=1;i++){
+    float x=i*.72f-.44f;
+    Block(15,x,.65f,.1f,.22f,1.09f,.89f);Block(16,x,1.21f,.1f,.27f,.14f,1.18f);}
+   Block(16,-.44f,1.32f,.07f,2.16f,.115f,1.16f);
+   for(int i=0;i<18;i++){
+    Vector3 Ring(int k,float r)=>new Vector3(-.58f+Mathf.Cos(k*Mathf.PI/9)*r,1.19f+Mathf.Sin(k*Mathf.PI/9)*r,-.52f);
+    Beam(art,15,Ring(i,.96f),Ring(i+1,.96f),.118f,.12f);
+    Beam(art,11,Ring(i,.88f),Ring(i+1,.88f),.044f,.06f);
+    if(i%2==0)Beam(art,16,Ring(i,0),Ring(i,.96f),.086f,.093f);}
+   Bar(5,-.58f,1.19f,-.71f,-.58f,1.19f,-.28f,.25f);
+   for(int i=0;i<4;i++)Bar(5,-.75f,1.43f,.01f+i*.12f,.23f,1.43f,.01f+i*.12f,.083f);
+   Crate(1,.12f,.11f,.83f,-1);
+  }else{
+   for(int k=0;k<2;k++)for(int i=0;i<2;i++)Crate(-1+i,.12f,k*.72f-.36f,.94f,-1);
+   Crate(-.69f,.57f,.12f,1.05f,-1);Crate(-.91f,1.02f,.12f,.79f,-1);
+   for(int k=0;k<2;k++){
+    float z=k*.75f-.39f;
+    Lathe(16,1,.12f,z,.31f,.37f,.45f);Lathe(15,1,.57f,z,.37f,.31f,.45f);
+    foreach(float h in new[]{.22f,.57f,.91f})Lathe(5,1,h,z,.375f,.375f,.054f);}
+  }
+  art.Collision(-.46f,mill?1.08f:.72f,0,2.12f,mill?2.16f:1.44f,1.51f);
+  art.Collision(1,.51f,0,1.01f,1.02f,1.54f);Bake();
+ }
+ static void Border(){
+  StartArt("FlowerSeat");
+  Block(2,0,.18f,0,2.45f,.36f,.63f);Block(1,0,.439f,0,2.55f,.158f,.76f);
+  foreach(int s in new[]{-1,1})Pot(s*.99f,.518f,0,1.14f,s==1?10:9);
+  art.Collision(0,.259f,0,2.55f,.518f,.76f);
+  foreach(int s in new[]{-1,1})art.Collision(s*.99f,.76f,0,.48f,.49f,.49f);
+  Bake();
+ }
+ static void Fountain(){
+  StartArt("LionSpring");
+  // 切石の水盤、青いタイルと四方の吐水口。
+  Vector2 Pt(int i,float r)=>new Vector2(Mathf.Cos(i*Mathf.PI/8),Mathf.Sin(i*Mathf.PI/8))*r;
+  for(int i=0;i<16;i++){
+   void Rim(float a,float b,int m,float y,float low)=>art.Slab(m,y,low,new[]{Pt(i,a),Pt(i+1,a),Pt(i+1,b),Pt(i,b)},.01f);
+   Rim(1.64f,1.93f,i%2==0?1:2,.084f,0);Rim(1.19f,1.46f,1,.54f,0);Rim(1.12f,1.53f,2,.638f,.54f);
+   Rim(1.07f,1.12f,i%2==0?19:12,.56f,.46f);}
+  Lathe(0,0,0,0,1.66f,1.66f,.067f,16);
+  Lathe(23,0,.068f,0,1.19f,1.19f,.39f,16);
+  Lathe(1,0,.455f,0,.46f,.31f,.77f);Lathe(2,0,1.22f,0,.31f,.6f,.19f);
+  Lathe(1,0,1.41f,0,.6f,.6f,.12f);Lathe(19,0,1.53f,0,.56f,.56f,.03f);
+  Lathe(1,0,1.56f,0,.155f,.12f,.54f);Bud(11,0,2.22f,0,.22f);
+  for(int i=0;i<16;i+=4){
+   var a=Pt(i,1);Vector3 V(float r,float h)=>new Vector3(a.x*r,h,a.y*r);
+   Beam(art,11,V(.38f,1.38f),V(.68f,1.38f),.096f,.096f);
+   for(int k=0;k<8;k++){
+    Vector3 Jet(float t)=>V(.68f+.29f*t,1.37f-.92f*t*t);
+    Beam(art,23,Jet(k/8f),Jet((k+1)/8f),.038f,.04f);}}
+  art.Collision(0,.319f,0,2.87f,.638f,1.95f);art.Collision(0,.319f,0,1.95f,.638f,2.87f);
+  art.Collision(0,1.35f,0,.86f,1.6f,.86f);Bake();
+ }
+ static void Balustrade(){
+  StartArt("FlowerRail");
+  foreach(int s in new[]{-1,1}){
+   float x=2.18f*s;
+   Block(1,x,.47f,0,.34f,.94f,.34f);Block(2,x,.13f,0,.45f,.26f,.45f);Block(1,x,.96f,0,.46f,.15f,.46f);}
+  for(int i=-10;i<=10;i++)Block(5,i*.19f,.52f,0,.031f,.67f,.031f);
+  foreach(float y in new[]{.19f,.87f})Block(5,0,y,0,4.46f,.063f,.085f);
+  Block(13,0,.55f,-.14f,1.65f,.28f,.42f);
+  for(int i=-5;i<=5;i++){
+   float x=i*.145f;
+   for(int j=0;j<3+(5-Mathf.Abs(i))*1.7;j++){
+    Bud(6+random.Next(3),x,.72f-j*.145f,-.49f,.21f-j*.007f);
+    if(random.Next(3)!=0)Bud(i>1?10:9,x,.79f-j*.145f,-.61f,.101f);}
+   Bud(8,x,.79f,-.18f,.243f);Bud(9,x,.97f,-.16f,.11f);}
+  art.Collision(0,.47f,0,4.76f,.94f,.35f);Bake();
+ }
+ static void StreetTools(){
+  StartArt("FishBaskets");
+  for(int i=-1;i<=1;i+=2){
+   float x=i*.4f;
+   Lathe(16,x,0,0,.28f,.395f,.43f);
+   for(int j=0;j<4;j++)Lathe(15,x,.09f+j*.1f,0,.31f+j*.027f,.319f+j*.027f,.024f);
+   for(int j=0;j<5;j++){
+    float a=x+(j-2)*.12f;
+    Bar(23,a,.45f,-.21f,a,.57f,.22f,.115f);
+    Bud(5,a,.63f,.205f,.019f);
+    Bar(19,a,.45f,-.19f,a-.059f,.52f,-.29f,.05f);
+    Bar(19,a,.45f,-.19f,a+.059f,.52f,-.29f,.05f);}}
+  art.Collision(0,.28f,0,1.54f,.56f,.75f);Bake();
+  StartArt("OrangeTrays");
+  Crate(-.424f,0,0,.81f,-1);Crate(-.424f,.46f,0,.81f,21);Crate(.434f,0,0,.81f,22);
+  art.Collision(-.424f,.47f,0,.81f,.94f,.68f);art.Collision(.434f,.27f,0,.81f,.54f,.68f);Bake();
+  StartArt("FlowerUrns");
+  Pot(-.4f,0,0,.97f,10);Pot(.27f,0,0,1.48f,9);
+  art.Collision(0,.35f,0,1.28f,.7f,.59f);Bake();
+  StartArt("DryingFrame");
+  foreach(float x in new[]{-1.21f,1.21f}){
+   Block(2,x,.185f,0,.28f,.37f,.39f);Block(15,x,1.18f,0,.105f,2.36f,.13f);
+   Lathe(11,x,2.36f,0,.108f,.04f,.123f);}
+  Bar(16,-1.29f,2.21f,0,1.29f,2.21f,0,.093f);
+  for(int i=-1;i<=1;i++){
+   float x=.695f*i,h=1.47f-.26f*i;
+   int m=i==0?12:i<0?19:18;
+   for(int k=0;k<7;k++){
+    float d=.045f*Mathf.Sin(k*1.5f);
+    Block(m,x+(k-3)*.09f,2.205f-h/2,d,.095f,h,.045f);
+    Block(i==0?18:12,x+(k-3)*.09f,2.34f-h,d,.095f,.065f,.056f);}
+   foreach(int s in new[]{-1,1})Block(16,x+s*.24f,2.2f,.058f,.044f,.19f,.048f);}
+  art.Collision(0,1.19f,0,2.54f,2.38f,.26f);Bake();
+ }
+ public static void Begin(){Art();UnityEngine.Object.DestroyImmediate(sample.gameObject);Districts.Place();} public static void Art(){
+  Directory.CreateDirectory("Models");sample=new GameObject("Samples").transform;
+  var list=Enumerable.Range(0,5).Select(i=>AssetDatabase.LoadAssetAtPath<Material>(D+"Materials/BridgeMarketStone"+i+".mat")).ToList();
+  foreach(var hex in new[]{"263D46","2C5B32","669233","A5BD45","CC3273","F5719F","FFCF43","FFF2D1","B05536","E08046","69412D","AB7045","D54D35","385BA0","197E85","689348","F8991A","D53228","6AB5BD"}){
+   string path=D+"Materials/Promenade"+hex+".mat";
+   var mat=AssetDatabase.LoadAssetAtPath<Material>(path);
+   if(!mat){
+    path=D+"Materials/District"+hex+".mat";mat=AssetDatabase.LoadAssetAtPath<Material>(path);
+    if(!mat){mat=new Material(list[1]);ColorUtility.TryParseHtmlString("#"+hex,out var color);
+     mat.SetColor("_BaseColor",color);mat.SetColor("_Color",color);AssetDatabase.CreateAsset(mat,path);}}
+   list.Add(mat);}
+  mats=list.ToArray();
+  for(int i=0;i<4;i++)Shop(i);
+  Arbor();Cargo(false);Cargo(true);Border();Fountain();Balustrade();StreetTools();
+  
+  AssetDatabase.SaveAssets();
+  foreach(var r in sample.GetComponentsInChildren<MeshRenderer>())Debug.Log("ART "+r.name+" "+r.bounds.min+" "+r.bounds.max);
+ }
+}
+
+

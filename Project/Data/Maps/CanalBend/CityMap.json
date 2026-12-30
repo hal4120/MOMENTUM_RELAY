@@ -41405,75 +41405,6 @@
         },
         {
             "name": "Visual",
-            "hierarchyPath": "15_UpperCanal/Terraces/UpperLot_37/CanalBlueCottage/Visual",
-            "modelId": "mesh_0076.x",
-            "modelFile": "Models/mesh_0076.x",
-            "meshName": "Mesh_0",
-            "position": [
-                133.99862670898438,
-                3.62145733833313,
-                354.99884033203127
-            ],
-            "rotation": [
-                -0.49119770526885989,
-                -0.5086500644683838,
-                -0.5086500644683838,
-                0.49119770526885989
-            ],
-            "scale": [
-                380.45074462890627,
-                380.4508056640625,
-                380.4508361816406
-            ]
-        },
-        {
-            "name": "PicketGardenOchre",
-            "hierarchyPath": "15_UpperCanal/Terraces/UpperLot_37/PicketGardenOchre",
-            "modelId": "mesh_0067.x",
-            "modelFile": "Models/mesh_0067.x",
-            "meshName": "PicketGardenOchreVisual",
-            "position": [
-                135.8188934326172,
-                0.0,
-                355.0635070800781
-            ],
-            "rotation": [
-                0.0,
-                0.6946584582328796,
-                0.0,
-                0.7193397283554077
-            ],
-            "scale": [
-                1.8799999952316285,
-                1.0,
-                1.4500000476837159
-            ]
-        },
-        {
-            "name": "Visual",
-            "hierarchyPath": "15_UpperCanal/Terraces/UpperLot_37/OrangeTree/Visual",
-            "modelId": "mesh_0061.x",
-            "modelFile": "Models/mesh_0061.x",
-            "meshName": "Mesh_0",
-            "position": [
-                130.73263549804688,
-                1.5967365503311158,
-                357.9815673828125
-            ],
-            "rotation": [
-                -0.49119770526885989,
-                -0.508650004863739,
-                -0.5086500644683838,
-                0.4911976158618927
-            ],
-            "scale": [
-                159.33946228027345,
-                200.64700317382813,
-                167.76614379882813
-            ]
-        },
-        {
-            "name": "Visual",
             "hierarchyPath": "15_UpperCanal/Terraces/UpperLot_38/VillageTrio/Visual",
             "modelId": "mesh_0066.x",
             "modelFile": "Models/mesh_0066.x",
@@ -47614,29 +47545,6 @@
             ]
         },
         {
-            "name": "Visual",
-            "hierarchyPath": "15_UpperCanal/Wharves/CanalFreightWarehouse/Visual",
-            "modelId": "mesh_0097.x",
-            "modelFile": "Models/mesh_0097.x",
-            "meshName": "Mesh_0",
-            "position": [
-                144.99497985839845,
-                2.115828275680542,
-                337.99945068359377
-            ],
-            "rotation": [
-                -0.5000000596046448,
-                -0.5000000596046448,
-                -0.5000000596046448,
-                0.5000000596046448
-            ],
-            "scale": [
-                543.0001220703125,
-                543.000244140625,
-                543.0001831054688
-            ]
-        },
-        {
             "name": "CaskBody",
             "hierarchyPath": "15_UpperCanal/Wharves/CanalCargoBarrels/CaskBody",
             "modelId": "mesh_0093.x",
@@ -48908,7 +48816,7 @@
             "modelFile": "Models/mesh_0061.x",
             "meshName": "Mesh_0",
             "position": [
-                136.11976623535157,
+                131.11976623535156,
                 1.9271215200424195,
                 343.99249267578127
             ],
@@ -56569,18 +56477,6 @@
             "meshFile": "CollisionMeshes/collision_0598.txt"
         },
         {
-            "name": "Collision",
-            "hierarchyPath": "15_UpperCanal/Terraces/UpperLot_37/CanalBlueCottage/Collision",
-            "type": "Mesh",
-            "meshFile": "CollisionMeshes/collision_0599.txt"
-        },
-        {
-            "name": "PicketGardenOchre",
-            "hierarchyPath": "15_UpperCanal/Terraces/UpperLot_37/PicketGardenOchre",
-            "type": "Mesh",
-            "meshFile": "CollisionMeshes/collision_0600.txt"
-        },
-        {
             "name": "PicketGardenOchre",
             "hierarchyPath": "15_UpperCanal/Terraces/UpperLot_38/PicketGardenOchre",
             "type": "Mesh",
@@ -56801,12 +56697,6 @@
             "hierarchyPath": "15_UpperCanal/Wharves/SlewingCrane/Turntable/Hoist/CraneHook/Collision",
             "type": "Mesh",
             "meshFile": "CollisionMeshes/collision_0637.txt"
-        },
-        {
-            "name": "Collision",
-            "hierarchyPath": "15_UpperCanal/Wharves/CanalFreightWarehouse/Collision",
-            "type": "Mesh",
-            "meshFile": "CollisionMeshes/collision_0638.txt"
         },
         {
             "name": "CaskBody",
@@ -59663,12 +59553,6 @@
             "hierarchyPath": "12_CoastalHills/CypressBed",
             "type": "Mesh",
             "meshFile": "CollisionMeshes/collision_1114.txt"
-        },
-        {
-            "name": "OrangeTree",
-            "hierarchyPath": "15_UpperCanal/Terraces/UpperLot_37/OrangeTree",
-            "type": "Mesh",
-            "meshFile": "CollisionMeshes/collision_1115.txt"
         },
         {
             "name": "HarbourBench",

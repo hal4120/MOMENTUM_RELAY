@@ -1,0 +1,78 @@
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using System.IO;
+using System.Linq;
+using System.Collections.Generic;
+using System.Globalization;
+public static partial class Districts {
+ const string D="Assets/Buildings/CanalCity/CanalWorks/QuayShops/";
+ static float Num(string s)=>float.Parse(s,CultureInfo.InvariantCulture);
+ static Dictionary<string,GameObject> sources=new();
+ static GameObject Source(string name,bool kit){
+  if(!sources.ContainsKey(name)){
+   var path=kit?D+"Prefabs/BridgeMarket"+name+".prefab":AssetDatabase.FindAssets(name+" t:Prefab").Select(AssetDatabase.GUIDToAssetPath).Single(p=>p.EndsWith("/"+name+".prefab"));
+   sources[name]=AssetDatabase.LoadAssetAtPath<GameObject>(path);
+   if(!sources[name])throw new System.Exception(path);}
+  return sources[name];}
+ public static void Place(){
+  var scene=EditorSceneManager.OpenScene(S);
+  var root=GameObject.Find("MarketRelay").transform;
+  if(root.Find("CanalDistricts"))throw new System.Exception("配置済み");
+  Transform Group(Transform parent,string name){
+   var t=parent.Find(name);if(t)return t;t=new GameObject(name).transform;t.SetParent(parent,false);return t;}
+  var g=Group(root,"CanalDistricts");
+  var rows=File.ReadAllLines("places.tsv");
+  foreach(string line in rows){
+   var a=line.Split('\t');string n=a[1];int id=int.Parse(a[7]);
+   var parent=Group(g,a[0]);var v=new Vector3(Num(a[2]),Num(a[3]),Num(a[4]));float h=Num(a[6]);
+   var t=((GameObject)PrefabUtility.InstantiatePrefab(Source(n,id==0),parent)).transform;
+   t.rotation=Quaternion.Euler(0,Num(a[5]),0);
+   var r=t.GetComponentsInChildren<MeshRenderer>().Single();
+   if(id==0){t.localScale=Vector3.one*h;t.position=v;}
+   else{
+    t.localScale=Vector3.one*(h/r.bounds.size.y);
+    var b=r.bounds;t.position+=v-new Vector3(b.center.x,b.min.y,b.center.z);
+    var part=t.gameObject.AddComponent<RelayPart>();
+    part.modelFile=$"Models/mesh_{id:D4}.x";part.visualPath=AnimationUtility.CalculateTransformPath(r.transform,t);
+    foreach(var c in t.GetComponentsInChildren<Collider>()){c.enabled=false;PrefabUtility.RecordPrefabInstancePropertyModifications(c);}
+    var col=t.gameObject.AddComponent<BoxCollider>();col.center=t.InverseTransformPoint(r.bounds.center);
+    var size=t.InverseTransformVector(r.bounds.size);
+    float k=id==61?.19f:id==34?.43f:id==71?.77f:id==59?.86f:id==75?.85f:.965f;
+    col.size=new Vector3(Mathf.Abs(size.x)*k,size.y,Mathf.Abs(size.z)*k);}
+   PrefabUtility.RecordPrefabInstancePropertyModifications(t);}
+  WallSetup.Inlay(g);Physics.SyncTransforms();
+  EditorSceneManager.SaveScene(scene);Check();
+ }
+ public static void Check(){
+  EditorSceneManager.OpenScene(S);Physics.SyncTransforms();
+  var root=GameObject.Find("MarketRelay").transform;
+  var g=root.Find("CanalDistricts");
+  using var audit=new StreamWriter("audit.tsv");
+  int index=0;
+  var rows=File.ReadAllLines("places.tsv");
+  var all=rows.Select(l=>l.Split('\t')).ToArray();
+  foreach(Transform group in g)foreach(Transform t in group){
+   var r=t.GetComponentInChildren<MeshRenderer>();var b=r.bounds;
+   if(t.name.StartsWith("BridgeMarketStreetInlay"))continue;
+   var row=all.Select((v,i)=>(v,i)).Where(e=>e.v[0]==group.name&&t.name.EndsWith(e.v[1])).OrderBy(e=>Mathf.Abs(Num(e.v[2])-t.position.x)+Mathf.Abs(Num(e.v[4])-t.position.z)).First();
+   int key=row.i;
+   var part=t.GetComponent<RelayPart>();
+   if(!part||r.sharedMaterials.Any(m=>!m)||!r.GetComponent<MeshFilter>().sharedMesh)throw new System.Exception(t.name);
+   foreach(var box in t.GetComponentsInChildren<BoxCollider>().Where(c=>c.enabled)){
+    var half=Vector3.Scale(box.size,box.transform.lossyScale)*.492f;
+    var center=box.transform.TransformPoint(box.center);
+    foreach(var c in Physics.OverlapBox(center,half,box.transform.rotation))
+     if(!c.transform.IsChildOf(t)&&c.bounds.max.y>Num(row.v[3])+.11f)
+      audit.WriteLine($"{key}\t{t.name}\t{t.position}\t{c.transform.parent?.name}/{c.name}\t{c.bounds.min}\t{c.bounds.max}");}
+   if(row.v[1]!="FlowerRail"){
+    var pos=new Vector3(Num(row.v[2]),Num(row.v[3]),Num(row.v[4]));
+    if(Mathf.Abs(b.min.y-pos.y)>.015f)audit.WriteLine($"{key}\t{t.name}\t{t.position}\tFloor {b.min.y}");
+    if(!Physics.Raycast(pos+Vector3.up*.09f,Vector3.down,.17f))audit.WriteLine($"{key}\t{t.name}\t{t.position}\tGround");}
+   index++;}
+  if(index!=rows.Length)throw new System.Exception("配置数不一致");
+  Debug.Log("PLACED "+index+" in "+g.childCount);
+  RelayCourseEditor.Export();
+ }
+}
+
