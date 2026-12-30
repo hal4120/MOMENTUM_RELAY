@@ -13,6 +13,7 @@ class GameScene : public SceneBase
 public:
 	GameScene();
     bool IsWakingKoma() const { return wake.active || greeting.active; }
+    static bool LessonRecording();
     static bool HdOpeningRequested();
     static bool BenchmarkRequested();
     static bool RideTestRequested();
@@ -58,6 +59,21 @@ private:
     unsigned long long lastBasicsTick = 0;
     static constexpr unsigned moveGoalMs = 1000, lookGoalMs = 600;
     int basicsDoneFrames = 0, dashFrames = 0;
+    struct Recording {
+        int frame=-1, full=-1, scaled=-1;
+        class CanalActor *deck=nullptr, *cart=nullptr, *lift=nullptr;
+    } recording;
+    void StageLesson(Player* player);
+    void SaveLessonFrame();
+    unsigned commutePages = 0;
+    unsigned pendingLesson = 0;
+    const char* commuteGoal = nullptr;
+    unsigned long long goalUntil = 0;
+    bool liftIntroduced = false;
+    int commuteTip = 0;
+    unsigned long long tipUntil = 0;
+    void DrawCommuteTip() const;
+    void CheckCommuteLesson(Player* player);
     int lesson = 0;
     bool liftExplained = false;
     unsigned boostAtLesson = 0;
@@ -92,7 +108,18 @@ private:
     void UpdateWake(Player* player);
     void PoseWake(Player* player);
     void DrawWake() const;
-    float waveTime = 0;
+    float waveTime = 0, immersion = 0;
+    struct Ripple { VECTOR origin; float age, power; };
+    struct Spray { VECTOR pos, velocity; float radius, surface; };
+    std::vector<Ripple> ripples;
+    std::vector<Spray> spray;
+    std::vector<VERTEX3D> sprayMesh;
+    int waveBuffer=-1;
+    unsigned spraySeed=17;
+    int wrists[2]={-1,-1}, stroke=-1;
+    float previousStroke=0, wakeDelay=0;
+    void UpdateWaterEffects(Player* player);
+    void DrawSpray();
     void UpdateKoma(const Vector3& center, const Vector3& forward);
     int faceBuffer = -1;
     int hdHero = -1, hdMotion = -1, hdTrack = -1;

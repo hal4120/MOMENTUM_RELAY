@@ -50,7 +50,7 @@ void Application::Init(void)
 
 	SetAlwaysRunFlag(false);
     for (int i = 1; i < __argc; ++i) {
-        if (std::strcmp(__argv[i], "--harbour-test") != 0) continue;
+        if (std::strcmp(__argv[i], "--harbour-test") != 0 && std::strcmp(__argv[i], "--record-lessons") != 0) continue;
         ChangeWindowMode(true);
         SetWindowVisibleFlag(FALSE);
         SetAlwaysRunFlag(TRUE);

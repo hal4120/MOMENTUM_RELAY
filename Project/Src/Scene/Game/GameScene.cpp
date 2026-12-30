@@ -1,4 +1,5 @@
 #include "GameScene.h"
+#include "CommuteLessonScene.h"
 #include "../../Common/WorkshopHud.h"
 #include "../../Object/Maps/CanalActor.h"
 
@@ -64,6 +65,7 @@ namespace {
         explicit MovingDeck(const CityMap::Platform& p) {
             SetColliderMobility(COLLIDER_MOBILITY::Movable);
             SetPos(p.center);
+            if (p.floating) trans.rotation = p.orientation;
             AddCollider(new BoxCollider(COLLIDER_TAG::Stage, p.size));
         }
         void Load() override {}
@@ -71,6 +73,12 @@ namespace {
 }
 
 GameScene::~GameScene() = default;
+
+bool GameScene::LessonRecording()
+{
+    for (int i=1;i<__argc;++i) if (!std::strcmp(__argv[i],"--record-lessons")) return true;
+    return false;
+}
 
 bool GameScene::RideTestRequested()
 {
@@ -151,11 +159,15 @@ void GameScene::SubPostLoad(void)
 	if (stage == Stage::CanalBend) {
         if (!map->LoadDrives(root + "/Drives.txt"))
             throw std::runtime_error("Invalid CanalBend motion data");
-        map->LoadMarketRelay(root + "/MarketRelay.txt");
+        if (std::ifstream(root + "/TutorialRoute.txt")) {
+            map->LoadTutorialRoute(root + "/TutorialRoute.txt");
+            map->LoadMarketRelay(root + "/TutorialMarket.txt");
+        } else map->LoadMarketRelay(root + "/MarketRelay.txt");
         map->AdvanceMotion(0);
         for (const auto& placement : map->Residents()) {
             auto* npc = CreateResident(placement.type,placement.feet,placement.yaw);
             if (!npc) throw std::runtime_error("Unknown NPC: " + placement.type);
+            for (const auto& point : placement.route) npc->AddWalkPoint(point.feet,point.yaw);
             AddActor(npc);
             residents.push_back(npc);
         }
@@ -166,6 +178,13 @@ void GameScene::SubPostLoad(void)
                 for (const auto& deck : map->Platforms())
                     if (deck.drive == i) platforms.push_back(actor);
             }
+    }
+    for (const auto& p : map->Platforms()) {
+        if (!p.floating) continue;
+        auto* deck = new MovingDeck(p);
+        deck->SetPos(p.center + map->PlatformOffset(p.drive));
+        platforms.push_back(deck);
+        AddActor(deck);
     }
     AddActor(new CityCollisionActor(*map));
 
@@ -222,6 +241,10 @@ namespace {
     constexpr float FarWidth = 27300.f;
     constexpr float ShadowWidth = 9600.0f; // 64 metres
     constexpr int SunTexture = 8, DaylightSlot = 5;
+    struct SwimWaves {
+        float x,z,y,count;
+        struct Ring { float x,z,age,power; } rings[16];
+    };
     struct DaylightParams {
         MATRIX sunVP;
         VECTOR toSun;
@@ -314,7 +337,8 @@ void GameScene::SubPostInit(void)
         ShaderResourceManager::GetIns().CreatePixelShader(PIXEL_SHADER_TYPE::Water);
         ShaderResourceManager::GetIns().CreatePixelShader(PIXEL_SHADER_TYPE::SunDepth);
         ShaderResourceManager::GetIns().CreatePixelShader(PIXEL_SHADER_TYPE::CameraDepth);
-        finishBuffer = CreateShaderConstantBuffer(32);
+        finishBuffer = CreateShaderConstantBuffer(48);
+        waveBuffer = CreateShaderConstantBuffer(sizeof(SwimWaves));
         for (int& screen : glow) screen = MakeScreen(App::SCREEN_SIZE_X/4,App::SCREEN_SIZE_Y/4,FALSE);
         opaqueCopy = MakeGraph(App::SCREEN_SIZE_X,App::SCREEN_SIZE_Y);
         farDepth = CreateDepthTarget(FarSize,FarSize);
@@ -332,6 +356,21 @@ void GameScene::SubPostInit(void)
         if (map->HasApproach()) approach = Approach::Basics;
         ActorSerch<Player>(actors)->ResetRelay(playerStart,yaw);
         static_cast<FollowRemoteCamera*>(camera)->SnapBehind(yaw);
+        if (LessonRecording() && map->HasCommute()) {
+            for(auto* actor:actors) if(auto* a=dynamic_cast<CanalActor*>(actor)){
+                if(a->DriveIndex()==map->shuttle) recording.deck=a;
+                if(a->DriveIndex()==map->cart) recording.cart=a;
+                if(a->DriveIndex()==map->hoist) recording.lift=a;
+            }
+            recording.full=MakeGraph(App::SCREEN_SIZE_X,App::SCREEN_SIZE_Y);
+            recording.scaled=MakeScreen(896,504,FALSE);
+            if (recording.full<0 || recording.scaled<0 || !recording.deck || !recording.cart || !recording.lift ||
+                !std::ofstream("../ResourceEdit/LessonFrames/events.txt"))
+                throw std::runtime_error("Check the route and ResourceEdit/LessonFrames before recording");
+            approach=Approach::Arrived;
+            Player::isFirstCameraEvent=false;
+            return;
+        }
         if (komaModel>=0 && map->HasApproach()) {
             auto* hero=ActorSerch<Player>(actors);
             wakeEyes[0]=MV1SearchFrame(komaModel,"Eye.L");
@@ -373,6 +412,13 @@ void GameScene::SubPreUpdate()
     if (daylight) {
 
         auto* player = ActorSerch<Player>(actors);
+        if (player) {
+            float surface=0;
+            const bool inside=map->RiverSurface(player->GetTrans().pos,surface);
+            player->SetRiver(inside && !wake.active && !greeting.active,surface);
+        }
+        if (player && !wake.active && !greeting.active && !camera->IsEvent() && !Player::isFirstCameraEvent)
+            for (auto* npc : residents) npc->AdvanceWalk(TimeScale::Get()/60.f,player->GetTrans().pos);
         if (wake.active) UpdateWake(player);
         else if (greeting.active) UpdateGreeting(player);
         if (approach!=Approach::Arrived && player && !Player::isFirstCameraEvent && !camera->IsEvent())
@@ -392,10 +438,11 @@ void GameScene::SubPreUpdate()
     if (!map->Platforms().empty()) {
         Player* rider = ActorSerch<Player>(actors);
         for (size_t i = 0; i < map->Platforms().size(); ++i) {
-            if (rider->GroundActor() != platforms[i] || rider->GetPhysicsBody()->GetVelocity().y > .01f) continue;
+            const bool riding = rider && rider->GroundActor()==platforms[i] && rider->GetPhysicsBody()->GetVelocity().y<=.01f;
             const auto& deck = map->Platforms()[i];
             const auto next = deck.center + map->PlatformOffset(deck.drive);
-            rider->SetPos(rider->GetTrans().pos + (next - platforms[i]->GetTrans().pos));
+            if (riding) rider->SetPos(rider->GetTrans().pos + (next - platforms[i]->GetTrans().pos));
+            if (deck.floating) platforms[i]->SetPos(next);
         }
     }
     if (harbour) {
@@ -668,11 +715,16 @@ void GameScene::SubPostUpdate(void)
         player->SetPos(playerStart);
         player->GetPhysicsBody()->SetVelocity(Vector3(0.0f));
     }
+    if (daylight) UpdateWaterEffects(player);
     if (wake.active) PoseWake(player);
     else if (player && komaModel >= 0) {
         const auto& t = player->GetTrans();
         UpdateKoma(t.pos,t.rotation.Rotate(Vector3::Zonly(1)));
     }
+    if (recording.full>=0) { StageLesson(player); return; }
+    if (player && daylight && map->HasCommute() && relayGate<0 && !wake.active && !greeting.active &&
+        !Player::isFirstCameraEvent && !camera->IsEvent() && !Input::GetIns().GetInfo(KEY_TYPE::End).down)
+        CheckCommuteLesson(player);
 	// ゲーム終了処理
 	if (Input::GetIns().GetInfo(KEY_TYPE::End).down) {
 		SceneManager::GetIns().ChangeSceneFade(SCENE_ID::Title);
@@ -712,6 +764,9 @@ bool GameScene::ScreenPass(int src, int dst, int mode, int extra)
     data[5] = grading ? 1.f : 0.f;
     data[6] = .88f;
     data[7] = .96f;
+    data[8] = mode==0 ? immersion : 0.f;
+    data[9] = waveTime;
+    data[10] = data[11] = 0.f;
     if (SetDrawScreen(dst) < 0) return false;
     ClearDrawScreen();
     const int filter = GetDrawMode();
@@ -733,7 +788,12 @@ bool GameScene::ScreenPass(int src, int dst, int mode, int extra)
 
 bool GameScene::FinishWorld(int src, int dst)
 {
-    if (!daylight || debugView || !(bloom || fxaa || grading)) return false;
+    if (!daylight || debugView) return false;
+    // 視点の深さだけで水中表現を決め、画面上の操作案内は歪ませない。
+    const auto eye=camera->GetPos();
+    float surface=0;
+    immersion=map->RiverSurface(eye,surface) ? std::clamp((surface-eye.y)/18.f,0.f,1.f) : 0.f;
+    if (!(bloom || fxaa || grading || immersion>0)) return false;
     const bool glowReady = bloom && ScreenPass(src,glow[0],1)
         && ScreenPass(glow[0],glow[1],2) && ScreenPass(glow[1],glow[0],3);
     return ScreenPass(src,dst,0,glowReady ? glow[0] : -1);
@@ -949,8 +1009,21 @@ void GameScene::DrawDaylight()
     if (water) {
         const bool ready = CopyWaterBackground(opaqueCopy) &&
             SetUseTextureToShader(9,opaqueCopy) == 0 && SetUseTextureToShader(10,cameraDepth) == 0;
+        auto* waves=waveBuffer<0 ? nullptr : static_cast<SwimWaves*>(GetBufferShaderConstantBuffer(waveBuffer));
+        if (waves) {
+            waves->count=static_cast<float>(ripples.size());
+            if (!ripples.empty()) {
+                auto p=ripples.back().origin;
+                waves->x=p.x; waves->z=p.z; waves->y=p.y;
+            } else waves->x=waves->z=waves->y=0;
+            int k=0;
+            for (const auto& r:ripples) waves->rings[k++]={r.origin.x,r.origin.z,r.age,r.power};
+            UpdateShaderConstantBuffer(waveBuffer);
+            SetShaderConstantBuffer(waveBuffer,DX_SHADERTYPE_PIXEL,6);
+        }
         bind(ready ? waterPS : ps);
         map->Draw(-1,CityMap::Pass::Water);
+        SetShaderConstantBuffer(-1,DX_SHADERTYPE_PIXEL,6);
         reset();
         SetUseTextureToShader(9,-1);
         SetUseTextureToShader(10,-1);
@@ -978,12 +1051,264 @@ void GameScene::DrawDaylight()
     UpdateShaderConstantBuffer(daylightBuffer);
 }
 
+void GameScene::UpdateWaterEffects(Player* player)
+{
+    const float dt = TimeScale::Get() / 60.f;
+    if (dt <= 0) return;
+    for (auto& r : ripples)
+        r.age += dt;
+    std::erase_if(ripples, [](const Ripple& r) { return r.age >= 1.45f; });
+    for (auto& d : spray)
+    {
+        d.velocity.y -= 1460.f * dt;
+        d.pos = VAdd(d.pos, VScale(d.velocity, dt));
+    }
+    std::erase_if(spray, [](const Spray& d) { return d.pos.y <= d.surface; });
+    if (!player || !(player->Swimming() || player->WaterLaunch()))
+    {
+        stroke = -1;
+        wakeDelay = 0;
+        return;
+    }
+    const auto& tr = player->GetTrans();
+    auto center = tr.pos.ToVECTOR();
+    if (!map->RiverSurface(tr.pos, center.y)) return;
+    auto forward = tr.rotation.Rotate(Vector3::Zonly(1)).ToVECTOR();
+    auto right = VGet(forward.z, 0, -forward.x);
+    auto random = [&]() {
+        spraySeed = 1664525u * spraySeed + 1013904223u;
+        return (spraySeed >> 8) * (1.f / 16777216.f);
+    };
+    auto burst = [&](VECTOR at, float power, int count, float spread) {
+        at.y = center.y;
+        if (ripples.size() >= 16) ripples.erase(ripples.begin());
+        ripples.push_back({at, 0, power});
+        // 水柱の外周に粒を散らす。小さい粒ほど高く舞い上がる。
+        for (int i = 0; i < count && spray.size() < 256; ++i)
+        {
+            float a = 2 * DX_PI_F * (i + random()) / count;
+            auto outward = VGet(cosf(a), 0, sinf(a));
+            auto pos = VAdd(at, VScale(outward, spread * (.6f + .6f * random())));
+            pos.y += 2;
+            auto v = VScale(outward, (60 + random() * 145) * power);
+            float size = random();
+            v.y = (210 + random() * 210 + 115 * (1 - size)) * power;
+            spray.push_back({pos, v, (1.5f + size * 3.5f) * sqrtf(power), center.y});
+        }
+    };
+    if (player->WaterLaunch())
+    {
+        burst(center, .94f, 36, 21);
+        stroke = -1;
+        return;
+    }
+    if (stroke < 0)
+    {
+        const float hit = std::clamp(player->EntrySpeed() / 45.f, .24f, 1.f);
+        burst(center, .62f + .87f * hit, static_cast<int>(38 + hit * 74), 29);
+        burst(center, .56f + .36f * hit, 28, 14);
+        wakeDelay = .20f;
+    }
+    int mode = player->SwimStroke();
+    float frame = player->StrokeFrame();
+    if (stroke != mode) previousStroke = frame;
+    stroke = mode;
+    wakeDelay -= dt;
+    if (wakeDelay <= 0)
+    {
+        const bool fast = mode == 2;
+        wakeDelay = fast ? .16f : mode == 1 ? .31f : .86f;
+        auto tail = VSub(center, VScale(forward, fast ? 60.f : mode == 1 ? 26.f : 0.f));
+        burst(tail, fast ? .60f : mode == 1 ? .39f : .26f, fast ? 8 : 0, 12);
+    }
+    // 実際の手首を水面へ投影。動作の切替やループを跨いでも各拍に一度だけ出す。
+    auto passed = [&](float key) {
+        return previousStroke <= frame ? previousStroke < key && frame >= key
+                                       : key > previousStroke || key <= frame;
+    };
+    for (int side = 0; side < 2; ++side)
+    {
+        const bool fast = mode == 2;
+        bool entry = passed(fast ? (side ? 24.f : 60.f) : mode == 1 ? (side ? 59.f : 11.f) : (side ? 92.f : 20.f));
+        bool recovery = fast && passed(side ? 3.f : 39.f);
+        if (!entry && !recovery) continue;
+        if (wrists[side] < 0) wrists[side] = MV1SearchFrame(tr.model, side ? "RightHand" : "LeftHand");
+        auto hand = VAdd(center, VScale(right, side ? 33.f : -33.f));
+        if (wrists[side] >= 0)
+        {
+            auto local = VTransform(MV1GetFramePosition(tr.model, wrists[side]), MInverse(MV1GetMatrix(tr.model)));
+            hand = VTransform(local, tr.GetWorldMatrix());
+        }
+        burst(hand,
+              fast        ? (entry ? .82f : .62f)
+              : mode == 1 ? .47f
+                          : .22f,
+              fast        ? (entry ? 19 : 12)
+              : mode == 1 ? 6
+                          : 0,
+              6);
+    }
+    previousStroke = frame;
+}
+
+void GameScene::DrawSpray()
+{
+    if (spray.empty() || debugView) return;
+    sprayMesh.clear();
+    auto right = camera->GetRotation().Rotate(Vector3(1, 0, 0)).ToVECTOR();
+    auto up = camera->GetRotation().Rotate(Vector3(0, 1, 0)).ToVECTOR();
+    auto vertex = [&](VECTOR at, COLOR_U8 color) {
+        VERTEX3D v{};
+        v.pos = at;
+        v.norm = VGet(0, 1, 0);
+        v.dif = color;
+        sprayMesh.push_back(v);
+    };
+    // カメラに向けた半透明の水滴を速度方向に伸ばし、一括描画する。
+    for (const auto& d : spray)
+    {
+        float x = VDot(right, d.velocity), y = VDot(up, d.velocity);
+        float speed = sqrtf(x * x + y * y);
+        auto axis = speed < 1 ? up : VScale(VAdd(VScale(right, x), VScale(up, y)), 1.f / speed);
+        auto across = speed < 1 ? right : VScale(VSub(VScale(right, y), VScale(up, x)), 1.f / speed);
+        auto a = VScale(axis, d.radius + speed * .008f);
+        auto b = VScale(across, d.radius);
+        VECTOR edge[] = {VAdd(d.pos, a), VAdd(d.pos, b), VSub(d.pos, a), VSub(d.pos, b)};
+        const float fade = std::clamp((d.pos.y - d.surface) / 9.f, 0.f, 1.f);
+        auto rim = GetColorU8(115, 217, 247, static_cast<int>(48 * fade));
+        auto shine = GetColorU8(247, 255, 255, static_cast<int>(240 * fade));
+        for (int i = 0; i < 4; ++i)
+        {
+            vertex(d.pos, shine);
+            vertex(edge[i], i == 0 ? shine : rim);
+            vertex(edge[(i + 1) % 4], i == 3 ? shine : rim);
+        }
+    }
+    int blend = 0, alpha = 0;
+    GetDrawBlendMode(&blend, &alpha);
+    int cull = GetUseBackCulling();
+    SetUseBackCulling(FALSE);
+    SetUseLighting(FALSE);
+    SetWriteZBuffer3D(FALSE);
+    SetDrawBlendMode(DX_BLENDMODE_ALPHA, 255);
+    DrawPolygon3D(sprayMesh.data(), static_cast<int>(sprayMesh.size() / 3), -1, TRUE);
+    SetDrawBlendMode(blend, alpha);
+    SetWriteZBuffer3D(TRUE);
+    SetUseLighting(TRUE);
+    SetUseBackCulling(cull);
+}
+
 void GameScene::SubPostDraw()
 {
     if (!daylight) return;
     SetUseTextureToShader(7,-1);
     SetUseTextureToShader(SunTexture,-1);
     SetShaderConstantBuffer(-1,DX_SHADERTYPE_PIXEL,DaylightSlot);
+    DrawSpray();
+}
+
+// 通勤ルートの実演収録。配置は読み込んだ仕掛けを基準に決め、奪取・付与には通常の処理を使う。
+void GameScene::StageLesson(Player* hero)
+{
+    auto& r = recording;
+    const int frame = ++r.frame;
+    // 集中中のパンも等速で収録し、先頭の２本だけ見渡す時間を長くする。
+    const int shot = frame < 900 ? frame / 450 : 2 + (frame - 900) / 300;
+    const int f = frame < 900 ? frame % 450 : (frame - 900) % 300;
+    hero->recordingLesson = true;
+    if (frame >= 1200)
+    {
+        App::GetIns().GameEnd();
+        return;
+    }
+    const int clip = shot;
+    auto world = [](Vector3 v) { return (v - Vector3(125, 0, 100)) * 150.f + Vector3(-264, 0, 712); };
+    auto* subject = clip == 0 ? r.deck : clip == 1 ? r.cart : r.lift;
+    const int action = shot < 2 ? 264 : 60;
+    if (!f)
+    {
+        const auto origin = world(map->drives[subject->DriveIndex()].pivot);
+        const float yaw = clip < 2 ? -DX_PI_F * .5f : 0.f;
+        if (!clip) hero->ResetRelay(origin + Vector3(462, 86, 0), yaw);
+        if (clip == 1) hero->SetPos(origin + Vector3(345, 86, -95));
+        if (clip >= 2)
+        {
+            hero->ResetRelay(origin + Vector3(0, 86, -280), yaw);
+            map->clocks[map->drives[map->hoist].group].seconds = 0;
+        }
+        static_cast<FollowRemoteCamera*>(camera)->SnapBehind(yaw);
+        komaReady = false;
+    }
+    if (shot >= 2 && f < action) hero->SetMomentumTarget(subject);
+    if (shot <= 1 && f == 36) hero->StartMomentumAim();
+    if (hero->momentumAiming)
+    {
+        const auto v = subject->GetTrans().pos - camera->GetPos();
+        float yaw = std::atan2(v.x, v.z), pitch = -std::atan2(v.y, std::hypot(v.x, v.z));
+        if (shot < 2)
+        {
+            // 左右を見渡してから荷台・台車に狙いを定める。選択色は通常操作と同じ判定で出す。
+            auto ease = [f](int a, int b) {
+                const float t = std::clamp(float(f - a) / (b - a), 0.f, 1.f);
+                return t * t * (3.f - 2.f * t);
+            };
+            const float left = ease(36, 84), right = ease(84, 155), lock = ease(155, 213);
+            const float scan = -DX_PI_F * .5f - .32f * left + .64f * right;
+            yaw = scan + (yaw - scan) * lock;
+            const float horizon = .19f - .17f * left;
+            pitch = horizon + (pitch - horizon) * lock;
+        }
+        camera->SetRotation(Quaternion::FromRotationY(yaw) * Quaternion::FromRotationX(pitch));
+        if (shot < 2)
+        {
+            hero->UpdateFocusTarget();
+            if (f % 3 == 0)
+                std::ofstream("../ResourceEdit/LessonFrames/events.txt", std::ios::app)
+                    << frame << " selected " << (hero->target == subject) << std::endl;
+        }
+    }
+    if (clip == 2 && f == 93) hero->UpdateBend();
+    if (f == action || (clip == 2 && f == 174))
+    {
+        const bool fly = clip == 2 && f == 174;
+        hero->EndMomentumAim();
+        hero->EndBend();
+        if (fly) hero->GetPhysicsBody()->SetVelocity(Vector3::Zonly(10.5f));
+        const bool ok = hero->TransferMomentum(fly);
+        hero->SetMomentumTarget(nullptr);
+        std::ofstream("../ResourceEdit/LessonFrames/events.txt", std::ios::app)
+            << frame << " transfer " << ok << std::endl;
+    }
+    if (clip == 0 && f >= action + 41 && f < action + 134) hero->GetPhysicsBody()->SetVelocity(Vector3::Xonly(-9));
+    if (clip >= 2)
+    {
+        const int jump = 174;
+        if (f >= jump && f < jump + 80)
+        {
+            auto v = hero->GetPhysicsBody()->GetVelocity();
+            v.z = 10.5f;
+            hero->GetPhysicsBody()->SetVelocity(v);
+        }
+    }
+    const auto pos = hero->GetTrans().pos;
+    if (f % 15 == 0)
+        std::ofstream("../ResourceEdit/LessonFrames/events.txt", std::ios::app)
+            << frame << " pos " << pos.x << " " << pos.y << " " << pos.z << std::endl;
+}
+
+void GameScene::SaveLessonFrame()
+{
+    const auto& r = recording;
+    if (r.frame < 0 || r.frame >= 1200) return;
+    ActorSerch<Player>(actors)->DrawBendGuide(App::SCREEN_SIZE_X, App::SCREEN_SIZE_Y);
+    GetDrawScreenGraph(0, 0, App::SCREEN_SIZE_X, App::SCREEN_SIZE_Y, r.full, FALSE);
+    SetDrawScreen(r.scaled);
+    SetDrawMode(DX_DRAWMODE_BILINEAR);
+    DrawExtendGraph(0, 0, 896, 504, r.full, FALSE);
+    char file[128];
+    std::snprintf(file, sizeof(file), "../ResourceEdit/LessonFrames/%04d.jpg", r.frame);
+    SaveDrawScreenToJPEG(0, 0, 896, 504, file, 80);
+    SetDrawScreen(DX_SCREEN_BACK);
 }
 
 void GameScene::SubPreDraw(void)
@@ -1029,13 +1354,20 @@ void GameScene::SubPreDraw(void)
     }
 }
 
+namespace {
+    // 完了カードを閉じて少し静かになった後、港の音を二度鳴らす（60fps換算）。
+    constexpr float cardEnd = 245.f;
+    constexpr float firstKnock = cardEnd + 45.f;
+    constexpr float secondKnock = firstKnock + 60.f;
+    constexpr float epilogueEnd = secondKnock + 180.f;
+}
+
 void GameScene::UpdateWheelJob(Player* player)
 {
     using Job = CityMap::WheelJob;
     const float dt = TimeScale::Get();
     sparks = (std::max)(0.f,sparks-dt);
     clearedFlash = (std::max)(0.f,clearedFlash-dt);
-    completion = (std::max)(0.f,completion-dt);
     if (!player || relayGate >= 0 || map->WheelStatus() == Job::Waiting) return;
     const auto& p = player->GetTrans().pos;
     auto play = [](int id, float gain) {
@@ -1047,8 +1379,13 @@ void GameScene::UpdateWheelJob(Player* player)
     if (map->WheelStatus() == Job::Done) {
         if (!completionShown) {
             completionShown = true;
-            completion = 245;
+            completion = 0;
             play(wheelLock,.9f);
+        } else if (!logOpen && !camera->IsEvent() && completion < epilogueEnd) {
+            const float previous = completion;
+            completion = (std::min)(epilogueEnd,completion+dt);
+            if (previous < firstKnock && completion >= firstKnock) play(wheelClank,.38f);
+            if (previous < secondKnock && completion >= secondKnock) play(wheelClank,.30f);
         }
         return;
     }
@@ -1365,6 +1702,107 @@ void GameScene::DrawWorkshopLog()
     label(x+302,y+312,"離れると閉じる",muted,FontKinds::HudSmall);
 }
 
+void GameScene::CheckCommuteLesson(Player* player)
+{
+    using Page = CommuteLessonScene::Page;
+    using Step = CityMap::Commute;
+    if ((approach != Approach::Walk && approach != Approach::Arrived) || logOpen || commuteTip == 3) return;
+    const auto p = player->GetTrans().pos;
+    Vector3 target;
+    const auto step = map->GuideCommute(p, target);
+    const auto now = GetTickCount64();
+
+    // 成功後の補足は操作を止めずに一度だけ話す。橋は下りきってから案内する。
+    int tip = 0;
+    if (step == Step::Carry || step == Step::Give) tip = 1;
+    if (step == Step::Cross || step == Step::Lift) tip = 2;
+    if (step == Step::Done) tip = 3;
+    if (tip > commuteTip)
+    {
+        commuteTip = tip;
+        tipUntil = now + (tip == 3 ? 5200 : 4000);
+    }
+
+    // 荷揚げ機では奪う目的だけを伝え、上向きの勢いを保持してから自己付与を教える。
+    const float metres = (target - p).Length() / 150.f;
+    const bool holding = player->HoldingMomentum();
+    if (step == Step::Lift && !holding && metres < 9.f)
+    {
+        if (!liftIntroduced)
+        {
+            liftIntroduced = true;
+            pendingLesson = 0;
+            tipUntil = 0;
+            commuteGoal = "あの高い踊り場まで飛びたいね。荷揚げ機から上向きの勢いをもらおう！";
+            goalUntil = now + 4200;
+        }
+        return;
+    }
+
+    Page page;
+    if (step == Step::Take && metres < 6.5f && !holding)
+        page = Page::Take;
+    else if (step == Step::Give && metres < 3.9f)
+        page = Page::Give;
+    else if (step == Step::Launch && holding)
+        page = Page::Boost;
+    else
+    {
+        pendingLesson = 0;
+        commuteGoal = nullptr;
+        return;
+    }
+
+    const unsigned bit = 1u << unsigned(page);
+    if ((commutePages & bit) || tipUntil > now + 1500 || !player->GroundActor()) return;
+    if (pendingLesson != bit)
+    {
+        pendingLesson = bit;
+        tipUntil = 0;
+        commuteGoal = CommuteLessonScene::Goal(page);
+        goalUntil = now + 2500;
+        return;
+    }
+    // 移動や視点操作は継続し、長押しやジャンプを中断しない。
+    auto& input = Input::GetIns();
+    if (now < goalUntil || input.GetInfo(KEY_TYPE::PlayerMomentumSteal).now ||
+        input.GetInfo(KEY_TYPE::PlayerMomentumUse).now || input.GetInfo(KEY_TYPE::PlayerJump).now)
+        return;
+    commutePages |= bit;
+    pendingLesson = 0;
+    commuteGoal = nullptr;
+    SceneManager::GetIns().PushScene(std::make_unique<CommuteLessonScene>(page));
+}
+
+void GameScene::DrawCommuteTip() const
+{
+    const auto now = GetTickCount64();
+    if (commuteGoal && now < goalUntil)
+    {
+        CommuteLessonScene::DrawKomaLine(commuteGoal);
+        return;
+    }
+    if (now >= tipUntil) return;
+    const bool pad = Input::GetIns().LastInputKinds();
+    const char* msg = nullptr;
+    switch (commuteTip)
+    {
+    case 1:
+        msg = pad ? "止まったね！　近くなら、RTをポンと押すだけでも奪えるよ。"
+                  : "止まったね！　近くなら、左クリック一回でも奪えるよ。";
+        break;
+    case 2:
+        msg = pad ? "橋が下りた！　渡すときも、相手を見てRTをポンと押せばいいよ。"
+                  : "橋が下りた！　渡すときも、相手を見て左クリック一回でいいよ。";
+        break;
+    case 3:
+        msg = pad ? "LTをポンと押しても飛べるよ。手ぶらなら、狙った荷台から奪ってすぐ使えるんだ！"
+                  : "右クリック一回でも飛べるよ。手ぶらなら、狙った荷台から奪ってすぐ使えるんだ！";
+        break;
+    }
+    if (msg) CommuteLessonScene::DrawKomaLine(msg, commuteTip == 2 ? 100 : 0);
+}
+
 void GameScene::UpdateApproach(Player* player)
 {
     auto& input=Input::GetIns();
@@ -1387,6 +1825,24 @@ void GameScene::UpdateApproach(Player* player)
 
     // 橋を迂回しても、到着後に古い操作案内を残さない。
     const float beforeCargo=(p.x-map->BridgeCargo().x)/150.f;
+    if (map->HasCommute())
+    {
+        Vector3 recovery;
+        if (map->UpdateCommute(p, player->GroundActor() && velocity.y <= .01f, recovery))
+        {
+            player->ResetRelay(recovery, -DX_PI_F * .5f, false);
+            static_cast<FollowRemoteCamera*>(camera)->SnapBehind(-DX_PI_F * .5f);
+            return;
+        }
+        if (map->WorkshopOpen())
+            approach = Approach::Arrived;
+        else if (beforeCargo < -.6f || player->HoldingMomentum())
+            approach = Approach::Walk;
+        else if (approach == Approach::Basics &&
+                 ((moveMs >= moveGoalMs && lookMs >= lookGoalMs) || beforeCargo < 2.8f))
+            approach = Approach::Jump;
+        return;
+    }
     if ((p-map->WorkshopEntry()).LengthSq()<2.5f*2.5f*150*150 || player->HoldingMomentum() || map->WorkshopOpen()) {
         approach=Approach::Arrived;
         return;
@@ -1403,22 +1859,85 @@ void GameScene::DrawApproach(Player* player)
     const auto p=player->GetTrans().pos;
     const auto entry=map->WorkshopEntry();
     const bool jump=approach==Approach::Jump;
-    const bool dash=approach==Approach::Dash;
+    bool dash=approach==Approach::Dash;
     const bool pad=Input::GetIns().LastInputKinds();
     const bool onBridge=p.x>entry.x+3.6f*150;
     const char* goal=jump ? "荷箱を跳び越えよう" : dash ? "橋の先まで走ろう" :
         onBridge ? "橋を渡って工房へ" : "歯車の看板が工房の目印";
+    Vector3 routeTarget;
+    const bool routeGuide = map->HasCommute() && approach == Approach::Walk;
+    if (routeGuide)
+    {
+        using Step = CityMap::Commute;
+        const auto step = map->GuideCommute(p, routeTarget);
+        MomentumCue cue = MomentumCue::None;
+        switch (step)
+        {
+        case Step::Take:
+            goal = "動く荷台から勢いを奪おう";
+            cue = MomentumCue::Take;
+            break;
+        case Step::Carry:
+            goal = "止めた荷台を渡ろう";
+            break;
+        case Step::Give:
+            goal = "台車に勢いを渡そう";
+            cue = MomentumCue::Give;
+            break;
+        case Step::Opening:
+            goal = "跳ね橋が下りるよ！";
+            break;
+        case Step::Cross:
+            dash = !dashed;
+            goal = dash ? "走って橋を渡ろう" : "橋を渡って右の荷揚げ機へ";
+            break;
+        case Step::Lift:
+            goal = "上昇中の荷台を狙おう";
+            cue = MomentumCue::Take;
+            break;
+        case Step::Launch:
+            goal = "前進しながら自分に使おう";
+            cue = MomentumCue::Boost;
+            break;
+        case Step::Land:
+            goal = "緑の踊り場に着地しよう";
+            break;
+        case Step::Done:
+            goal = "坂を下って工房の作業台へ";
+            break;
+        }
+        if (player->HoldingMomentum() && (step == Step::Lift || step == Step::Take))
+        {
+            goal = "今の勢いを自分に使おう";
+            cue = MomentumCue::Boost;
+        }
+        if (cue != MomentumCue::None)
+        {
+            const bool self = cue == MomentumCue::Boost;
+            const char* button =
+                pad ? (self ? "LT 長押し" : "RT 長押し") : (self ? "右クリック長押し" : "左クリック長押し");
+            face(26, 153, 308, 98, 18);
+            label(46, 170, button, gold, FontKinds::HudTitle);
+            label(46, 209,
+                  self                       ? "向きを調整して離す"
+                  : cue == MomentumCue::Give ? "台車を狙って離す"
+                  : step == Step::Lift       ? "上がる荷台を狙って離す"
+                                             : "動く荷台を狙って離す",
+                  paper);
+        }
+    }
     face(26,24,308,120,20);
     disc(70,65,27,teal); gear(70,65,gold,teal);
-    label(110,39,"出勤   /   上流運河",gold,FontKinds::HudSmall);
+    label(110,39,routeGuide ? "コマ   /   出勤" : "出勤   /   上流運河",gold,FontKinds::HudSmall);
     label(109,61,"工房へ向かおう",paper,FontKinds::HudTitle);
     rect(35,100,290,35,11,paper);
     label(48,107,goal,ink);
-    DrawFormatStringToHandle(265,109,teal,font(FontKinds::HudSmall),"%.0f m",(entry-p).Length()/150.f);
+    if (!routeGuide) DrawFormatStringToHandle(265,109,teal,font(FontKinds::HudSmall),"%.0f m",(entry-p).Length()/150.f);
 
     // 橋の出口まで直進し、そこから工房前へ案内する。
     auto target=entry;
     if (onBridge) { target.z=map->BridgeCargo().z; target.x+=2.f*150; }
+    if (routeGuide) target=routeTarget;
     if (jump) {
         target=map->BridgeCargo();
         target.y-=100.f;
@@ -1481,8 +2000,19 @@ void GameScene::DrawJobHud(Player* player)
     const bool holding=player->HoldingMomentum();
     if (logOpen) return;
     if (job==Job::Done) {
-        if (completion<=0) return;
-        const float slide=(std::max)(0.f,1.f-(std::min)(245.f-completion,completion)/18.f);
+        if (!completionShown || completion>=epilogueEnd) return;
+        if (completion>=cardEnd) {
+            if (completion<firstKnock) return;
+            const int cx=App::SCREEN_SIZE_X/2;
+            const float edge=(std::min)(completion-firstKnock,epilogueEnd-completion);
+            const float offset=(std::max)(0.f,1.f-edge/12.f);
+            const int top=36-int(110*offset*offset);
+            face(cx-200,top,400,68,20);
+            center(cx,top+9,completion<secondKnock ? "カン……" : "カン……　カン……",gold);
+            center(cx,top+35,completion<secondKnock ? "遠くで金属が鳴った。" : "……港の方から聞こえる。",paper);
+            return;
+        }
+        const float slide=(std::max)(0.f,1.f-(std::min)(cardEnd-completion,completion)/18.f);
         const int cx=App::SCREEN_SIZE_X/2,y=39-int(175*slide*slide);
         face(cx-226,y,452,130,23);
         rect(cx-85,y-10,170,34,16,gold);
@@ -1567,18 +2097,23 @@ void GameScene::SubUiDraw(void)
     WorkshopHud::Paint paint;
     auto* player=ActorSerch<Player>(actors);
     if (!player) return;
+    if (recording.full>=0) { SaveLessonFrame(); return; }
+    if (SceneManager::GetIns().GetScene()!=this) return;
     if (wake.active) { DrawWake(); return; }
     if (greeting.active) { DrawGreeting(); return; }
     if (daylight && !Player::isFirstCameraEvent && !camera->IsEvent()) {
         if (approach!=Approach::Arrived) DrawApproach(player);
         else DrawJobHud(player);
         if (nearBench) DrawWorkshopLog();
+        if (!logOpen && approach!=Approach::Dash) DrawCommuteTip();
     }
     player->DrawBendGuide(App::SCREEN_SIZE_X,App::SCREEN_SIZE_Y);
 }
 
 void GameScene::SubPreRelease(void)
 {
+    if (recording.full>=0) DeleteGraph(recording.full);
+    if (recording.scaled>=0) DeleteGraph(recording.scaled);
     for (int sound : {wheelClank,wheelClear,wheelLock}) if (sound >= 0) DeleteSoundMem(sound);
     wheelClank = wheelClear = wheelLock = -1;
     auto freeGraph = [](int& h) { if (h >= 0) DeleteGraph(h); h = -1; };
@@ -1599,6 +2134,8 @@ void GameScene::SubPreRelease(void)
     if (komaTrack >= 0) MV1DetachAnim(komaModel,komaTrack);
     if (komaIdle >= 0) MV1DeleteModel(komaIdle);
     if (komaModel >= 0) MV1DeleteModel(komaModel);
+    if (waveBuffer>=0) DeleteShaderConstantBuffer(waveBuffer);
+    waveBuffer=-1;
     if (finishBuffer >= 0) DeleteShaderConstantBuffer(finishBuffer);
     finishBuffer = -1;
     if (cameraDepth >= 0) DeleteGraph(cameraDepth);

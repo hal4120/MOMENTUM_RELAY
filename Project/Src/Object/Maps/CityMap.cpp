@@ -113,6 +113,23 @@ namespace {
 
 }
 
+int CityMap::LoadSharedModel(const std::string& path) {
+    if (path.empty() || path.find("..") != std::string::npos || path.find(':') != std::string::npos ||
+        path.front() == '/' || path.front() == '\\') return -1;
+    if (const auto it = models.find(path); it != models.end()) return it->second;
+    std::string full = modelRoot;
+    if (!full.empty() && full.back() != '/' && full.back() != '\\') full += '/';
+    full += path;
+    if (!std::ifstream(full, std::ios::binary)) {
+        printfDx("CityMap: missing model: %s\n", full.c_str());
+        return -1;
+    }
+    const int handle = MV1LoadModel(full.c_str());
+    if (handle >= 0) models.emplace(path, handle);
+    else printfDx("CityMap: model load failed: %s\n", full.c_str());
+    return handle;
+}
+
 bool CityMap::Load(const std::string& jsonPath, const std::string& assetRoot) {
     Release();
     std::ifstream file(jsonPath, std::ios::binary);
@@ -121,6 +138,7 @@ bool CityMap::Load(const std::string& jsonPath, const std::string& assetRoot) {
     size_t arrayPos;
     if (!FindValue(json, "objects", arrayPos) || json[arrayPos] != '[') return false;
     const std::string root = assetRoot.empty() ? Directory(jsonPath) : assetRoot;
+    modelRoot = root;
     size_t p = arrayPos + 1;
     size_t errors = 0;
     while (true) {
@@ -154,39 +172,8 @@ bool CityMap::Load(const std::string& jsonPath, const std::string& assetRoot) {
             !ReadNumbers(item, "scale", scale)) {
             ++errors; continue;
         }
-        // Never allow exported paths to escape the asset directory.
-        if (path.find("..") != std::string::npos || path.find(':') != std::string::npos ||
-            (!path.empty() && (path[0] == '/' || path[0] == '\\'))) {
-            ++errors; continue;
-        }
-        int handle = -1;
-        const auto it = models.find(path);
-        if (it == models.end()) {
-            std::string full = root;
-            if (!full.empty() && full.back() != '/' && full.back() != '\\') full += '/';
-            full += path;
-            // The exported JSON points directly to a .x model. DxLib supports it.
-            // Keep the original extension and relative path.
-            std::ifstream modelFile(full, std::ios::binary);
-            if (!modelFile) {
-                printfDx("CityMap: missing model: %s\n", full.c_str());
-                ++errors;
-                continue;
-            }
-            modelFile.close();
-
-            // Inherit the scene loader's async setting. Validate the handle after loading completes.
-            handle = MV1LoadModel(full.c_str());
-
-            if (handle < 0) {
-                printfDx("CityMap: model load failed: %s\n", full.c_str());
-                ++errors;
-                continue;
-            }
-
-            models.emplace(path, handle);
-        }
-        else handle = it->second;
+        const int handle = LoadSharedModel(path);
+        if (handle < 0) { ++errors; continue; }
         Instance instance;
         ReadString(item, "hierarchyPath", instance.hierarchyPath);
         instance.handle = handle;
@@ -344,9 +331,11 @@ bool CityMap::ValidateLoadedModels()
         printfDx("CityMap: model load failed: %s\n", path.c_str());
         valid = false;
     }
+    rivers.clear();
     // Conservative bounds around each shared X mesh's local origin.
     struct Bounds { float radius = 0; VECTOR extent{}; }; std::unordered_map<int,Bounds> radii;
     if (valid) for (auto& obj : objects) {
+        if (obj.handle < 0) continue;
         auto [it, fresh] = radii.try_emplace(obj.handle);
         if (fresh) for (int i=0; i<MV1GetMeshNum(obj.handle); ++i) {
             const VECTOR lo = MV1GetMeshMinPosition(obj.handle, i);
@@ -358,6 +347,14 @@ bool CityMap::ValidateLoadedModels()
             it->second.radius = (std::max)(it->second.radius, VSize(VGet(
                 (std::max)(fabsf(lo.x),fabsf(hi.x)), (std::max)(fabsf(lo.y),fabsf(hi.y)),
                 (std::max)(fabsf(lo.z),fabsf(hi.z)))));
+        }
+        // ï`âÊÇ∆ìØÇ∂ïœä∑Ç≈â^âÕÇÃïΩñ Çìoò^ÅBï¨êÖÇÕâjÇ∞ÇÈêÖàÊÇ…ä‹ÇﬂÇ»Ç¢ÅB
+        if (obj.meshName == "River") {
+            const MATRIX world = obj.transform.GetWorldMatrix();
+            for (int i=0; i<MV1GetMeshNum(obj.handle); ++i) {
+                const VECTOR lo=MV1GetMeshMinPosition(obj.handle,i), hi=MV1GetMeshMaxPosition(obj.handle,i);
+                rivers.push_back({MInverse(world),lo,hi,VTransform(hi,world).y*150.f});
+            }
         }
         obj.localRadius = it->second.radius;
         obj.localExtent = it->second.extent;
@@ -595,13 +592,40 @@ void CityMap::Animate(double elapsed)
         const float t = static_cast<float>(0.5 - 0.5 * std::cos(6.283185307179586 * (d.phase + seconds / d.period)));
         const float phaseRate = DX_PI_F / d.period *
             static_cast<float>(std::sin(6.283185307179586 * (d.phase + seconds / d.period)));
+        if (d.kind=="Shuttle_Z") {
+            d.offset=Vector3::Zonly(d.amount*(2*t-1));
+            d.velocity=Vector3::Zonly(2*d.amount*phaseRate);
+            continue;
+        }
+        if (d.kind=="Hoist_Y") {
+            d.offset=Vector3::Yonly(d.amount*t);
+            d.velocity=Vector3::Yonly(d.amount*phaseRate);
+            continue;
+        }
+        if (d.kind=="Cart_Z") {
+            const float run=std::clamp(float(seconds)*cartSpeed,-d.amount,d.amount);
+            d.offset=Vector3::Zonly(run);
+            if (std::abs(run)>=d.amount) clocks[drives[bridge].group].frozen=false;
+            continue;
+        }
+        if (d.kind=="Drawbridge_Hinge") {
+            const float u=std::clamp(float(seconds)/1.35f,0.f,1.f);
+            d.rotation=Quaternion::FromRotationZ(-d.amount*DX_PI_F/180.f*(1-u*u*(3-2*u)));
+            continue;
+        }
+        if (d.kind=="ShortcutGate") {
+            d.offset=Vector3::Yonly(-d.size.y*(std::min)(1.f,float(seconds)*1.5f));
+            continue;
+        }
         if (d.kind == "ShutterControl") continue;
         if (d.kind == "Shutter") {
             const float u = std::clamp(static_cast<float>(seconds / d.period),0.f,1.f);
             d.offset = Vector3::Yonly(d.size.y * u*u*(3.f-2.f*u));
             continue;
         }
-        if (d.kind == "Jet") {
+        if (d.kind == "Heave") {
+            d.offset = Vector3::Yonly(d.amount*(2.f*t-1.f));
+        } else if (d.kind == "Jet") {
             d.velocity = d.axis * d.amount;
         } else if (d.kind == "Rail") {
             const float s = d.distances.back() * t;
@@ -621,6 +645,18 @@ void CityMap::Animate(double elapsed)
             d.rotation = Quaternion::FromAxisAngle(d.axis, static_cast<float>(std::fmod(degrees,360.0)) * DX_PI_F / 180.0f);
         }
     }
+    for (const auto& rope : routeRopes) {
+        const auto& d=drives[bridge];
+        auto& obj=objects[rope.model];
+        auto& t=obj.transform;
+        const auto end=d.pivot+d.rotation.Rotate(rope.end-d.pivot);
+        const auto dir=(end-rope.top).Normalized();
+        t.pos=(rope.top+end)*.5f;
+        t.scale.z=(end-rope.top).Length();
+        t.rotation=dir.z<-.999999f ? Quaternion::FromRotationY(DX_PI_F)
+            : Quaternion(-dir.y,dir.x,0,1+dir.z).Normalized();
+        obj.worldValid=false;
+    }
     for (const auto& b : bindings) {
         objects[b.model].worldValid = false;
         auto& t = objects[b.model].transform;
@@ -629,7 +665,9 @@ void CityMap::Animate(double elapsed)
         t.rotation = b.rotation;
         for (int id = b.drive; id >= 0; id = drives[id].parent) {
             const Drive& d = drives[id];
-            if (d.kind == "Travel") t.pos += d.offset;
+            if (d.kind == "Heave") {
+                if (objects[b.model].mooringDrive<0) t.pos += d.offset;
+            } else if (d.kind == "Travel") t.pos += d.offset;
             else if (d.kind == "Cable") {
                 const auto delta = d.end + d.offset - d.pivot;
                 t.pos = d.pivot + delta * 0.5f;
@@ -686,6 +724,13 @@ void CityMap::Draw(int selectedGroup, Pass pass, const int* normals) const
         if (!obj.worldValid) {
             MATRIX& world = obj.world;
             world = obj.transform.GetWorldMatrix();
+            if (obj.mooringDrive>=0) {
+                const float dy = drives[obj.mooringDrive].offset.y;
+                world.m[0][1] += obj.ropeGradient.x*dy;
+                world.m[1][1] += obj.ropeGradient.y*dy;
+                world.m[2][1] += obj.ropeGradient.z*dy;
+                world.m[3][1] += obj.ropeBias*dy;
+            }
             for (int row = 0; row < 4; ++row)
                 for (int col = 0; col < 3; ++col)
                     world.m[row][col] *= MAP_SCALE;
@@ -695,6 +740,8 @@ void CityMap::Draw(int selectedGroup, Pass pass, const int* normals) const
             const auto& scale = obj.transform.scale;
             obj.radius = MAP_SCALE * obj.localRadius *
                 (std::max)({fabsf(scale.x),fabsf(scale.y),fabsf(scale.z)});
+            if (obj.mooringDrive>=0)
+                obj.radius += MAP_SCALE*obj.localRadius*obj.ropeGradient.Length()*drives[obj.mooringDrive].amount;
             obj.worldValid = true;
         }
         const MATRIX& world = obj.world;
@@ -737,13 +784,32 @@ void CityMap::Draw(int selectedGroup, Pass pass, const int* normals) const
     if (pass == Pass::Legacy) SetUseLighting(TRUE);
 }
 
+bool CityMap::RiverSurface(const Vector3& point,float& height) const
+{
+    const auto p=(point-Vector3(-264,0,712))/150.f+Vector3(125,0,100);
+    for (const auto& river : rivers) {
+        auto local=VTransform(VGet(p.x,river.height/150.f,p.z),river.inverse);
+        if (local.x<river.lo.x || local.x>river.hi.x || local.z<river.lo.z || local.z>river.hi.z) continue;
+        height=river.height;
+        return true;
+    }
+    return false;
+}
+
 void CityMap::Release() {
+    rivers.clear();
     upperWheel = -1;
     wheelJob = WheelJob::Waiting;
     hasLanding = false;
     shutterDrive = workshopControl = workshopFan = -1;
     benchFront = Vector3(0);
     clocks.clear();
+    shuttle=cart=bridge=hoist=shortcut=-1;
+    launched=arrived=false;
+    cartSpeed=0;
+    landingSize=Vector3(0);
+    routeRopes.clear();
+    bridgeRails.clear();
     drives.clear();
     relayGates.clear();
     bindings.clear();

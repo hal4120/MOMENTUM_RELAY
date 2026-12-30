@@ -7,8 +7,11 @@ class CityMap;
 class CanalActor final : public MomentumActorBase {
 public:
     CanalActor(CityMap& map, size_t index) : map(map), index(index) {}
+    size_t DriveIndex() const { return index; }
     void Load() override;
     Vector3 VelSteal() override;
+    bool CanTakeMomentum() const override;
+    void OnSelfBoost() override;
     float UpwardBoostLimit() const override;
     bool InspectionTarget(const Vector3& position) const override;
     bool CanReceiveMomentum() const override;

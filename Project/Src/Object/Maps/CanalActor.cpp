@@ -27,7 +27,7 @@ void CanalActor::Load()
         AddCollider(new SphereCollider(COLLIDER_TAG::Pendulum, radius));
     } else {
         Vector3 size = d.size * 150.0f;
-        auto tag = d.kind == "Shutter" ? COLLIDER_TAG::Stage : COLLIDER_TAG::Pendulum;
+        auto tag = (d.kind == "Shutter" || index==map.bridge || index==map.shortcut || index==map.cart) ? COLLIDER_TAG::Stage : COLLIDER_TAG::Pendulum;
         for (const auto& deck : map.platforms) {
             if (deck.drive != index) continue;
             center = (deck.center - Vector3(-264,0,712)) / 150.0f + Vector3(125,0,100);
@@ -35,8 +35,12 @@ void CanalActor::Load()
             tag = COLLIDER_TAG::Stage;
         }
         AddCollider(new BoxCollider(tag, size));
+        if (index==map.bridge) {
+            for (const auto& b : map.bridgeRails)
+                AddCollider(new BoxCollider(COLLIDER_TAG::Stage,b.size*150.f,(b.center-center)*150.f,b.rotation));
+        }
         // A wheel's centre can be stationary. Sample a point on its rim.
-        if (d.kind != "Travel" && (center-d.pivot).Cross(d.axis).Length() < .1f) {
+        if (d.kind != "Travel" && !(map.HasCommute() && index>=map.shuttle && index<=map.shortcut) && (center-d.pivot).Cross(d.axis).Length() < .1f) {
             Vector3 ref = std::abs(d.axis.y) < .9f ? Vector3::Yonly(1) : Vector3::Zonly(1);
             sample = d.axis.Cross(ref).Normalized() * ((std::max)({size.x,size.y,size.z}) / 300.0f);
         }
@@ -75,6 +79,18 @@ Vector3 CanalActor::VelSteal()
     return taken;
 }
 
+bool CanalActor::CanTakeMomentum() const
+{
+    // 下りで奪うと足元に押し付けられるので、通勤用の荷台は上りだけ案内する。
+    return index!=map.hoist || GetPhysicsBody()->GetVelocity().y>0;
+}
+
+void CanalActor::OnSelfBoost()
+{
+    if (index==map.hoist && map.clocks[map.drives[map.bridge].group].seconds>=1.35)
+        map.launched=true;
+}
+
 float CanalActor::UpwardBoostLimit() const
 {
     return map.drives[index].serviceLift ? 42.5f : MomentumActorBase::UpwardBoostLimit();
@@ -91,6 +107,8 @@ bool CanalActor::CanReceiveMomentum() const
     const auto& drive = map.drives[index];
     if (index == map.workshopFan && map.shutterDrive >= 0 &&
         map.clocks[map.drives[map.shutterDrive].group].frozen) return false;
+    if (index==map.cart) return map.cartSpeed==0 && map.clocks[map.drives[map.shuttle].group].frozen;
+    if (index==map.bridge || index==map.shortcut || (map.HasCommute() && index==map.workshopControl)) return false;
     if (drive.kind == "Shutter") return false;
     return drive.kind != "ShutterControl" || map.clocks[drive.group].frozen;
 }
@@ -98,6 +116,14 @@ bool CanalActor::CanReceiveMomentum() const
 void CanalActor::VelGive(const Vector3& velocity)
 {
     const auto& drive = map.drives[index];
+    if (index==map.cart) {
+        // 付与方向に応じて両端のどちらかの解除板を押す。
+        if (map.cartSpeed==0 && velocity.z!=0) {
+            map.cartSpeed=std::copysign(std::clamp(std::abs(velocity.z)/2.5f,2.f,5.f),velocity.z);
+            map.clocks[drive.group].frozen=false;
+        }
+        return;
+    }
     if (drive.kind == "ShutterControl") {
         // 一度だけ開放。付与速度を装置自身の移動速度にはしない。
         if (velocity.LengthSq() > 0) map.clocks[drive.group].frozen = false;

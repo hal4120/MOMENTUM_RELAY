@@ -22,6 +22,8 @@ public:
 
 	// 現在の勢いを返し、奪取元の物理更新を停止する。
 	virtual Vector3 VelSteal(void);
+    virtual bool CanTakeMomentum() const { return true; }
+    virtual void OnSelfBoost() {}
     virtual float UpwardBoostLimit() const { return 32.f; }
     virtual bool InspectionTarget(const Vector3&) const { return false; }
     virtual bool CanReceiveMomentum() const { return true; }

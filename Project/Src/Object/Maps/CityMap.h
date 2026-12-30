@@ -15,19 +15,26 @@ public:
     enum class Pass { Legacy, SunDepth, StaticSunDepth, CameraDepth, Daylight, DryCity, Water };
     void Draw(int selectedGroup = -1, Pass pass = Pass::Legacy, const int* normals = nullptr) const;
     static constexpr int StoneTypes = 4;
+    bool RiverSurface(const Vector3& point, float& height) const;
     int StoneTexture(int type) const;
     struct RelayGate {
         Vector3 position;
         bool jump;
         std::string label;
     };
+    void LoadTutorialRoute(const std::string& path);
+    enum class Commute { Take, Carry, Give, Opening, Cross, Lift, Launch, Land, Done };
+    Commute GuideCommute(const Vector3& p, Vector3& target) const;
+    bool HasCommute() const { return shuttle >= 0; }
+    bool UpdateCommute(const Vector3& p, bool grounded, Vector3& recovery);
     void LoadMarketRelay(const std::string& path);
     const std::vector<RelayGate>& RelayGates() const { return relayGates; }
     void ResetMarketDrives();
     bool WorkshopStart(Vector3& position) const;
     Vector3 WorkshopEntry() const;
     Vector3 BridgeCargo() const { return bridgeCargo; }
-    struct Resident { std::string type; Vector3 feet; float yaw; };
+    struct WalkPoint { Vector3 feet; float yaw; };
+    struct Resident { std::string type; Vector3 feet; float yaw; std::vector<WalkPoint> route; };
     const std::vector<Resident>& Residents() const { return residents; }
     bool HasApproach() const { return hasApproach; }
     bool WorkshopHint(const Vector3& player, bool holding) const;
@@ -50,6 +57,8 @@ public:
     struct Platform {
         size_t drive;
         Vector3 center, size;
+        bool floating = false;
+        Quaternion orientation;
     };
     const std::vector<Platform>& Platforms() const { return platforms; }
     Vector3 PlatformOffset(size_t drive) const { return drives[drive].offset * 150.0f; }
@@ -73,12 +82,24 @@ public:
     const std::vector<MeshCollision>& GetMeshCollisions() const { return meshCollisions; }
 
 private:
+    struct WaterPlane { MATRIX inverse; VECTOR lo, hi; float height; };
+    std::vector<WaterPlane> rivers;
+    std::string modelRoot;
+    int LoadSharedModel(const std::string& path);
     friend class CanalActor;
+    friend class GameScene;
     bool BindWorkshop();
     int shutterDrive = -1, workshopFan = -1, workshopControl = -1;
     std::vector<Resident> residents;
     bool hasApproach = false;
     Vector3 approachStart, bridgeCargo;
+    int shuttle = -1, cart = -1, bridge = -1, hoist = -1, shortcut = -1;
+    float cartSpeed = 0;
+    bool launched = false, arrived = false;
+    Vector3 landing, landingSize;
+    struct RouteRope { size_t model; Vector3 top, end; };
+    std::vector<RouteRope> routeRopes;
+    std::vector<BoxCollision> bridgeRails;
     int upperWheel = -1;
     WheelJob wheelJob = WheelJob::Waiting;
     Vector3 landingMin, landingMax;
@@ -122,6 +143,9 @@ private:
         int group = -1;
         bool water = false;
         int stone = -1;
+        int mooringDrive = -1;
+        Vector3 ropeGradient;
+        float ropeBias = 0;
         float localRadius = 0;
         VECTOR localExtent{};
         // Shared by all passes until a drive changes this instance.

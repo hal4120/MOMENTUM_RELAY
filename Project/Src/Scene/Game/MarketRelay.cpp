@@ -37,7 +37,8 @@ void GameScene::UpdateRelay()
     }
     if (relayGate < 0) return;
     const Vector3 pos = player->GetTrans().pos;
-    if (pos.y < -120.0f) {
+    float surface=0;
+    if (pos.y < -120.0f && !map->RiverSurface(pos,surface)) {
         // 川底が通常の落下復帰ラインより高いため、試走中は水面で判定する。
         const int previous = (std::max)(0,relayGate-1);
         const Vector3 direction = gatePosition((std::min)(finish,previous+1))-gatePosition(previous);
