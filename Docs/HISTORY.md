@@ -4,6 +4,18 @@
 
 以下は制作時点の記録。パスは特記がなければゲーム側ルートを基準にする。
 
+## 2026-12-31 出勤ルートの操作説明
+
+成功後の補足映像は本編との見分けがつきにくいため、コマのセリフに変更。旧映像は ResourceEdit/Commute/Archive に保存。目的説明の時点で下層シーンの更新を止めていたため、セリフの表示を GameScene に移した。実演の表示中だけ下層を停止する。整理後に Release x64 ビルド成功。
+
+## 2026-12-28　住民 Avery Brooks
+
+[制作フォルダ](../ResourceEdit/NPCModel/Avery) の Source に Meshy の FBX と画像、Reference.png に四面図を保存。Blender 5.3.1 で source.py → eyes.py → optimize.py → rig.py → compare.py の順に実行。再生成時は編集済みファイルを退避する。共通骨格は親フォルダの NPC_Common_v1.blend を読み込む。
+
+- Raw.blend は 1,057,188 三角形。AveryHD.blend は眼窩のシェイプキー、左右の立体眼と上まぶた、鼻先の色補正を含め 1,090,308 三角形。AveryLight.blend と AveryIdle.blend は各 97,151 三角形。Comparison.png と BodyComparison.png は左から元、修正後、軽量版。
+- AveryIdle.blend は髪込み約 1.90 m、足元原点。共通骨格 22 本と NPC_Idle_v1（30 fps、1～120、121 は閉じキー）。再読込後に画像の内包、最大 4 ウェイトと合計 1、目の Head 割当、全 121 フレームの足元固定と始終一致を確認。待機の正面は Idle.png、斜めは IdleView.png。
+- ゲーム用変換時は虹彩の頂点色と鼻のマスクをベイクして確認する。実機表示と負荷は未確認。
+
 ## 2026-12-28　制作環境の整理
 
 制作元を ResourceEdit に集約し、旧 PlayerWork は PlayerModel/Work、住民は NPCModel に移した。Project/Data は約970 MBから約440 MBに縮小。旧マップと比較用 HD の読み込み先を変更し、Release x64 ビルドに成功した。確認ログと計測の生データを整理し、HD 比較の集計を残した。
